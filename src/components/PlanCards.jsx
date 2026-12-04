@@ -566,7 +566,7 @@ export default function PlanCards({ navigateTo }) {
                         {tierSamples.map(sampleItem => {
                           const isSelected = currentSampleId === sampleItem.id;
                           const isThisPlaying = isSelected && isCardPlaying;
-                          const details = SAMPLE_DETAILS[sampleItem.id] || { desc: `${sampleItem.tier} Voice Sample` };
+                          const details = sampleItem.desc ? { desc: sampleItem.desc } : (SAMPLE_DETAILS[sampleItem.id] || { desc: `${sampleItem.tier} Voice Sample` });
 
                           return (
                             <button
@@ -576,7 +576,7 @@ export default function PlanCards({ navigateTo }) {
                               aria-checked={isSelected}
                               className={`dropdown-option-row ${isSelected ? 'selected' : ''}`}
                               onClick={() => playSample(plan.id, sampleItem)}
-                              title={`Listen to original audio: ${sampleItem.name} (${sampleItem.src.replace('/samples/', '')})`}
+                              title={`Listen to original audio: ${sampleItem.name} (${sampleItem.src.split('/').pop()})`}
                             >
                               <div className="option-radio-dot">
                                 <span className={`dot-inner ${isSelected ? 'active' : ''}`} />
@@ -584,7 +584,7 @@ export default function PlanCards({ navigateTo }) {
                               <div className="option-text-group">
                                 <div className="option-title-row">
                                   <strong>{sampleItem.name}</strong>
-                                  <span className="sample-file-tag">{sampleItem.src.replace('/samples/', '')}</span>
+                                  <span className="sample-file-tag">{sampleItem.src.split('/').pop()}</span>
                                   {isThisPlaying && (
                                     <span className="live-playing-badge">PLAYING</span>
                                   )}
@@ -664,7 +664,7 @@ export default function PlanCards({ navigateTo }) {
                       <div className="dropdown-track-wrap">
                         <div className="dropdown-time-strip">
                           <span>{formatTime(isCardActive ? playbackState.currentTime : 0)}</span>
-                          <span className="sample-file-pill">{currentSample?.src.replace('/samples/', '')}</span>
+                          <span className="sample-file-pill">{currentSample?.src.split('/').pop()}</span>
                           <span>{formatTime(isCardActive ? playbackState.duration : 0)}</span>
                         </div>
                         <div className="dropdown-track-bar">
