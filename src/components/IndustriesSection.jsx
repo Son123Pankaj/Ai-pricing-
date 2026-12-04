@@ -26,7 +26,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: 'EMI & Payment Collection Call',
       scenario: 'Polite Hindi reminder for overdue EMI, customer authentication, and instant WhatsApp payment link drop.',
-      src: '/samples/gold-2.mp3'
+      src: '/samples-v2/gold-banking.mp3'
     },
     bpaWorkflow: {
       tag: 'BFSI Collections BPA',
@@ -49,7 +49,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: 'AI Outbound Predictive Sales',
       scenario: 'AI sales caller dials prospect, pitches business telephony, qualifies budget, and books callback in natural Hindi & English.',
-      src: '/samples/gold-1.mp3'
+      src: '/samples-v2/gold-bpo.mp3'
     },
     bpaWorkflow: {
       tag: 'Predictive Sales BPA',
@@ -72,7 +72,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: 'OPD Appointment Confirmation',
       scenario: 'AI assistant verifies patient details, confirms doctor consultation time, and sends clinic directions on WhatsApp.',
-      src: '/samples/gold-5.mp3'
+      src: '/samples-v2/gold-healthcare.mp3'
     },
     bpaWorkflow: {
       tag: 'Clinic OPD BPA',
@@ -95,7 +95,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: 'Admissions & Course Counseling',
       scenario: 'AI academic advisor qualifies student target exam, course interest, and schedules personalized counseling session.',
-      src: '/samples/gold-6.mp3'
+      src: '/samples-v2/gold-education.mp3'
     },
     bpaWorkflow: {
       tag: 'EdTech Admission BPA',
@@ -118,7 +118,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: 'COD Verification & Order Dispatch Confirmation',
       scenario: 'AI caller verifies high-value Cash-on-Delivery orders, confirms shipping address, and reduces return-to-origin (RTO) costs.',
-      src: '/samples/gold-7.mp3'
+      src: '/samples-v2/gold-ecommerce.mp3'
     },
     bpaWorkflow: {
       tag: 'COD Order Shield BPA',
@@ -141,7 +141,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: 'Real Estate Flat Visit Booking',
       scenario: 'Pre-qualifies 2BHK/3BHK buyer budget, preferred locality, and schedules a weekend on-site visit.',
-      src: '/samples/gold-3.mp3'
+      src: '/samples-v2/gold-realestate.mp3'
     },
     bpaWorkflow: {
       tag: 'Property Site Visit BPA',
@@ -164,7 +164,7 @@ const INDUSTRIES = [
     voiceDemo: {
       title: '24/7 Inbound Triage Desk',
       scenario: 'Greets caller with zero wait time, diagnoses enquiry, and transfers to human supervisor with full context.',
-      src: '/samples/silver-2.mp3'
+      src: '/samples-v2/silver-support.mp3'
     },
     bpaWorkflow: {
       tag: 'Omnichannel Triage BPA',

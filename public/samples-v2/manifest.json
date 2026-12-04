@@ -1,0 +1,2322 @@
+{
+ "premium-indian": {
+  "label": "Premium · Indian accent (ElevenLabs)",
+  "clips": [
+   {
+    "file": "premium-indian-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 56.3,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, am I speaking with Rahul? This is Tara from Greenfield Homes. You enquired about our two-bedroom apartments yesterday.",
+      "start": 0.0,
+      "end": 7.83
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh, yes, hi. Yeah, I had filled in the form.",
+      "start": 8.28,
+      "end": 11.25
+     },
+     {
+      "speaker": "agent",
+      "text": "Great! Just a quick question so I can point you to the right option. Is this for your own stay, or an investment?",
+      "start": 11.55,
+      "end": 18.23
+     },
+     {
+      "speaker": "customer",
+      "text": "Mostly to live in. But, hmm, the budget is tight. I'm looking under seventy lakhs.",
+      "start": 18.68,
+      "end": 24.33
+     },
+     {
+      "speaker": "agent",
+      "text": "Understood. We have ready-to-move two-bedroom homes starting at sixty-two lakhs. Would you like to visit the site this Saturday?",
+      "start": 24.63,
+      "end": 32.89
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday is difficult... can we do Sunday morning?",
+      "start": 33.34,
+      "end": 37.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Sunday works. I have ten thirty or eleven thirty. Which suits you better?",
+      "start": 37.32,
+      "end": 42.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Ten thirty is fine.",
+      "start": 42.87,
+      "end": 44.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. I've booked Sunday at ten thirty, and I'm sending the address on WhatsApp right now. Anything else I can help with?",
+      "start": 44.32,
+      "end": 51.55
+     },
+     {
+      "speaker": "customer",
+      "text": "No, that's all. Thanks.",
+      "start": 52.0,
+      "end": 53.26
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Rahul. See you on Sunday!",
+      "start": 53.56,
+      "end": 55.8
+     }
+    ],
+    "agent": {
+     "name": "Tara",
+     "provider": "eleven",
+     "voice": "P7vsEyTOpZ6YUTulin8m"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "XopCoWNooN3d7LfWZyX5"
+    }
+   },
+   {
+    "file": "premium-indian-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI collection with identity check",
+    "duration": 61.5,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, may I speak with Mr. Sharma? This is Pari from Apex Finance, calling about your loan account.",
+      "start": 0.0,
+      "end": 6.64
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, speaking.",
+      "start": 7.09,
+      "end": 8.65
+     },
+     {
+      "speaker": "agent",
+      "text": "Before I share any details, for security, could you confirm your date of birth?",
+      "start": 8.95,
+      "end": 13.24
+     },
+     {
+      "speaker": "customer",
+      "text": "Twelfth of March, nineteen eighty-five.",
+      "start": 13.69,
+      "end": 16.54
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, that matches. Your EMI of four thousand two hundred and fifty rupees was due on the fifth and is still pending. Will you be able to pay today?",
+      "start": 16.84,
+      "end": 25.81
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh, I forgot. My salary is delayed this month. It will come on the eighth.",
+      "start": 26.26,
+      "end": 30.43
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand, thank you for telling me. A late fee of two hundred rupees applies after the fifth. Shall I note a promise to pay on the eighth, and send you a secure payment link on WhatsApp right now?",
+      "start": 30.73,
+      "end": 44.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, please do that.",
+      "start": 45.27,
+      "end": 46.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Done. The link is on WhatsApp, and your promise to pay on the eighth is noted. I'll pause further reminders until then. Anything else I can help with?",
+      "start": 46.8,
+      "end": 56.88
+     },
+     {
+      "speaker": "customer",
+      "text": "No, that's all.",
+      "start": 57.33,
+      "end": 58.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Sharma. Have a good day.",
+      "start": 58.78,
+      "end": 60.96
+     }
+    ],
+    "agent": {
+     "name": "Pari",
+     "provider": "eleven",
+     "voice": "qvpwA9RPy9Ye4s4xjdrA"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "amit"
+    }
+   },
+   {
+    "file": "premium-indian-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 62.1,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, am I speaking with Mr. Kapoor? This is Samisha from Avyukta IntelliCall. We help businesses automate their customer calls. Do you have a minute?",
+      "start": 0.0,
+      "end": 9.55
+     },
+     {
+      "speaker": "customer",
+      "text": "Uh, I'm a bit busy, but go ahead. What is this about?",
+      "start": 10.0,
+      "end": 13.55
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course, I'll keep it short. Your team handles a lot of inbound and outbound calls. Roughly how many calls does your team make every day?",
+      "start": 13.85,
+      "end": 21.58
+     },
+     {
+      "speaker": "customer",
+      "text": "Maybe around six or seven hundred.",
+      "start": 22.03,
+      "end": 23.69
+     },
+     {
+      "speaker": "agent",
+      "text": "That's a good fit for an AI caller. It can handle the first calls and follow-ups, and pass interested customers to your team. May I ask roughly what your monthly calling budget is?",
+      "start": 23.99,
+      "end": 34.67
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, nothing is fixed. Maybe around fifty thousand rupees.",
+      "start": 35.12,
+      "end": 38.82
+     },
+     {
+      "speaker": "agent",
+      "text": "That works well. I'd suggest a short demo with our team, on your own use case. Would tomorrow at eleven, or the day after tomorrow at three, be better?",
+      "start": 39.12,
+      "end": 48.1
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after, at three.",
+      "start": 48.55,
+      "end": 50.49
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Your demo is booked for the day after tomorrow at three p.m. I'm sending the invite by email and WhatsApp now.",
+      "start": 50.79,
+      "end": 57.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Fine, thanks.",
+      "start": 58.39,
+      "end": 59.15
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Kapoor. Have a great day!",
+      "start": 59.45,
+      "end": 61.64
+     }
+    ],
+    "agent": {
+     "name": "Samisha",
+     "provider": "eleven",
+     "voice": "hRclHnAGI1PGQgXUYKsd"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "dev"
+    }
+   },
+   {
+    "file": "premium-indian-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 48.9,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, this is Diana from City Care Clinic. Am I speaking with Mr. Amit Verma?",
+      "start": 0.0,
+      "end": 4.95
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, speaking.",
+      "start": 5.4,
+      "end": 7.05
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm calling to confirm your appointment with Doctor Mehta tomorrow at ten thirty a.m. To make sure I have the right patient, could you tell me your age?",
+      "start": 7.35,
+      "end": 15.94
+     },
+     {
+      "speaker": "customer",
+      "text": "I'm forty-two.",
+      "start": 16.39,
+      "end": 17.94
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. Will you be able to attend tomorrow?",
+      "start": 18.24,
+      "end": 20.97
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, ten thirty is difficult. Can it be in the afternoon?",
+      "start": 21.42,
+      "end": 25.58
+     },
+     {
+      "speaker": "agent",
+      "text": "Sure. Doctor Mehta has two thirty tomorrow, or eleven a.m. the day after. Which do you prefer?",
+      "start": 25.88,
+      "end": 32.22
+     },
+     {
+      "speaker": "customer",
+      "text": "Two thirty works.",
+      "start": 32.67,
+      "end": 34.07
+     },
+     {
+      "speaker": "agent",
+      "text": "Booked, tomorrow at two thirty. Since you have a blood test, please don't eat for eight hours before. I'm sending the clinic location and your token number on WhatsApp now.",
+      "start": 34.37,
+      "end": 43.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, got it. Thanks.",
+      "start": 44.35,
+      "end": 46.01
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Verma. Take care!",
+      "start": 46.31,
+      "end": 48.39
+     }
+    ],
+    "agent": {
+     "name": "Diana",
+     "provider": "eleven",
+     "voice": "f0JpDwzbGK384Dd1WH2s"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "kabir"
+    }
+   },
+   {
+    "file": "premium-indian-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 65.7,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, may I speak with Karan? This is Riya from Brightpath Academy. You enquired about our J E E course.",
+      "start": 0.0,
+      "end": 8.19
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, hi. I filled the form on your website.",
+      "start": 8.64,
+      "end": 12.09
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, thank you for the quick response. Which exam are you preparing for, and which class are you in?",
+      "start": 12.39,
+      "end": 19.44
+     },
+     {
+      "speaker": "customer",
+      "text": "J E E. I'm in class eleven.",
+      "start": 19.89,
+      "end": 20.87
+     },
+     {
+      "speaker": "agent",
+      "text": "Good. Are you looking for a classroom batch, or online?",
+      "start": 21.17,
+      "end": 24.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Online, I live in a small town. And what's the fee?",
+      "start": 25.27,
+      "end": 29.09
+     },
+     {
+      "speaker": "agent",
+      "text": "Our online J E E batch is one lakh twenty thousand rupees for two years, and you can get a scholarship of up to thirty percent based on a short test.",
+      "start": 29.39,
+      "end": 39.37
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, that sounds good. Can I speak to a counsellor?",
+      "start": 39.82,
+      "end": 42.97
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. I can book you a free counselling session. Would Saturday at five p.m., or Sunday at eleven a.m., suit you?",
+      "start": 43.27,
+      "end": 51.62
+     },
+     {
+      "speaker": "customer",
+      "text": "Sunday at eleven.",
+      "start": 52.07,
+      "end": 53.26
+     },
+     {
+      "speaker": "agent",
+      "text": "Booked. I'm sending the course brochure, fee details and the scholarship link on WhatsApp now.",
+      "start": 53.56,
+      "end": 60.25
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, thank you.",
+      "start": 60.7,
+      "end": 61.73
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks, Karan. All the best with your preparation!",
+      "start": 62.03,
+      "end": 65.25
+     }
+    ],
+    "agent": {
+     "name": "Riya",
+     "provider": "eleven",
+     "voice": "ZBagl2bR5Xv44f5Xpxn6"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "1aP69VftkGksPi01itpR"
+    }
+   },
+   {
+    "file": "premium-indian-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 57.3,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, am I speaking with Mr. Rohit Gupta? This is Anika from StyleKart. You placed a cash-on-delivery order today, and I'm calling to confirm it before we ship.",
+      "start": 0.0,
+      "end": 9.81
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, I did.",
+      "start": 10.26,
+      "end": 11.69
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. The order is one pair of running shoes for three thousand four hundred and ninety-nine rupees. Is that right?",
+      "start": 11.99,
+      "end": 19.01
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, that's right.",
+      "start": 19.46,
+      "end": 20.73
+     },
+     {
+      "speaker": "agent",
+      "text": "And can you confirm the delivery address? We have flat four oh two, Lake View Apartments, Sector twenty-one, pincode one one zero zero seven five.",
+      "start": 21.03,
+      "end": 31.19
+     },
+     {
+      "speaker": "customer",
+      "text": "Sorry, it's Sector twenty-two, not twenty-one.",
+      "start": 31.64,
+      "end": 34.87
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for catching that. I've updated it to Sector twenty-two. Will someone be home to pay cash on delivery in the next two days?",
+      "start": 35.17,
+      "end": 42.74
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, I'll be home.",
+      "start": 43.19,
+      "end": 45.3
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Your order is confirmed and released for dispatch. You'll get a tracking link on WhatsApp shortly.",
+      "start": 45.6,
+      "end": 51.8
+     },
+     {
+      "speaker": "customer",
+      "text": "Great, thank you.",
+      "start": 52.25,
+      "end": 54.21
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Gupta. Enjoy your shoes!",
+      "start": 54.51,
+      "end": 56.86
+     }
+    ],
+    "agent": {
+     "name": "Anika",
+     "provider": "eleven",
+     "voice": "3OCZAeaRNSwdSEK66rjj"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "varun"
+    }
+   },
+   {
+    "file": "premium-indian-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 37.4,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thank you for calling Skylink Broadband, this is Sakshi. How can I help you today?",
+      "start": 0.0,
+      "end": 3.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Hi, my internet has been down since morning. The router light is red.",
+      "start": 4.27,
+      "end": 8.16
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry about that. Let me check. May I have your registered mobile number?",
+      "start": 8.46,
+      "end": 12.11
+     },
+     {
+      "speaker": "customer",
+      "text": "Nine eight seven six five, four three two one zero.",
+      "start": 12.56,
+      "end": 15.23
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. I can see an outage in your area, reported two hours ago. The estimated fix is by six p.m. today.",
+      "start": 15.53,
+      "end": 21.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Six? I work from home, that's not acceptable. Can I speak to someone?",
+      "start": 22.13,
+      "end": 26.04
+     },
+     {
+      "speaker": "agent",
+      "text": "Absolutely, I understand. I'm transferring you to a senior support executive now. I've shared everything we discussed, so you won't need to repeat it. Please stay on the line.",
+      "start": 26.34,
+      "end": 35.46
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, thanks.",
+      "start": 35.91,
+      "end": 37.06
+     }
+    ],
+    "agent": {
+     "name": "Sakshi",
+     "provider": "eleven",
+     "voice": "HYpeOYG1tbsXVjTEEtEN"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "ratan"
+    }
+   }
+  ]
+ },
+ "premium-us": {
+  "label": "Premium · US accent (ElevenLabs)",
+  "clips": [
+   {
+    "file": "premium-us-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Home viewing booking",
+    "duration": 47.6,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Mark? This is Jessica from Greenfield Homes. You enquired about our three-bedroom townhomes yesterday.",
+      "start": 0.0,
+      "end": 6.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh, right. Yeah, I did.",
+      "start": 7.35,
+      "end": 8.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Great. Quick question so I can point you to the right home. Is this for your family to live in, or an investment?",
+      "start": 8.8,
+      "end": 15.05
+     },
+     {
+      "speaker": "customer",
+      "text": "To live in. Though, hmm, I'm trying to stay under four hundred and fifty thousand.",
+      "start": 15.5,
+      "end": 20.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Understood. We have move-in-ready townhomes starting at four hundred and twenty thousand. Would you like to tour one this Saturday?",
+      "start": 20.36,
+      "end": 27.44
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday's tough. How about Sunday morning?",
+      "start": 27.89,
+      "end": 30.17
+     },
+     {
+      "speaker": "agent",
+      "text": "Sunday works. I have ten thirty or eleven thirty. Which is better?",
+      "start": 30.47,
+      "end": 35.6
+     },
+     {
+      "speaker": "customer",
+      "text": "Ten thirty.",
+      "start": 36.05,
+      "end": 36.94
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. You're booked for Sunday at ten thirty, and I'm texting you the address now. Anything else I can help with?",
+      "start": 37.24,
+      "end": 43.71
+     },
+     {
+      "speaker": "customer",
+      "text": "No, that's it. Thanks.",
+      "start": 44.16,
+      "end": 45.39
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks, Mark. See you Sunday!",
+      "start": 45.69,
+      "end": 47.17
+     }
+    ],
+    "agent": {
+     "name": "Jessica",
+     "provider": "eleven",
+     "voice": "cgSgspJ2msm6clMCkdW9"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    }
+   },
+   {
+    "file": "premium-us-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · Payment collection with identity check",
+    "duration": 51.1,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, may I speak with Mr. Daniels? This is Sarah from Northwind Bank, calling about your credit card account.",
+      "start": 0.0,
+      "end": 6.78
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, this is him.",
+      "start": 7.23,
+      "end": 8.26
+     },
+     {
+      "speaker": "agent",
+      "text": "For security, could you confirm the year you were born?",
+      "start": 8.56,
+      "end": 11.98
+     },
+     {
+      "speaker": "customer",
+      "text": "Nineteen eighty-five.",
+      "start": 12.43,
+      "end": 13.55
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, that matches. Your minimum payment of forty-five dollars was due on the fifth and is still pending. Will you be able to pay today?",
+      "start": 13.85,
+      "end": 21.97
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh, I forgot. My paycheck is a few days late this month. It'll come in on the eighth.",
+      "start": 22.42,
+      "end": 26.26
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand, thanks for letting me know. A late fee of thirty dollars may apply after the fifth. Shall I note a promise to pay on the eighth, and text you a secure payment link right now?",
+      "start": 26.56,
+      "end": 36.81
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, please.",
+      "start": 37.26,
+      "end": 37.96
+     },
+     {
+      "speaker": "agent",
+      "text": "Done. The link is on its way, and your promise to pay on the eighth is noted. I'll pause further reminders until then. Anything else I can help with?",
+      "start": 38.26,
+      "end": 46.33
+     },
+     {
+      "speaker": "customer",
+      "text": "No, that's all.",
+      "start": 46.78,
+      "end": 47.65
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Daniels. Have a great day.",
+      "start": 47.95,
+      "end": 50.64
+     }
+    ],
+    "agent": {
+     "name": "Sarah",
+     "provider": "eleven",
+     "voice": "EXAVITQu4vr4xnSDxMaL"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "cjVigY5qzO86Huf0OWal"
+    }
+   },
+   {
+    "file": "premium-us-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 80.6,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, am I speaking with Mr. Reed? This is Kristen from Avyukta IntelliCall. We help businesses automate their customer phone calls. Do you have a minute?",
+      "start": 0.0,
+      "end": 12.48
+     },
+     {
+      "speaker": "customer",
+      "text": "Uh, I'm a bit busy, but go ahead. What's this about?",
+      "start": 12.93,
+      "end": 17.66
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course, I'll keep it short. Your team handles a lot of inbound and outbound calls. Roughly how many calls does your team make every day?",
+      "start": 17.96,
+      "end": 30.09
+     },
+     {
+      "speaker": "customer",
+      "text": "Maybe six or seven hundred.",
+      "start": 30.54,
+      "end": 32.24
+     },
+     {
+      "speaker": "agent",
+      "text": "That's a good fit for an AI caller. It can handle first calls and follow-ups, and hand interested customers to your team. May I ask roughly what your monthly calling budget is?",
+      "start": 32.54,
+      "end": 47.43
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, nothing's fixed. Maybe around three thousand dollars.",
+      "start": 47.88,
+      "end": 52.12
+     },
+     {
+      "speaker": "agent",
+      "text": "That works well. I'd suggest a short demo with our team, using your own use case. Would tomorrow at eleven, or the day after at three, be better?",
+      "start": 52.42,
+      "end": 63.68
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after, at three.",
+      "start": 64.13,
+      "end": 65.68
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Your demo is booked for the day after tomorrow at three p.m. I'm sending the invite by email and text now.",
+      "start": 65.98,
+      "end": 75.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Fine, thanks.",
+      "start": 75.51,
+      "end": 76.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Reed. Have a great day!",
+      "start": 76.78,
+      "end": 80.13
+     }
+    ],
+    "agent": {
+     "name": "Kristen",
+     "provider": "eleven",
+     "voice": "dfeOmy6Uay63tNhyO99j"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4"
+    }
+   },
+   {
+    "file": "premium-us-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · Appointment confirmation",
+    "duration": 45.8,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, this is Bella from Maple Family Clinic. Am I speaking with Alex Carter?",
+      "start": 0.0,
+      "end": 5.0
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, that's me.",
+      "start": 5.45,
+      "end": 6.45
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm calling to confirm your appointment with Doctor Patel tomorrow at ten thirty a.m. To make sure I have the right patient, could you tell me the year you were born?",
+      "start": 6.75,
+      "end": 15.35
+     },
+     {
+      "speaker": "customer",
+      "text": "Nineteen eighty-three.",
+      "start": 15.8,
+      "end": 17.09
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. Will you be able to attend tomorrow?",
+      "start": 17.39,
+      "end": 20.13
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, ten thirty is hard. Do you have anything in the afternoon?",
+      "start": 20.58,
+      "end": 23.83
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes. Doctor Patel has two thirty tomorrow, or eleven a.m. the day after. Which do you prefer?",
+      "start": 24.13,
+      "end": 30.03
+     },
+     {
+      "speaker": "customer",
+      "text": "Two thirty works.",
+      "start": 30.48,
+      "end": 31.67
+     },
+     {
+      "speaker": "agent",
+      "text": "Booked, tomorrow at two thirty. Since you're having blood work, please don't eat for eight hours before. I'm texting you the clinic address now. And please bring your insurance card.",
+      "start": 31.97,
+      "end": 41.44
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, got it. Thanks.",
+      "start": 41.89,
+      "end": 43.43
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Alex. Take care!",
+      "start": 43.73,
+      "end": 45.3
+     }
+    ],
+    "agent": {
+     "name": "Bella",
+     "provider": "eleven",
+     "voice": "hpp4J3VqNfWAUOO0d1Us"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "bIHbv24MWmeRgasZH58o"
+    }
+   },
+   {
+    "file": "premium-us-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 63.7,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, may I speak with Kevin? This is Matilda from Brightpath Academy. You asked about our data analytics bootcamp.",
+      "start": 0.0,
+      "end": 7.6
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, hi. I filled out the form on your website.",
+      "start": 8.05,
+      "end": 11.16
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, thanks for the quick response. What's your goal with the program, a career change, or a promotion in your current job?",
+      "start": 11.46,
+      "end": 18.72
+     },
+     {
+      "speaker": "customer",
+      "text": "A career change. I work in retail right now.",
+      "start": 19.17,
+      "end": 21.68
+     },
+     {
+      "speaker": "agent",
+      "text": "Good to know. Would you prefer evenings online, or a full-time classroom schedule?",
+      "start": 21.98,
+      "end": 26.92
+     },
+     {
+      "speaker": "customer",
+      "text": "Evenings online, I can't quit my job yet. What does it cost?",
+      "start": 27.37,
+      "end": 30.82
+     },
+     {
+      "speaker": "agent",
+      "text": "The evening online bootcamp is four thousand nine hundred dollars for six months, and there's a scholarship of up to twenty percent based on a short assessment.",
+      "start": 31.12,
+      "end": 39.95
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, that sounds doable. Can I talk to an advisor?",
+      "start": 40.4,
+      "end": 43.25
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. I can book a free advising session. Would Saturday at ten a.m., or Sunday at one p.m., suit you?",
+      "start": 43.55,
+      "end": 50.29
+     },
+     {
+      "speaker": "customer",
+      "text": "Sunday at one.",
+      "start": 50.74,
+      "end": 51.8
+     },
+     {
+      "speaker": "agent",
+      "text": "Booked. I'm sending the program brochure, tuition details and the scholarship link by text now.",
+      "start": 52.1,
+      "end": 58.14
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, thank you.",
+      "start": 58.59,
+      "end": 59.89
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks, Kevin. Good luck, and talk to you Sunday!",
+      "start": 60.19,
+      "end": 63.16
+     }
+    ],
+    "agent": {
+     "name": "Matilda",
+     "provider": "eleven",
+     "voice": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "sfJopaWaOtauCD3HKX6Q"
+    }
+   },
+   {
+    "file": "premium-us-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · High-value order verification",
+    "duration": 47.6,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, am I speaking with Mr. Chris Walker? This is Nora from Northline Shop. You placed an order today, and I'm calling for a quick verification before we ship.",
+      "start": 0.0,
+      "end": 8.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, I did.",
+      "start": 8.87,
+      "end": 9.82
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. The order is one pair of running shoes for four hundred and eighty-nine dollars. Is that right?",
+      "start": 10.12,
+      "end": 16.28
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, that's right.",
+      "start": 16.73,
+      "end": 17.86
+     },
+     {
+      "speaker": "agent",
+      "text": "And can you confirm the shipping address? We have twenty-four Lakeview Drive, Austin, zip code seven eight seven oh one.",
+      "start": 18.16,
+      "end": 24.83
+     },
+     {
+      "speaker": "customer",
+      "text": "Sorry, it's Lakeside Drive, not Lakeview.",
+      "start": 25.28,
+      "end": 27.64
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for catching that. I've updated it to twenty-four Lakeside Drive. Will someone be home to sign for the package in the next two days?",
+      "start": 27.94,
+      "end": 35.31
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, I'll be home.",
+      "start": 35.76,
+      "end": 37.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Your order is verified and released for shipping. You'll get a tracking link by text shortly.",
+      "start": 37.36,
+      "end": 42.92
+     },
+     {
+      "speaker": "customer",
+      "text": "Great, thank you.",
+      "start": 43.37,
+      "end": 44.51
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Walker. Enjoy your shoes!",
+      "start": 44.81,
+      "end": 47.08
+     }
+    ],
+    "agent": {
+     "name": "Nora",
+     "provider": "eleven",
+     "voice": "iKojuowynDxcQKMFfdNK"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "CwhRBWXzGAHq8TQ4Fs17"
+    }
+   },
+   {
+    "file": "premium-us-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 41.9,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thank you for calling Skylink Internet, this is Harper. How can I help you today?",
+      "start": 0.0,
+      "end": 4.6
+     },
+     {
+      "speaker": "customer",
+      "text": "Hi, my internet's been down since this morning. The router light is red.",
+      "start": 5.05,
+      "end": 8.89
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry about that. Let me check. May I have the phone number on your account?",
+      "start": 9.19,
+      "end": 13.47
+     },
+     {
+      "speaker": "customer",
+      "text": "Five five five, zero one four two.",
+      "start": 13.92,
+      "end": 16.65
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. I can see an outage in your area, reported two hours ago. The estimated fix is by six p.m. today.",
+      "start": 16.95,
+      "end": 24.76
+     },
+     {
+      "speaker": "customer",
+      "text": "Six? I work from home, that's not going to work. Can I talk to someone?",
+      "start": 25.21,
+      "end": 29.67
+     },
+     {
+      "speaker": "agent",
+      "text": "Absolutely, I understand. I'm transferring you to a senior support specialist now. I've shared everything we discussed, so you won't need to repeat it. Please stay on the line.",
+      "start": 29.97,
+      "end": 40.08
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, thanks.",
+      "start": 40.53,
+      "end": 41.6
+     }
+    ],
+    "agent": {
+     "name": "Harper",
+     "provider": "eleven",
+     "voice": "c1uwEpPUcC16tq1udqxk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "nPczCjzI2devNBz1zQrb"
+    }
+   }
+  ]
+ },
+ "gold": {
+  "label": "Gold · Hindi / Hinglish (Sarvam)",
+  "clips": [
+   {
+    "file": "gold-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 71.5,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "नमस्ते! क्या मेरी बात राहुल जी से हो रही है? मैं प्रिया बोल रही हूँ, ग्रीनफ़ील्ड होम्स से। आपने कल हमारे दो बेडरूम फ़्लैट के बारे में पूछताछ की थी।",
+      "start": 0.0,
+      "end": 11.25
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ जी, नमस्ते। हाँ, मैंने फ़ॉर्म भरा था।",
+      "start": 11.7,
+      "end": 14.83
+     },
+     {
+      "speaker": "agent",
+      "text": "बहुत बढ़िया! बस एक छोटा सा सवाल। ये घर आप अपने रहने के लिए ले रहे हैं, या इन्वेस्टमेंट के लिए?",
+      "start": 15.13,
+      "end": 23.47
+     },
+     {
+      "speaker": "customer",
+      "text": "ज़्यादातर रहने के लिए। लेकिन बजट थोड़ा कम है, सत्तर लाख के अंदर देख रहा हूँ।",
+      "start": 23.92,
+      "end": 30.38
+     },
+     {
+      "speaker": "agent",
+      "text": "जी, समझ गई। हमारे पास बासठ लाख से शुरू होने वाले फ़्लैट हैं, जो तुरंत रहने के लिए तैयार हैं। क्या आप शनिवार को साइट देखने आना चाहेंगे?",
+      "start": 30.68,
+      "end": 40.84
+     },
+     {
+      "speaker": "customer",
+      "text": "शनिवार को थोड़ा मुश्किल है... रविवार सुबह हो सकता है?",
+      "start": 41.29,
+      "end": 45.05
+     },
+     {
+      "speaker": "agent",
+      "text": "जी, रविवार चलेगा। साढ़े दस बजे या साढ़े ग्यारह बजे, कौन सा समय ठीक रहेगा?",
+      "start": 45.35,
+      "end": 51.79
+     },
+     {
+      "speaker": "customer",
+      "text": "साढ़े दस ठीक है।",
+      "start": 52.24,
+      "end": 54.25
+     },
+     {
+      "speaker": "agent",
+      "text": "बहुत अच्छा। रविवार सुबह साढ़े दस बजे की बुकिंग हो गई है। पता मैं अभी आपके WhatsApp पर भेज देती हूँ। और कुछ मदद चाहिए?",
+      "start": 54.55,
+      "end": 63.87
+     },
+     {
+      "speaker": "customer",
+      "text": "नहीं, बस इतना ही। धन्यवाद।",
+      "start": 64.32,
+      "end": 66.95
+     },
+     {
+      "speaker": "agent",
+      "text": "आपका भी धन्यवाद, राहुल जी। रविवार को मिलते हैं!",
+      "start": 67.25,
+      "end": 70.99
+     }
+    ],
+    "agent": {
+     "name": "प्रिया",
+     "provider": "sarvam",
+     "voice": "priya"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "rahul"
+    }
+   },
+   {
+    "file": "gold-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI collection with identity check",
+    "duration": 58.2,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "नमस्ते, क्या मेरी बात शर्मा जी से हो रही है? मैं रितु, एपेक्स फ़ाइनेंस से बोल रही हूँ, आपके लोन अकाउंट के बारे में।",
+      "start": 0.0,
+      "end": 6.78
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ, बोलिए।",
+      "start": 7.23,
+      "end": 8.61
+     },
+     {
+      "speaker": "agent",
+      "text": "जानकारी देने से पहले, सुरक्षा के लिए, क्या आप अपनी जन्म तिथि बता सकते हैं?",
+      "start": 8.91,
+      "end": 13.17
+     },
+     {
+      "speaker": "customer",
+      "text": "बारह मार्च, उन्नीस सौ पचासी।",
+      "start": 13.62,
+      "end": 16.14
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद, जानकारी सही है। आपकी चार हज़ार दो सौ पचास रुपये की EMI पाँच तारीख़ को देय थी और अभी बाकी है। क्या आप आज भुगतान कर पाएँगे?",
+      "start": 16.44,
+      "end": 25.57
+     },
+     {
+      "speaker": "customer",
+      "text": "अरे, मैं भूल गया था। इस महीने सैलरी लेट है, आठ तारीख़ तक आएगी।",
+      "start": 26.02,
+      "end": 30.83
+     },
+     {
+      "speaker": "agent",
+      "text": "कोई बात नहीं, बताने के लिए शुक्रिया। पाँच तारीख़ के बाद दो सौ रुपये की लेट फ़ीस लगती है। क्या मैं आठ तारीख़ का वादा नोट कर लूँ, और अभी WhatsApp पर सुरक्षित पेमेंट लिंक भेज दूँ?",
+      "start": 31.13,
+      "end": 42.48
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ, भेज दीजिए।",
+      "start": 42.93,
+      "end": 44.12
+     },
+     {
+      "speaker": "agent",
+      "text": "हो गया। लिंक WhatsApp पर भेज दिया है, और आठ तारीख़ का वादा नोट हो गया है। तब तक मैं आगे की रिमाइंडर कॉल रोक दूँगी। कुछ और मदद चाहिए?",
+      "start": 44.42,
+      "end": 53.18
+     },
+     {
+      "speaker": "customer",
+      "text": "नहीं, बस।",
+      "start": 53.63,
+      "end": 54.77
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद शर्मा जी, आपका दिन शुभ हो।",
+      "start": 55.07,
+      "end": 57.68
+     }
+    ],
+    "agent": {
+     "name": "रितु",
+     "provider": "sarvam",
+     "voice": "ritu"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "amit"
+    }
+   },
+   {
+    "file": "gold-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 88.5,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "नमस्ते, क्या मेरी बात कपूर जी से हो रही है? मैं नेहा, अव्यक्त इंटेलीकॉल से बोल रही हूँ। हम बिज़नेस की कस्टमर कॉल्स को ऑटोमेट करने में मदद करते हैं। क्या आपके पास एक मिनट है?",
+      "start": 0.0,
+      "end": 14.14
+     },
+     {
+      "speaker": "customer",
+      "text": "थोड़ा व्यस्त हूँ, पर बोलिए, किस बारे में है?",
+      "start": 14.59,
+      "end": 17.17
+     },
+     {
+      "speaker": "agent",
+      "text": "जी, मैं संक्षेप में बताती हूँ। आपकी टीम काफ़ी इनबाउंड और आउटबाउंड कॉल्स करती होगी। रोज़ लगभग कितनी कॉल्स होती हैं?",
+      "start": 17.47,
+      "end": 29.83
+     },
+     {
+      "speaker": "customer",
+      "text": "यही कोई छह-सात सौ।",
+      "start": 30.28,
+      "end": 31.79
+     },
+     {
+      "speaker": "agent",
+      "text": "ये AI कॉलर के लिए बिल्कुल सही है। वो पहली कॉल और फ़ॉलो-अप संभाल सकता है, और इच्छुक ग्राहकों को आपकी टीम को सौंप देता है। क्या आप बता सकते हैं कि आपका मासिक कॉलिंग बजट लगभग कितना है?",
+      "start": 32.09,
+      "end": 49.91
+     },
+     {
+      "speaker": "customer",
+      "text": "कुछ तय नहीं है। शायद पचास हज़ार रुपये के आसपास।",
+      "start": 50.36,
+      "end": 53.67
+     },
+     {
+      "speaker": "agent",
+      "text": "ये ठीक रहेगा। मेरा सुझाव है कि हमारी टीम के साथ आपके अपने केस पर एक छोटा डेमो हो जाए। कल सुबह ग्यारह बजे या परसों दोपहर तीन बजे, कौन सा समय ठीक रहेगा?",
+      "start": 53.97,
+      "end": 70.34
+     },
+     {
+      "speaker": "customer",
+      "text": "परसों तीन बजे रखिए।",
+      "start": 70.79,
+      "end": 72.13
+     },
+     {
+      "speaker": "agent",
+      "text": "बहुत बढ़िया। परसों दोपहर तीन बजे का डेमो बुक हो गया है। इनवाइट मैं ईमेल और WhatsApp पर भेज रही हूँ।",
+      "start": 72.43,
+      "end": 82.24
+     },
+     {
+      "speaker": "customer",
+      "text": "ठीक है, धन्यवाद।",
+      "start": 82.69,
+      "end": 84.43
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद कपूर जी, आपका दिन शुभ हो!",
+      "start": 84.73,
+      "end": 87.96
+     }
+    ],
+    "agent": {
+     "name": "नेहा",
+     "provider": "sarvam",
+     "voice": "neha"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "dev"
+    }
+   },
+   {
+    "file": "gold-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 55.7,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं पूजा, सिटी केयर क्लिनिक से बोल रही हूँ। क्या मेरी बात अमित वर्मा जी से हो रही है?",
+      "start": 0.0,
+      "end": 6.8
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ, बोलिए।",
+      "start": 7.25,
+      "end": 8.04
+     },
+     {
+      "speaker": "agent",
+      "text": "मैं कल सुबह साढ़े दस बजे डॉक्टर मेहता के साथ आपके अपॉइंटमेंट की पुष्टि के लिए कॉल कर रही हूँ। सही मरीज़ की पहचान के लिए, क्या आप अपनी उम्र बता सकते हैं?",
+      "start": 8.34,
+      "end": 18.8
+     },
+     {
+      "speaker": "customer",
+      "text": "जी, बयालीस साल।",
+      "start": 19.25,
+      "end": 20.79
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद। क्या आप कल आ पाएँगे?",
+      "start": 21.09,
+      "end": 23.55
+     },
+     {
+      "speaker": "customer",
+      "text": "हम्म, साढ़े दस बजे थोड़ा मुश्किल है। क्या दोपहर में हो सकता है?",
+      "start": 24.0,
+      "end": 28.44
+     },
+     {
+      "speaker": "agent",
+      "text": "जी बिल्कुल। डॉक्टर मेहता कल दोपहर ढाई बजे, या परसों सुबह ग्यारह बजे उपलब्ध हैं। आपको कौन सा ठीक रहेगा?",
+      "start": 28.74,
+      "end": 35.89
+     },
+     {
+      "speaker": "customer",
+      "text": "कल ढाई बजे ठीक रहेगा।",
+      "start": 36.34,
+      "end": 37.96
+     },
+     {
+      "speaker": "agent",
+      "text": "हो गया, कल दोपहर ढाई बजे। आपका ब्लड टेस्ट है, इसलिए कृपया आठ घंटे पहले से कुछ न खाएँ। क्लिनिक की लोकेशन और आपका टोकन नंबर मैं अभी WhatsApp पर भेज रही हूँ।",
+      "start": 38.26,
+      "end": 50.51
+     },
+     {
+      "speaker": "customer",
+      "text": "ठीक है, धन्यवाद।",
+      "start": 50.96,
+      "end": 52.42
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद अमित जी, अपना ध्यान रखिए!",
+      "start": 52.72,
+      "end": 55.26
+     }
+    ],
+    "agent": {
+     "name": "पूजा",
+     "provider": "sarvam",
+     "voice": "pooja"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "rohan"
+    }
+   },
+   {
+    "file": "gold-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 74.6,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "नमस्ते, क्या मेरी बात करन से हो रही है? मैं काव्या, ब्राइटपाथ अकादमी से बोल रही हूँ। आपने हमारे JEE कोर्स के बारे में पूछताछ की थी।",
+      "start": 0.0,
+      "end": 9.54
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ जी, मैंने आपकी वेबसाइट पर फ़ॉर्म भरा था।",
+      "start": 9.99,
+      "end": 14.07
+     },
+     {
+      "speaker": "agent",
+      "text": "बहुत अच्छा, जल्दी जवाब देने के लिए धन्यवाद। आप कौन सी परीक्षा की तैयारी कर रहे हैं, और किस क्लास में हैं?",
+      "start": 14.37,
+      "end": 21.94
+     },
+     {
+      "speaker": "customer",
+      "text": "JEE की, मैं ग्यारहवीं में हूँ।",
+      "start": 22.39,
+      "end": 24.96
+     },
+     {
+      "speaker": "agent",
+      "text": "ठीक है। आपको क्लासरूम बैच चाहिए, या ऑनलाइन?",
+      "start": 25.26,
+      "end": 29.39
+     },
+     {
+      "speaker": "customer",
+      "text": "ऑनलाइन, मैं छोटे शहर में रहता हूँ। और फ़ीस कितनी है?",
+      "start": 29.84,
+      "end": 34.24
+     },
+     {
+      "speaker": "agent",
+      "text": "हमारे ऑनलाइन JEE बैच की फ़ीस दो साल के लिए एक लाख बीस हज़ार रुपये है, और एक छोटे टेस्ट के आधार पर तीस प्रतिशत तक की स्कॉलरशिप मिल सकती है।",
+      "start": 34.54,
+      "end": 43.78
+     },
+     {
+      "speaker": "customer",
+      "text": "ये ठीक लग रहा है। क्या मैं किसी काउंसलर से बात कर सकता हूँ?",
+      "start": 44.23,
+      "end": 47.68
+     },
+     {
+      "speaker": "agent",
+      "text": "जी बिल्कुल। मैं आपका फ़्री काउंसलिंग सेशन बुक कर सकती हूँ। शनिवार शाम पाँच बजे या रविवार सुबह ग्यारह बजे, कौन सा ठीक रहेगा?",
+      "start": 47.98,
+      "end": 56.68
+     },
+     {
+      "speaker": "customer",
+      "text": "रविवार ग्यारह बजे।",
+      "start": 57.13,
+      "end": 60.02
+     },
+     {
+      "speaker": "agent",
+      "text": "बुक हो गया। कोर्स ब्रोशर, फ़ीस की जानकारी और स्कॉलरशिप का लिंक मैं अभी WhatsApp पर भेज रही हूँ।",
+      "start": 60.32,
+      "end": 67.56
+     },
+     {
+      "speaker": "customer",
+      "text": "ठीक है, धन्यवाद।",
+      "start": 68.01,
+      "end": 69.68
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद करन, तैयारी के लिए आपको ढेर सारी शुभकामनाएँ!",
+      "start": 69.98,
+      "end": 74.12
+     }
+    ],
+    "agent": {
+     "name": "काव्या",
+     "provider": "sarvam",
+     "voice": "kavya"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "aditya"
+    }
+   },
+   {
+    "file": "gold-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 64.9,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "नमस्ते, क्या मेरी बात रोहित गुप्ता जी से हो रही है? मैं श्रुति, स्टाइलकार्ट से बोल रही हूँ। आपने आज कैश ऑन डिलीवरी ऑर्डर दिया है, शिप करने से पहले मैं उसकी पुष्टि के लिए कॉल कर रही हूँ।",
+      "start": 0.0,
+      "end": 11.74
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ, मैंने ऑर्डर किया था।",
+      "start": 12.19,
+      "end": 14.22
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद। ऑर्डर रनिंग शूज़ की एक जोड़ी का है, तीन हज़ार चार सौ निन्यानवे रुपये का। क्या ये सही है?",
+      "start": 14.52,
+      "end": 21.84
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ, सही है।",
+      "start": 22.29,
+      "end": 23.64
+     },
+     {
+      "speaker": "agent",
+      "text": "और क्या आप डिलीवरी का पता कन्फ़र्म कर सकते हैं? हमारे पास है: फ़्लैट चार सौ दो, लेक व्यू अपार्टमेंट्स, सेक्टर इक्कीस, पिन कोड एक एक शून्य शून्य सात पाँच।",
+      "start": 23.94,
+      "end": 35.57
+     },
+     {
+      "speaker": "customer",
+      "text": "माफ़ कीजिए, सेक्टर बाईस है, इक्कीस नहीं।",
+      "start": 36.02,
+      "end": 38.56
+     },
+     {
+      "speaker": "agent",
+      "text": "बताने के लिए धन्यवाद। मैंने सेक्टर बाईस कर दिया है। क्या अगले दो दिनों में कोई घर पर होगा जो कैश देकर ऑर्डर ले सके?",
+      "start": 38.86,
+      "end": 48.2
+     },
+     {
+      "speaker": "customer",
+      "text": "हाँ, मैं घर पर ही रहूँगा।",
+      "start": 48.65,
+      "end": 50.67
+     },
+     {
+      "speaker": "agent",
+      "text": "बहुत अच्छा। आपका ऑर्डर कन्फ़र्म हो गया है और डिस्पैच के लिए भेज दिया गया है। ट्रैकिंग लिंक जल्दी ही WhatsApp पर आ जाएगा।",
+      "start": 50.97,
+      "end": 58.88
+     },
+     {
+      "speaker": "customer",
+      "text": "बढ़िया, धन्यवाद।",
+      "start": 59.33,
+      "end": 61.11
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद रोहित जी, आपकी खरीदारी शुभ हो!",
+      "start": 61.41,
+      "end": 64.42
+     }
+    ],
+    "agent": {
+     "name": "श्रुति",
+     "provider": "sarvam",
+     "voice": "shruti"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "varun"
+    }
+   },
+   {
+    "file": "gold-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 46.0,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "स्काईलिंक ब्रॉडबैंड में कॉल करने के लिए धन्यवाद, मैं सिमरन बोल रही हूँ। मैं आपकी क्या मदद कर सकती हूँ?",
+      "start": 0.0,
+      "end": 5.62
+     },
+     {
+      "speaker": "customer",
+      "text": "जी, सुबह से मेरा इंटरनेट बंद है। राउटर में लाल लाइट जल रही है।",
+      "start": 6.07,
+      "end": 11.04
+     },
+     {
+      "speaker": "agent",
+      "text": "असुविधा के लिए खेद है। मैं चेक करती हूँ। कृपया अपना रजिस्टर्ड मोबाइल नंबर बताइए।",
+      "start": 11.34,
+      "end": 15.99
+     },
+     {
+      "speaker": "customer",
+      "text": "नौ आठ सात छह पाँच, चार तीन दो एक शून्य।",
+      "start": 16.44,
+      "end": 19.82
+     },
+     {
+      "speaker": "agent",
+      "text": "धन्यवाद। आपके इलाक़े में एक आउटेज दिख रहा है, जो दो घंटे पहले दर्ज हुआ था। शाम छह बजे तक ठीक होने की उम्मीद है।",
+      "start": 20.12,
+      "end": 27.09
+     },
+     {
+      "speaker": "customer",
+      "text": "छह बजे? मैं घर से काम करता हूँ, ये तो नहीं चलेगा। क्या मैं किसी से बात कर सकता हूँ?",
+      "start": 27.54,
+      "end": 33.82
+     },
+     {
+      "speaker": "agent",
+      "text": "जी बिल्कुल, मैं समझती हूँ। मैं आपको अभी सीनियर सपोर्ट एक्ज़ीक्यूटिव से जोड़ रही हूँ। अब तक की पूरी बात मैंने उन्हें बता दी है, तो आपको दोहराना नहीं पड़ेगा। कृपया लाइन पर बने रहिए।",
+      "start": 34.12,
+      "end": 44.51
+     },
+     {
+      "speaker": "customer",
+      "text": "ठीक है।",
+      "start": 44.96,
+      "end": 45.68
+     }
+    ],
+    "agent": {
+     "name": "सिमरन",
+     "provider": "sarvam",
+     "voice": "simran"
+    },
+    "customer": {
+     "provider": "sarvam",
+     "voice": "kabir"
+    }
+   }
+  ]
+ },
+ "silver": {
+  "label": "Silver · Indian English (Cartesia)",
+  "clips": [
+   {
+    "file": "silver-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 53.3,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, am I speaking with Rahul? This is Siya from Greenfield Homes. You enquired about our two-bedroom apartments yesterday.",
+      "start": 0.0,
+      "end": 7.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh, yes, hi. Yeah, I had filled in the form.",
+      "start": 7.49,
+      "end": 10.57
+     },
+     {
+      "speaker": "agent",
+      "text": "Great! Just a quick question so I can point you to the right option. Is this for your own stay, or an investment?",
+      "start": 10.87,
+      "end": 17.85
+     },
+     {
+      "speaker": "customer",
+      "text": "Mostly to live in. But, hmm, the budget is tight. I'm looking under seventy lakhs.",
+      "start": 18.3,
+      "end": 24.11
+     },
+     {
+      "speaker": "agent",
+      "text": "Understood. We have ready-to-move two-bedroom homes starting at sixty-two lakhs. Would you like to visit the site this Saturday?",
+      "start": 24.41,
+      "end": 31.3
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday is difficult... can we do Sunday morning?",
+      "start": 31.75,
+      "end": 35.03
+     },
+     {
+      "speaker": "agent",
+      "text": "Sunday works. I have ten thirty or eleven thirty. Which suits you better?",
+      "start": 35.33,
+      "end": 39.63
+     },
+     {
+      "speaker": "customer",
+      "text": "Ten thirty is fine.",
+      "start": 40.08,
+      "end": 41.15
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. I've booked Sunday at ten thirty, and I'm sending the address on WhatsApp right now. Anything else I can help with?",
+      "start": 41.45,
+      "end": 49.65
+     },
+     {
+      "speaker": "customer",
+      "text": "No, that's all. Thanks.",
+      "start": 50.1,
+      "end": 51.07
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Rahul. See you on Sunday!",
+      "start": 51.37,
+      "end": 52.83
+     }
+    ],
+    "agent": {
+     "name": "Siya",
+     "provider": "cartesia",
+     "voice": "4459a9a5-69d6-4680-b970-e13dc51845b6"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "4cd9f881-58f7-4969-876a-00983214c362"
+    }
+   },
+   {
+    "file": "silver-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI collection with identity check",
+    "duration": 49.2,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, may I speak with Mr. Sharma? This is Sana from Apex Finance, calling about your loan account.",
+      "start": 0.0,
+      "end": 5.24
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, speaking.",
+      "start": 5.69,
+      "end": 6.95
+     },
+     {
+      "speaker": "agent",
+      "text": "Before I share any details, for security, could you confirm your date of birth?",
+      "start": 7.25,
+      "end": 10.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Twelfth of March, nineteen eighty-five.",
+      "start": 11.35,
+      "end": 12.79
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, that matches. Your EMI of four thousand two hundred and fifty rupees was due on the fifth and is still pending. Will you be able to pay today?",
+      "start": 13.09,
+      "end": 20.26
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh, I forgot. My salary is delayed this month. It will come on the eighth.",
+      "start": 20.71,
+      "end": 24.06
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand, thank you for telling me. A late fee of two hundred rupees applies after the fifth. Shall I note a promise to pay on the eighth, and send you a secure payment link on WhatsApp right now?",
+      "start": 24.36,
+      "end": 33.74
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, please do that.",
+      "start": 34.19,
+      "end": 35.34
+     },
+     {
+      "speaker": "agent",
+      "text": "Done. The link is on WhatsApp, and your promise to pay on the eighth is noted. I'll pause further reminders until then. Anything else I can help with?",
+      "start": 35.64,
+      "end": 45.08
+     },
+     {
+      "speaker": "customer",
+      "text": "No, that's all.",
+      "start": 45.53,
+      "end": 46.59
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Sharma. Have a good day.",
+      "start": 46.89,
+      "end": 48.73
+     }
+    ],
+    "agent": {
+     "name": "Sana",
+     "provider": "cartesia",
+     "voice": "e6b71342-48f1-4c70-a13a-d197b176ff24"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "4877b818-c7fe-4c89-b1cf-eadf8e23da72"
+    }
+   },
+   {
+    "file": "silver-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 58.7,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, am I speaking with Mr. Kapoor? This is Riva from Avyukta IntelliCall. We help businesses automate their customer calls. Do you have a minute?",
+      "start": 0.0,
+      "end": 8.21
+     },
+     {
+      "speaker": "customer",
+      "text": "Uh, I'm a bit busy, but go ahead. What is this about?",
+      "start": 8.66,
+      "end": 11.59
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course, I'll keep it short. Your team handles a lot of inbound and outbound calls. Roughly how many calls does your team make every day?",
+      "start": 11.89,
+      "end": 19.25
+     },
+     {
+      "speaker": "customer",
+      "text": "Maybe around six or seven hundred.",
+      "start": 19.7,
+      "end": 21.31
+     },
+     {
+      "speaker": "agent",
+      "text": "That's a good fit for an AI caller. It can handle the first calls and follow-ups, and pass interested customers to your team. May I ask roughly what your monthly calling budget is?",
+      "start": 21.61,
+      "end": 32.35
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, nothing is fixed. Maybe around fifty thousand rupees.",
+      "start": 32.8,
+      "end": 37.02
+     },
+     {
+      "speaker": "agent",
+      "text": "That works well. I'd suggest a short demo with our team, on your own use case. Would tomorrow at eleven, or the day after tomorrow at three, be better?",
+      "start": 37.32,
+      "end": 46.06
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after, at three.",
+      "start": 46.51,
+      "end": 47.85
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Your demo is booked for the day after tomorrow at three p.m. I'm sending the invite by email and WhatsApp now.",
+      "start": 48.15,
+      "end": 54.21
+     },
+     {
+      "speaker": "customer",
+      "text": "Fine, thanks.",
+      "start": 54.66,
+      "end": 55.88
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Kapoor. Have a great day!",
+      "start": 56.18,
+      "end": 58.27
+     }
+    ],
+    "agent": {
+     "name": "Riva",
+     "provider": "cartesia",
+     "voice": "a631bc8b-ea1c-49bb-8dab-7a118afd11b8"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "910fb75e-1d20-4840-ac63-ac6b26a71bdc"
+    }
+   },
+   {
+    "file": "silver-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 40.9,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, this is Nisha from City Care Clinic. Am I speaking with Mr. Amit Verma?",
+      "start": 0.0,
+      "end": 4.53
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, speaking.",
+      "start": 4.98,
+      "end": 6.42
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm calling to confirm your appointment with Doctor Mehta tomorrow at ten thirty a.m. To make sure I have the right patient, could you tell me your age?",
+      "start": 6.72,
+      "end": 13.58
+     },
+     {
+      "speaker": "customer",
+      "text": "I'm forty-two.",
+      "start": 14.03,
+      "end": 14.84
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. Will you be able to attend tomorrow?",
+      "start": 15.14,
+      "end": 17.2
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, ten thirty is difficult. Can it be in the afternoon?",
+      "start": 17.65,
+      "end": 20.68
+     },
+     {
+      "speaker": "agent",
+      "text": "Sure. Doctor Mehta has two thirty tomorrow, or eleven a.m. the day after. Which do you prefer?",
+      "start": 20.98,
+      "end": 26.29
+     },
+     {
+      "speaker": "customer",
+      "text": "Two thirty works.",
+      "start": 26.74,
+      "end": 27.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Booked, tomorrow at two thirty. Since you have a blood test, please don't eat for eight hours before. I'm sending the clinic location and your token number on WhatsApp now.",
+      "start": 28.0,
+      "end": 35.84
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, got it. Thanks.",
+      "start": 36.29,
+      "end": 38.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Verma. Take care!",
+      "start": 38.78,
+      "end": 40.38
+     }
+    ],
+    "agent": {
+     "name": "Nisha",
+     "provider": "cartesia",
+     "voice": "0f14d8cb-f039-41fe-a813-a9b4bee7eed8"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "cb9c954d-bcaa-43ed-82bf-aeb5e88a3cb5"
+    }
+   },
+   {
+    "file": "silver-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 58.4,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, may I speak with Karan? This is Meera from Brightpath Academy. You enquired about our J E E course.",
+      "start": 0.0,
+      "end": 7.08
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, hi. I filled the form on your website.",
+      "start": 7.53,
+      "end": 9.38
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, thank you for the quick response. Which exam are you preparing for, and which class are you in?",
+      "start": 9.68,
+      "end": 14.38
+     },
+     {
+      "speaker": "customer",
+      "text": "J E E. I'm in class eleven.",
+      "start": 14.83,
+      "end": 16.65
+     },
+     {
+      "speaker": "agent",
+      "text": "Good. Are you looking for a classroom batch, or online?",
+      "start": 16.95,
+      "end": 20.28
+     },
+     {
+      "speaker": "customer",
+      "text": "Online, I live in a small town. And what's the fee?",
+      "start": 20.73,
+      "end": 23.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Our online J E E batch is one lakh twenty thousand rupees for two years, and you can get a scholarship of up to thirty percent based on a short test.",
+      "start": 24.0,
+      "end": 32.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Hmm, that sounds good. Can I speak to a counsellor?",
+      "start": 33.35,
+      "end": 36.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. I can book you a free counselling session. Would Saturday at five p.m., or Sunday at eleven a.m., suit you?",
+      "start": 36.36,
+      "end": 46.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Sunday at eleven.",
+      "start": 46.51,
+      "end": 47.72
+     },
+     {
+      "speaker": "agent",
+      "text": "Booked. I'm sending the course brochure, fee details and the scholarship link on WhatsApp now.",
+      "start": 48.02,
+      "end": 53.91
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, thank you.",
+      "start": 54.36,
+      "end": 55.17
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks, Karan. All the best with your preparation!",
+      "start": 55.47,
+      "end": 57.89
+     }
+    ],
+    "agent": {
+     "name": "Meera",
+     "provider": "cartesia",
+     "voice": "a81fccdc-5595-4dfc-ae76-4de6a515b8a2"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "6303e5fb-a0a7-48f9-bb1a-dd42c216dc5d"
+    }
+   },
+   {
+    "file": "silver-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 52.3,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, am I speaking with Mr. Rohit Gupta? This is Kavya from StyleKart. You placed a cash-on-delivery order today, and I'm calling to confirm it before we ship.",
+      "start": 0.0,
+      "end": 8.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, I did.",
+      "start": 8.49,
+      "end": 9.59
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. The order is one pair of running shoes for three thousand four hundred and ninety-nine rupees. Is that right?",
+      "start": 9.89,
+      "end": 17.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, that's right.",
+      "start": 17.63,
+      "end": 18.88
+     },
+     {
+      "speaker": "agent",
+      "text": "And can you confirm the delivery address? We have flat four oh two, Lake View Apartments, Sector twenty-one, pincode one one zero zero seven five.",
+      "start": 19.18,
+      "end": 27.85
+     },
+     {
+      "speaker": "customer",
+      "text": "Sorry, it's Sector twenty-two, not twenty-one.",
+      "start": 28.3,
+      "end": 31.68
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for catching that. I've updated it to Sector twenty-two. Will someone be home to pay cash on delivery in the next two days?",
+      "start": 31.98,
+      "end": 39.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Yes, I'll be home.",
+      "start": 40.31,
+      "end": 41.17
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Your order is confirmed and released for dispatch. You'll get a tracking link on WhatsApp shortly.",
+      "start": 41.47,
+      "end": 47.41
+     },
+     {
+      "speaker": "customer",
+      "text": "Great, thank you.",
+      "start": 47.86,
+      "end": 48.68
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Gupta. Enjoy your shoes!",
+      "start": 48.98,
+      "end": 51.79
+     }
+    ],
+    "agent": {
+     "name": "Kavya",
+     "provider": "cartesia",
+     "voice": "ce45ddca-5f4b-4047-ada3-3fce2bc78acd"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "53199cc1-d10d-4fe0-9129-af434b8dde20"
+    }
+   },
+   {
+    "file": "silver-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 40.9,
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thank you for calling Skylink Broadband, this is Esha. How can I help you today?",
+      "start": 0.0,
+      "end": 4.47
+     },
+     {
+      "speaker": "customer",
+      "text": "Hi, my internet has been down since morning. The router light is red.",
+      "start": 4.92,
+      "end": 9.29
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry about that. Let me check. May I have your registered mobile number?",
+      "start": 9.59,
+      "end": 14.38
+     },
+     {
+      "speaker": "customer",
+      "text": "Nine eight seven six five, four three two one zero.",
+      "start": 14.83,
+      "end": 18.61
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you. I can see an outage in your area, reported two hours ago. The estimated fix is by six p.m. today.",
+      "start": 18.91,
+      "end": 25.4
+     },
+     {
+      "speaker": "customer",
+      "text": "Six? I work from home, that's not acceptable. Can I speak to someone?",
+      "start": 25.85,
+      "end": 30.77
+     },
+     {
+      "speaker": "agent",
+      "text": "Absolutely, I understand. I'm transferring you to a senior support executive now. I've shared everything we discussed, so you won't need to repeat it. Please stay on the line.",
+      "start": 31.07,
+      "end": 39.35
+     },
+     {
+      "speaker": "customer",
+      "text": "Okay, thanks.",
+      "start": 39.8,
+      "end": 40.55
+     }
+    ],
+    "agent": {
+     "name": "Esha",
+     "provider": "cartesia",
+     "voice": "72656902-fb4b-4c31-af52-c3b68e2cae26"
+    },
+    "customer": {
+     "provider": "cartesia",
+     "voice": "205fc552-2cce-4307-baa1-598b9dc3dd01"
+    }
+   }
+  ]
+ }
+}
