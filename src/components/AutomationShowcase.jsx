@@ -39,7 +39,7 @@ export const AUTOMATION_CATEGORIES = [
     description: 'Call new leads within 60 seconds with human-like AI agents that pitch offerings, qualify budgets, and book meetings directly into your calendar.',
     image: '/sales-management-dashboard.jpg',
     imageAlt: 'AI Sales Calling CRM and lead conversion dashboard',
-    audioSample: '/samples-v2/industry-bpo.mp3',
+    audioSample: '/samples-v2/industry-mix-bpo.mp3',
     audioTitle: 'Sales Qualification Demo',
     workflow: {
       trigger: {
@@ -86,7 +86,7 @@ export const AUTOMATION_CATEGORIES = [
     description: 'Eliminate customer queue wait times with conversational voice assistants that resolve common inquiries, track orders, and escalate complex issues.',
     image: '/avyukta-communications-dashboard.png',
     imageAlt: 'AI Customer Support and omnichannel communications desk',
-    audioSample: '/samples-v2/industry-support.mp3',
+    audioSample: '/samples-v2/industry-mix-support.mp3',
     audioTitle: '24/7 Support Desk Demo',
     workflow: {
       trigger: {
@@ -178,7 +178,7 @@ export const AUTOMATION_CATEGORIES = [
     description: 'Automate overdue invoice reminders and payment collections with polite AI voice calls that send instant WhatsApp/SMS UPI payment links.',
     image: '/pricingai.png',
     imageAlt: 'Payment collections and invoice reminder automation',
-    audioSample: '/samples-v2/industry-banking.mp3',
+    audioSample: '/samples-v2/industry-mix-banking.mp3',
     audioTitle: 'Invoice Reminder Demo',
     workflow: {
       trigger: {
@@ -224,7 +224,7 @@ export const AUTOMATION_CATEGORIES = [
     description: 'High-speed cloud predictive dialing with sub-second call connect, answering machine detection (AMD), and carrier-grade 99.99% uptime.',
     image: '/dialer-india-hero.jpg',
     imageAlt: 'Enterprise cloud dialer and call center telephony setup',
-    audioSample: '/samples-v2/industry-bpo.mp3',
+    audioSample: '/samples-v2/industry-mix-bpo.mp3',
     audioTitle: 'Predictive Dialer Channel Demo',
     workflow: {
       trigger: {
