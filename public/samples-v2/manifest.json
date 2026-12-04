@@ -2906,43 +2906,49 @@
     "file": "industry-mix-realestate.mp3",
     "campaign": "realestate",
     "title": "Real Estate & Builders · Flat visit booking",
-    "duration": 24.7,
+    "duration": 29.1,
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello Rahul जी, मैं Neha बोल रही हूँ, Greenfield Homes से। आपने two-bedroom flat के बारे में पूछा था।",
+      "text": "हेलो! राहुल जी? मैं नेहा, Greenfield Homes से। कल आपने two-bedroom flat के लिए enquiry की थी।",
       "start": 0.0,
-      "end": 6.01
+      "end": 6.73
      },
      {
       "speaker": "customer",
-      "text": "Yes, I did. But I'm looking under seventy lakhs.",
-      "start": 6.46,
-      "end": 9.77
+      "text": "हाँ... हाँ, form भरा था मैंने। बोलिए।",
+      "start": 7.18,
+      "end": 11.11
      },
      {
       "speaker": "agent",
-      "text": "Sure, no problem. We have flats starting at sixty-five lakhs। क्या आप Sunday को site visit कर सकते हैं?",
-      "start": 10.07,
-      "end": 15.61
+      "text": "Budget का कुछ idea है आपका?",
+      "start": 11.41,
+      "end": 13.14
      },
      {
       "speaker": "customer",
-      "text": "हाँ, Sunday morning ठीक रहेगा।",
-      "start": 16.06,
-      "end": 18.19
+      "text": "देखिए, tight है... seventy lakh के अंदर चाहिए।",
+      "start": 13.59,
+      "end": 17.34
      },
      {
       "speaker": "agent",
-      "text": "Perfect! ग्यारह बजे का visit book कर दिया, location मैं WhatsApp पर भेज रही हूँ।",
-      "start": 18.49,
-      "end": 22.79
+      "text": "अरे, उसमें हो जाएगा! Sixty-five lakh से flats शुरू हैं। Sunday को site visit रख दूँ?",
+      "start": 17.64,
+      "end": 22.73
      },
      {
       "speaker": "customer",
-      "text": "Great, thanks.",
-      "start": 23.24,
-      "end": 24.33
+      "text": "हाँ हाँ, Sunday morning चलेगा।",
+      "start": 23.18,
+      "end": 25.32
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, ग्यारह बजे। Location WhatsApp कर देती हूँ।",
+      "start": 25.62,
+      "end": 28.58
      }
     ],
     "agent": {
@@ -2959,43 +2965,37 @@
     "file": "industry-mix-banking.mp3",
     "campaign": "banking",
     "title": "Banking & Financial · EMI reminder",
-    "duration": 24.1,
+    "duration": 25.9,
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello, क्या मैं Amit जी से बात कर रही हूँ? मैं Neha, Sunrise Bank से बोल रही हूँ।",
+      "text": "हेलो, अमित जी से बात हो रही है? मैं नेहा, Sunrise Bank से बोल रही हूँ।",
       "start": 0.0,
-      "end": 3.98
+      "end": 3.9
      },
      {
       "speaker": "customer",
-      "text": "Yes, speaking.",
-      "start": 4.43,
-      "end": 5.8
+      "text": "हाँ... हाँ जी, बोलिए। सब ठीक है ना?",
+      "start": 4.35,
+      "end": 8.3
      },
      {
       "speaker": "agent",
-      "text": "Sir, your EMI of twelve thousand five hundred rupees was due on the fourth। क्या आज payment हो पाएगा?",
-      "start": 6.1,
-      "end": 12.9
+      "text": "जी जी, बस एक reminder था। आपकी EMI, बारह हज़ार पाँच सौ की, चार तारीख को due थी।",
+      "start": 8.6,
+      "end": 14.25
      },
      {
       "speaker": "customer",
-      "text": "अरे हाँ, भूल गया था। Link भेज दीजिए।",
-      "start": 13.35,
-      "end": 15.88
+      "text": "अरे यार, मैं तो भूल ही गया! Salary late आई थी इस बार।",
+      "start": 14.7,
+      "end": 18.3
      },
      {
       "speaker": "agent",
-      "text": "Sure, I'm sending the UPI link by SMS right now। Payment के बाद आपका account regular हो जाएगा।",
-      "start": 16.18,
-      "end": 22.01
-     },
-     {
-      "speaker": "customer",
-      "text": "ठीक है, thank you।",
-      "start": 22.46,
-      "end": 23.76
+      "text": "कोई बात नहीं! मैं UPI link अभी SMS कर रही हूँ, बस tap करके pay कर दीजिए। Thank you, अमित जी!",
+      "start": 18.6,
+      "end": 25.4
      }
     ],
     "agent": {
@@ -3012,43 +3012,43 @@
     "file": "industry-mix-bpo.mp3",
     "campaign": "bpo",
     "title": "BPO & Call Centers · Outbound sales",
-    "duration": 25.2,
+    "duration": 27.3,
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello Dev जी, मैं Neha बोल रही हूँ, SpeedNet Broadband से। क्या दो minute बात कर सकते हैं?",
+      "text": "हेलो, देव जी? मैं नेहा, SpeedNet से। दो minute मिलेंगे?",
       "start": 0.0,
-      "end": 4.38
+      "end": 4.5
      },
      {
       "speaker": "customer",
-      "text": "Okay, but quickly please.",
-      "start": 4.83,
-      "end": 6.12
+      "text": "हम्म... जल्दी बोलिए, busy हूँ।",
+      "start": 4.95,
+      "end": 7.14
      },
      {
       "speaker": "agent",
-      "text": "Of course. We have a three hundred Mbps plan at eight ninety-nine a month। आपका अभी का internet कैसा चल रहा है?",
-      "start": 6.42,
-      "end": 13.54
+      "text": "Sure! Three hundred Mbps plan, eight ninety-nine रुपये महीना। आपका internet अभी कैसा चल रहा है?",
+      "start": 7.44,
+      "end": 14.0
      },
      {
       "speaker": "customer",
-      "text": "शाम को बहुत slow हो जाता है।",
-      "start": 13.99,
-      "end": 15.43
+      "text": "अरे, शाम को slow हो जाता है। Netflix रुक-रुक के चलता है।",
+      "start": 14.45,
+      "end": 17.89
      },
      {
       "speaker": "agent",
-      "text": "समझ गई। हमारा plan peak hours में भी stable रहता है। Can I book a free demo for tomorrow evening?",
-      "start": 15.73,
-      "end": 22.96
+      "text": "वही तो! हमारे plan में peak time पर भी speed नहीं गिरती। कल शाम free demo रख दूँ?",
+      "start": 18.19,
+      "end": 24.54
      },
      {
       "speaker": "customer",
-      "text": "हाँ, कल शाम को आ जाइए।",
-      "start": 23.41,
-      "end": 24.85
+      "text": "हाँ... ठीक है, आ जाइए।",
+      "start": 24.99,
+      "end": 26.98
      }
     ],
     "agent": {
@@ -3069,39 +3069,33 @@
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello Kabir जी, मैं Neha, CityCare Clinic से। कल सुबह साढ़े दस बजे Dr. Mehta के साथ आपकी appointment है।",
+      "text": "हेलो, कबीर जी? मैं नेहा, CityCare Clinic से। कल सुबह साढ़े दस बजे Dr. Mehta के साथ आपकी appointment है।",
       "start": 0.0,
-      "end": 6.23
+      "end": 7.1
      },
      {
       "speaker": "customer",
-      "text": "Can I come in the evening instead?",
-      "start": 6.68,
-      "end": 8.82
+      "text": "अरे... सुबह मुश्किल है। Evening में हो सकता है?",
+      "start": 7.55,
+      "end": 11.6
      },
      {
       "speaker": "agent",
-      "text": "Sure. Tomorrow five PM का slot available है। क्या वो ठीक रहेगा?",
-      "start": 9.12,
-      "end": 13.34
+      "text": "देखती हूँ... हाँ, कल शाम पाँच बजे slot खाली है। चलेगा?",
+      "start": 11.9,
+      "end": 16.38
      },
      {
       "speaker": "customer",
-      "text": "हाँ, five PM चलेगा।",
-      "start": 13.79,
-      "end": 15.3
+      "text": "हाँ हाँ, चलेगा।",
+      "start": 16.83,
+      "end": 18.09
      },
      {
       "speaker": "agent",
-      "text": "Done, appointment reschedule हो गई। Please bring your old reports, और दस मिनट पहले आइएगा।",
-      "start": 15.6,
-      "end": 20.59
-     },
-     {
-      "speaker": "customer",
-      "text": "ठीक है, thanks।",
-      "start": 21.04,
-      "end": 22.05
+      "text": "Done! पुरानी reports साथ लाइएगा। Take care, कबीर जी।",
+      "start": 18.39,
+      "end": 21.96
      }
     ],
     "agent": {
@@ -3118,43 +3112,43 @@
     "file": "industry-mix-education.mp3",
     "campaign": "education",
     "title": "Education & EdTech · Admissions counselling",
-    "duration": 29.6,
+    "duration": 26.8,
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello Rohan जी, मैं Neha बोल रही हूँ, BrightPath Institute से। आपने data science course के बारे में पूछा था।",
+      "text": "हेलो, रोहन जी? मैं नेहा, BrightPath Institute से। Data science course के बारे में पूछा था आपने।",
       "start": 0.0,
-      "end": 7.76
+      "end": 6.55
      },
      {
       "speaker": "customer",
-      "text": "Yes. What's the duration and the fees?",
-      "start": 8.21,
-      "end": 10.43
+      "text": "हाँ! Fees कितनी है, और time कितना लगता है?",
+      "start": 7.0,
+      "end": 10.4
      },
      {
       "speaker": "agent",
-      "text": "It's a six-month weekend course, fees one lakh twenty thousand, with easy EMI। क्या मैं एक free counselling session book कर दूँ?",
-      "start": 10.73,
-      "end": 19.7
+      "text": "Six महीने, weekend batch, fees one lakh twenty thousand। EMI भी है।",
+      "start": 10.7,
+      "end": 16.75
      },
      {
       "speaker": "customer",
-      "text": "हाँ, Saturday को रख दीजिए।",
-      "start": 20.15,
-      "end": 22.05
+      "text": "हम्म... पर पहले थोड़ा समझना है।",
+      "start": 17.2,
+      "end": 19.63
      },
      {
       "speaker": "agent",
-      "text": "Done! Saturday सुबह ग्यारह बजे, online। Link आपके email पर भेज रही हूँ।",
-      "start": 22.35,
-      "end": 27.83
+      "text": "बिल्कुल, free counselling रखते हैं। Saturday ग्यारह बजे, चलेगा?",
+      "start": 19.93,
+      "end": 23.98
      },
      {
       "speaker": "customer",
-      "text": "Great, thanks.",
-      "start": 28.28,
-      "end": 29.28
+      "text": "हाँ, ठीक है।",
+      "start": 24.43,
+      "end": 26.45
      }
     ],
     "agent": {
@@ -3171,37 +3165,37 @@
     "file": "industry-mix-ecommerce.mp3",
     "campaign": "ecommerce",
     "title": "E-commerce & Retail · COD order verification",
-    "duration": 21.4,
+    "duration": 27.1,
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello Varun जी, मैं Neha, StyleKart से। आपका Bluetooth speaker का order है, दो हज़ार तीन सौ रुपये, Cash on Delivery।",
+      "text": "हेलो, वरुण जी? मैं नेहा, StyleKart से। आपका Bluetooth speaker का order confirm करना था, दो हज़ार तीन सौ, Cash on Delivery।",
       "start": 0.0,
-      "end": 6.66
+      "end": 8.06
      },
      {
       "speaker": "customer",
-      "text": "Yes, that's mine. But the flat number should be four-twelve.",
-      "start": 7.11,
-      "end": 10.38
+      "text": "हाँ, मेरा ही है। पर... address में flat number गलत है, four-twelve होना चाहिए, four-oh-two नहीं।",
+      "start": 8.51,
+      "end": 15.46
      },
      {
       "speaker": "agent",
-      "text": "Thanks for telling me। मैंने address update कर दिया है, delivery परसों शाम तक होगी।",
-      "start": 10.68,
-      "end": 15.38
+      "text": "ओह, अच्छा हुआ आपने बताया! Update कर दिया, four-twelve। Delivery परसों शाम तक आ जाएगी।",
+      "start": 15.76,
+      "end": 20.99
      },
      {
       "speaker": "customer",
-      "text": "ठीक है, मैं available रहूँगा।",
-      "start": 15.83,
-      "end": 17.32
+      "text": "ठीक है, मैं घर पर ही रहूँगा।",
+      "start": 21.44,
+      "end": 23.2
      },
      {
       "speaker": "agent",
-      "text": "Perfect! Please keep the cash ready। Thank you Varun जी!",
-      "start": 17.62,
-      "end": 20.91
+      "text": "बढ़िया! बस cash ready रखिएगा। Thank you, वरुण जी!",
+      "start": 23.5,
+      "end": 26.61
      }
     ],
     "agent": {
@@ -3218,43 +3212,37 @@
     "file": "industry-mix-support.mp3",
     "campaign": "support",
     "title": "Customer Support · 24/7 inbound triage + handoff",
-    "duration": 23.6,
+    "duration": 25.5,
     "turns": [
      {
       "speaker": "agent",
-      "text": "Hello, TechHelp Support में आपका स्वागत है, मैं Neha बोल रही हूँ। How can I help you?",
+      "text": "Hello, TechHelp Support! मैं नेहा बोल रही हूँ, बताइए, क्या problem है?",
       "start": 0.0,
-      "end": 4.19
+      "end": 4.14
      },
      {
       "speaker": "customer",
-      "text": "मेरा internet कल रात से बंद है, router में red light है।",
-      "start": 4.64,
-      "end": 7.53
+      "text": "यार, internet कल रात से बंद है। Router में red light आ रही है।",
+      "start": 4.59,
+      "end": 9.63
      },
      {
       "speaker": "agent",
-      "text": "I'm sorry to hear that। आप router को बीस second के लिए restart करके देखिए।",
-      "start": 7.83,
-      "end": 12.85
+      "text": "ओह, sorry to hear that! Router को बीस second के लिए off करके फिर on कीजिए।",
+      "start": 9.93,
+      "end": 14.69
      },
      {
       "speaker": "customer",
-      "text": "किया, but still red light.",
-      "start": 13.3,
-      "end": 15.08
+      "text": "हाँ रुकिए... कर दिया। पर अभी भी red light है।",
+      "start": 15.14,
+      "end": 18.71
      },
      {
       "speaker": "agent",
-      "text": "Understood. मैं आपका ticket बना रही हूँ और call एक senior technician को transfer कर रही हूँ। Please stay on the line.",
-      "start": 15.38,
-      "end": 21.7
-     },
-     {
-      "speaker": "customer",
-      "text": "Okay, thank you.",
-      "start": 22.15,
-      "end": 23.24
+      "text": "Okay, ये line का issue लग रहा है। मैं ticket बनाकर senior technician से connect कर रही हूँ, line पर रहिएगा।",
+      "start": 19.01,
+      "end": 25.03
      }
     ],
     "agent": {
