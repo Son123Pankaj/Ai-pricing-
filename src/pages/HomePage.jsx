@@ -46,9 +46,9 @@ export default function HomePage({ navigateTo }) {
 
       {/* 8. FREQUENTLY ASKED QUESTIONS */}
 
-      <section id="faq" className="homepage-faq-wrap">
+      <div className="homepage-faq-wrap">
         <FaqSection />
-      </section>
+      </div>
 
       <div id="conversion" className="product-conversion-anchor">
         <BottomCta 
