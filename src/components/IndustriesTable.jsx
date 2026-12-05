@@ -8,7 +8,7 @@ import './IndustriesTable.css';
 const fmt = seconds => `${Math.floor((seconds || 0) / 60)}:${String(Math.floor((seconds || 0) % 60)).padStart(2, '0')}`;
 
 /**
- * Industries as a table: one row per industry. Picking a sample (S1..Sn) plays it and
+ * Industries as a table: one row per industry. Pressing play on a row plays its sample call and
  * updates that row's rate, language, gender and accent to match what you are hearing.
  */
 export default function IndustriesTable({ industries }) {
@@ -67,7 +67,7 @@ export default function IndustriesTable({ industries }) {
         </div>
         <p className="ind-note">
           {currency === 'INR'
-            ? 'Rates are per connected minute, excluding GST. Pick S1–S5 on a row to hear it and see its rate.'
+            ? 'Rates are per connected minute, excluding GST. Press play on a row to hear the call.'
             : `${currency} pricing is quoted on request. Showing sample details only.`}
         </p>
       </div>
@@ -122,12 +122,12 @@ export default function IndustriesTable({ industries }) {
                           <div className="ind-sample-buttons" role="group" aria-label={`${industry.title} sample calls`}>
                             {samples.map(sample => {
                               const on = active?.industry === industry.id && active.sample === sample.id && (status === 'playing' || status === 'loading');
-                              const label = `${sample.id}: ${sample.tier}, ${sample.language}, ${sample.gender} voice, ${sample.accent} accent, ${fmt(sample.duration)}`;
+                              const label = `${sample.tier}, ${sample.language}, ${sample.gender} voice, ${sample.accent} accent, ${fmt(sample.duration)}`;
                               return (
                                 <button key={sample.id} type="button" className={`ind-sample ${current.id === sample.id ? 'is-selected' : ''}`}
-                                  aria-pressed={current.id === sample.id} aria-label={`${on ? 'Pause' : 'Play'} ${label}`} title={label}
+                                  aria-label={`${on ? 'Pause' : 'Play'} ${label}`} title={label}
                                   onClick={() => pick(industry, sample)}>
-                                  {on ? <Pause size={14} /> : <Play size={14} />}{sample.id}
+                                  {on ? <Pause size={14} /> : <Play size={14} />}{on ? 'Pause' : 'Play call'}
                                 </button>
                               );
                             })}
@@ -137,11 +137,11 @@ export default function IndustriesTable({ industries }) {
                               <>
                                 <input className="ind-seek" type="range" min="0" max={duration || current.duration} step="0.1"
                                   value={Math.min(elapsed, duration || current.duration)} onChange={event => seek(Number(event.target.value))}
-                                  aria-label={`Seek within ${current.id}`} aria-valuetext={`${fmt(elapsed)} of ${fmt(duration || current.duration)}`} />
+                                  aria-label={`Seek within ${industry.title} sample`} aria-valuetext={`${fmt(elapsed)} of ${fmt(duration || current.duration)}`} />
                                 <span>{status === 'error' ? 'Audio unavailable' : `${fmt(elapsed)} / ${fmt(duration || current.duration)}`}</span>
                               </>
                             ) : (
-                              <span>{current.id} · {current.agent} · {fmt(current.duration)}</span>
+                              <span>{current.agent} · {fmt(current.duration)}</span>
                             )}
                             {playing && <span className="ind-live" aria-hidden="true">PLAYING</span>}
                           </div>

@@ -1,15 +1,11 @@
 import manifest from '../../public/samples-v2/manifest.json';
 import { PLANS } from './offer';
 
-// Samples offered for every industry in the Industries table (S1..Sn).
+// Sample offered for every industry in the Industries table: the Neha calls (ElevenLabs Text to Dialogue).
 // Each maps to a tier (which sets the rate) and describes what the listener will hear.
 // Only combinations that have a recorded call are listed here.
 const SAMPLE_DEFS = [
   { key: 'industry-mix', plan: 'platinum', language: 'Hindi + English', gender: 'Female', accent: 'Indian' },
-  { key: 'premium-indian', plan: 'platinum', language: 'English', gender: 'Female', accent: 'Indian' },
-  { key: 'premium-us', plan: 'platinum', language: 'English', gender: 'Female', accent: 'American' },
-  { key: 'gold', plan: 'gold', language: 'Hindi', gender: 'Female', accent: 'Indian' },
-  { key: 'silver', plan: 'silver', language: 'English', gender: 'Female', accent: 'Indian' },
 ];
 
 export const CURRENCIES = ['INR', 'USD', 'PHP', 'AED'];
