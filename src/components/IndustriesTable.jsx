@@ -58,12 +58,10 @@ export default function IndustriesTable({ industries }) {
 
       <div className="ind-scroll">
         <table className="ind-table">
-          <caption className="ind-sr">Industries, with a sample call and voice details for each</caption>
+          <caption className="ind-sr">Industries, with a sample call for each</caption>
           <thead>
             <tr>
               <th scope="col">Industry</th>
-              <th scope="col">Voice</th>
-              <th scope="col">Accent</th>
               <th scope="col">Samples</th>
             </tr>
           </thead>
@@ -96,8 +94,6 @@ export default function IndustriesTable({ industries }) {
                     </th>
                     {current ? (
                       <>
-                        <td data-label="Voice">{current.gender}</td>
-                        <td data-label="Accent">{current.accent}</td>
                         <td data-label="Samples" className="ind-samples-cell">
                           <div className="ind-sample-buttons" role="group" aria-label={`${industry.title} sample calls`}>
                             {samples.map(sample => {
@@ -121,19 +117,19 @@ export default function IndustriesTable({ industries }) {
                                 <span>{status === 'error' ? 'Audio unavailable' : `${fmt(elapsed)} / ${fmt(duration || current.duration)}`}</span>
                               </>
                             ) : (
-                              <span>{current.agent} · {fmt(current.duration)}</span>
+                              <span>{current.agent} · {current.gender} · {current.accent} · {fmt(current.duration)}</span>
                             )}
                             {playing && <span className="ind-live" aria-hidden="true">PLAYING</span>}
                           </div>
                         </td>
                       </>
                     ) : (
-                      <td colSpan={3} data-label="Samples" className="ind-empty">Sample call coming soon.</td>
+                      <td data-label="Samples" className="ind-empty">Sample call coming soon.</td>
                     )}
                   </tr>
                   {industry.bpaWorkflow && expanded && (
                     <tr className="ind-flow-row" id={flowId}>
-                      <td colSpan={4}>
+                      <td colSpan={2}>
                         <div className="ind-flow-tag"><Workflow size={13} style={{ color: industry.accent }} /> {industry.bpaWorkflow.tag}</div>
                         <ol className="ind-flow">
                           {industry.bpaWorkflow.steps.map(step => (
