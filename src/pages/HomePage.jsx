@@ -20,31 +20,31 @@ export default function HomePage({ navigateTo }) {
   return (
     <div className="studio-page studio-home conversion-home">
       
-      {/* 1. LARGE HIGH-CONVERSION AI SAAS HERO SECTION */}
+      {/* 1. HERO */}
       <HeroSection navigateTo={navigateTo} />
 
-      {/* 2. TRANSPARENT AI PRICING PLANS (Silver, Gold & Diamond) */}
+      {/* 2. PRICING PLANS (Bronze, Silver, Gold & Platinum) */}
       <PlanCards navigateTo={navigateTo} />
 
-      {/* 2.5 THE AVYUKTA ADVANTAGE (Why Avyukta - Lower Cost, 17+ Yrs, 700+ Clients, Full Telephony & AI) */}
-      <WhyAvyuktaSection navigateTo={navigateTo} />
-
-      {/* 3. DYNAMIC AI PRICING & PLATFORM WORKSPACE (BPA | CRM | Command Center | Sales) */}
-      <DynamicPricingSection navigateTo={navigateTo} />
-
-      {/* 3.5 OUR CLIENTS & OUR AFFILIATES SECTIONS (Continuous Marquees) */}
-      <DualMarquee />
-
-      {/* 4. WHAT DO YOU WANT TO AUTOMATE? (Interactive 12-Category Workflow Engine) */}
-      <AutomationShowcase navigateTo={navigateTo} />
-
-      {/* 5. INDUSTRIES WE SERVE */}
+      {/* 3. INDUSTRIES WE SERVE (sample calls per industry) */}
       <IndustriesSection navigateTo={navigateTo} />
 
-      {/* 6. ZERO RUNAWAY BILL GUARANTEE & CALL SAFETY (Auto-Disconnect, 10-Min Ceiling, 15s Silence VAD) */}
+      {/* 4. THE AVYUKTA ADVANTAGE (Lower Cost, 17+ Yrs, 700+ Clients, Full Telephony & AI) */}
+      <WhyAvyuktaSection navigateTo={navigateTo} />
+
+      {/* 5. WHAT DO YOU WANT TO AUTOMATE? (Interactive Workflow Engine) */}
+      <AutomationShowcase navigateTo={navigateTo} />
+
+      {/* 6. PLATFORM WORKSPACE (BPA | CRM | Command Center | Sales) */}
+      <DynamicPricingSection navigateTo={navigateTo} />
+
+      {/* 6.5 OUR CLIENTS & OUR AFFILIATES (Continuous Marquees) */}
+      <DualMarquee />
+
+      {/* 7. ZERO RUNAWAY BILL GUARANTEE & CALL SAFETY (Auto-Disconnect, 10-Min Ceiling, 15s Silence VAD) */}
       <CallSafetySection navigateTo={navigateTo} />
 
-      {/* 7. FREQUENTLY ASKED QUESTIONS */}
+      {/* 8. FREQUENTLY ASKED QUESTIONS */}
 
       <section id="faq" className="homepage-faq-wrap">
         <FaqSection />

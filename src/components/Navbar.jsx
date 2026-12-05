@@ -6,10 +6,10 @@ const SANDBOX_URL = 'https://ai.avyukta.in/';
 
 const LINKS = [
   { label: 'Pricing & voices', href: '/#pricing', id: 'pricing', aliases: ['plans-section'] },
-  { label: 'Platform', href: '/#platform-showcase', id: 'platform-showcase', aliases: ['product', 'platform'] },
+  { label: 'Industries', href: '/#industries', id: 'industries', aliases: [] },
   { label: 'Why Us', href: '/#why-avyukta', id: 'why-avyukta', aliases: ['why-us'] },
   { label: 'Automation', href: '/#automation-showcase', id: 'automation-showcase', aliases: ['automation', 'features'] },
-  { label: 'Industries', href: '/#industries', id: 'industries', aliases: [] },
+  { label: 'Platform', href: '/#platform-showcase', id: 'platform-showcase', aliases: ['product', 'platform'] },
   { label: 'Call Safety', href: '/#call-safety', id: 'call-safety', aliases: ['billing-safety', 'safety'] },
   { label: 'FAQs', href: '/#faq', id: 'faq', aliases: [] },
 ];
@@ -99,7 +99,7 @@ export default function Navbar({ currentPath, navigateTo, theme, toggleTheme }) 
       }
 
       // Find which section encompasses the active viewport reading line (approx 120px from top)
-      const offsetLine = 140;
+      const offsetLine = 200; // clicked sections land ~172px below the top, so the reading line must sit below that
       let matchedNavId = null;
 
       for (const sec of ALL_SECTIONS) {
