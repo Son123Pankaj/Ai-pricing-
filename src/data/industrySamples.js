@@ -8,17 +8,8 @@ const SAMPLE_DEFS = [
   { key: 'industry-mix', plan: 'platinum', language: 'Hindi + English', gender: 'Female', accent: 'Indian' },
 ];
 
-export const CURRENCIES = ['INR', 'USD', 'PHP', 'AED'];
-
 const planById = id => PLANS.find(plan => plan.id === id);
 const latinName = clip => (/^[\x00-\x7F]+$/.test(clip.agent.name) ? clip.agent.name : clip.agent.voice.charAt(0).toUpperCase() + clip.agent.voice.slice(1));
-
-/** Per-minute rate for a plan in a currency. Only INR has published rates; others are quoted on request. */
-export function formatRate(currency, plan) {
-  if (currency !== 'INR') return 'On request';
-  const rate = planById(plan)?.modular;
-  return rate == null ? 'On request' : `₹${rate.toFixed(2)}`;
-}
 
 export function industrySamples(campaign) {
   return SAMPLE_DEFS.map((def, index) => {
