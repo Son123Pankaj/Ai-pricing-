@@ -13,12 +13,22 @@ export const MODELS = {
   bundle: { label: 'All-in-One Package', detail: 'Package scope, phone charges, CRM and WhatsApp allowances must be confirmed in your quote.' },
 };
 export const COMMERCIAL_NOTE = 'Indicative rates from the existing offer, excluding GST. Referenced offers require a ₹10,000 initial recharge and may require 1,00,000+ minutes per month. Confirm eligibility, fixed fees, deposits and complete cost before activation.';
-const LEGACY_SAMPLES = PLANS.filter(plan => plan.id === 'bronze').flatMap(plan => manifest[plan.id].map((sample, index) => ({ id: `${plan.id}-${index + 1}`, plan: plan.id, tier: plan.name, name: sample.name.replaceAll('_', ' '), src: `/samples/${sample.file}` })));
-// Silver, Gold and Platinum use real two-speaker campaign calls (public/samples-v2). Platinum = Premium Indian + Premium US.
-const CALL_TIERS = { silver: ['silver'], gold: ['gold'], platinum: ['premium-indian', 'premium-us'] };
+const GREETING_TIERS = { silver: ['silver'], gold: ['gold'], platinum: ['premium-indian', 'premium-us'] };
 const speakerName = clip => /^[\x00-\x7F]+$/.test(clip.agent.name) ? clip.agent.name : clip.agent.voice.charAt(0).toUpperCase() + clip.agent.voice.slice(1);
-const CALL_SAMPLES = PLANS.filter(plan => CALL_TIERS[plan.id]).flatMap(plan => CALL_TIERS[plan.id].flatMap(key => callManifest[key].clips).map((clip, index) => ({ id: `${plan.id}-${index + 1}`, plan: plan.id, tier: plan.name, name: speakerName(clip), src: `/samples-v2/${clip.file}`, desc: clip.title, context: clip.title.split(' · ')[0] })));
-export const SAMPLES = PLANS.flatMap(plan => [...LEGACY_SAMPLES, ...CALL_SAMPLES].filter(sample => sample.plan === plan.id));
+
+export const SAMPLES = PLANS.flatMap(plan => {
+  const greetings = plan.id === 'bronze'
+    ? manifest.bronze.map(sample => ({ file: sample.file, name: sample.name.replaceAll('_', ' ') }))
+    : GREETING_TIERS[plan.id].flatMap(tier => callManifest[tier].clips.map(clip => ({ file: clip.file, name: speakerName(clip) })));
+
+  return greetings.map((greeting, index) => ({
+    id: `${plan.id}-${index + 1}`,
+    plan: plan.id,
+    tier: plan.name,
+    name: greeting.name,
+    src: `/voice-greetings/${greeting.file}`,
+  }));
+});
 export const rateLabel = value => Number(value).toFixed(2);
 export const demoUrl = (plan = '', voice = '') => `/contact?${new URLSearchParams({ ...(plan && { plan }), ...(voice && { voice }) })}`;
 export const normalizePlan = value => value === 'diamond' ? 'platinum' : PLANS.some(plan => plan.id === value) ? value : '';

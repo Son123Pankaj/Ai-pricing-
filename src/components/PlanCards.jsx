@@ -105,45 +105,6 @@ export const PLAN_QOS = {
   }
 };
 
-// Context-oriented business call metadata mapping (Sir Review Point 5 & 6)
-const SAMPLE_DETAILS = {
-  // Bronze (bronze-1.mp3 through bronze-4.mp3) - Transactional / Basic Inbound
-  'bronze-1': { label: 'Aarav', desc: '[Transactional] Flight & Booking Status Alert', context: 'Transactional Alert' },
-  'bronze-2': { label: 'Diya', desc: '[Healthcare Alert] Clinic OPD Appointment Reminder', context: 'Appointment Reminder' },
-  'bronze-3': { label: 'Kavya', desc: '[Inbound Info] Working Hours & Location FAQs', context: 'Inbound FAQ' },
-  'bronze-4': { label: 'Ananya', desc: '[Delivery Alert] E-Commerce Order Out for Delivery', context: 'Courier Dispatch' },
-
-  // Silver (silver-1.mp3 through silver-8.mp3) - Conversational Inbound & Reminders
-  'silver-1': { label: 'Achird', desc: '[Inbound Reception] Front-Desk Routing & Transfer', context: 'Front-Desk Reception' },
-  'silver-2': { label: 'Aoede', desc: '[Service Reminder] AMC Maintenance & Renewal Booking', context: 'Service Booking' },
-  'silver-3': { label: 'Charon', desc: '[Event RSVP] Corporate Webinar & Summit Invitation', context: 'Event RSVP' },
-  'silver-4': { label: 'Kore', desc: '[Verification] Account Activation & Secondary Authentication', context: 'OTP / Verification' },
-  'silver-5': { label: 'Leda', desc: '[Support Triage] Customer Care First-Line Triage', context: 'Customer Triage' },
-  'silver-6': { label: 'Orus', desc: '[Order Desk] Return & Exchange Verification', context: 'Order Verification' },
-  'silver-7': { label: 'Achernar', desc: '[Billing Desk] Invoice Clarification & Payment Query', context: 'Billing Inbound' },
-  'silver-8': { label: 'Algenib', desc: '[CSAT Survey] Post-Service Customer Satisfaction', context: 'Survey & Feedback' },
-
-  // Gold (gold-1.mp3 through gold-8.mp3) - High-Conversion Outbound & Multilingual (Most Popular)
-  'gold-1': { label: 'Aditya', desc: '[Outbound Cold Calling] Bilingual Hindi/English Sales Pitch', context: 'Outbound Cold Call' },
-  'gold-2': { label: 'Ritu', desc: '[EMI Collections] Hindi Payment Reminder + WhatsApp UPI', context: 'EMI & Collections' },
-  'gold-3': { label: 'Ashutosh', desc: '[Real Estate Sales] Budget Qualification & Flat Visit Booking', context: 'Real Estate Sales' },
-  'gold-4': { label: 'Priya', desc: '[Warm Transfer] High-Value Lead with Live Supervisor Handoff', context: 'Supervisor Handoff' },
-  'gold-5': { label: 'Neha', desc: '[Healthcare Care] Post-Consultation Follow-Up & Medicine Guidance', context: 'Healthcare Follow-up' },
-  'gold-6': { label: 'Rahul', desc: '[B2B SaaS Closer] Commercial Telecom Budget Discovery', context: 'B2B Sales Pitch' },
-  'gold-7': { label: 'Pooja', desc: '[WhatsApp Follow-Up] Post-Call Brochure & Deal Closing', context: 'WhatsApp Closing' },
-  'gold-8': { label: 'Rohan', desc: '[Urgent Re-Engagement] Dormant Lead Win-Back & Limited Offer', context: 'Lead Win-Back' },
-
-  // Platinum (platinum-1.mp3 through platinum-8.mp3) - Executive Brand Ambassador & Enterprise High-Trust (₹11)
-  'platinum-1': { label: 'Indian Origin 3', desc: '[Executive Ambassador] High-Trust BFSI & Wealth Management', context: 'Executive Sales' },
-  'platinum-2': { label: 'Indian Origin 2', desc: '[100+ Channel High-Priority] Urgent Enterprise Announcement', context: 'High-Concurrency Outbound' },
-  'platinum-3': { label: 'Indian Origin', desc: '[Sentiment Intelligence] Adaptive Empathy for Customer Escalations', context: 'Crisis Escalation' },
-  'platinum-4': { label: 'Roger', desc: '[Global Corporate Desk] International B2B Executive Account Care', context: 'Global Enterprise' },
-  'platinum-5': { label: 'Sarah', desc: '[Luxury Concierge] VIP Hospitality & High-Touch Inbound Desk', context: 'VIP Concierge' },
-  'platinum-6': { label: 'Laura', desc: '[Expressive Empathy] Patient Oncology & Care Coordination', context: 'Sensitive Care' },
-  'platinum-7': { label: 'Charlie', desc: '[Enterprise SaaS Closer] Multi-Stakeholder Enterprise Contract', context: 'Strategic Closing' },
-  'platinum-8': { label: 'George', desc: '[Dedicated Carrier SLA] Mission-Critical 99.99% Telecom Core Calling', context: 'Carrier Core SLA' }
-};
-
 const formatTime = (secs) => {
   if (isNaN(secs) || !secs) return '00:00';
   const m = Math.floor(secs / 60);
@@ -197,7 +158,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
     }));
   };
 
-  // Play genuine MP3 from /samples/ folder
+  // Play the selected tier greeting
   const playSample = async (cardId, sampleItem) => {
     if (!audioRef.current || !sampleItem) return;
 
@@ -331,7 +292,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
   return (
     <section id="pricing" className="studio-plan-section" aria-label="Transparent AI Voice & Call Pricing">
       <span id="plans-section" className="section-anchor" aria-hidden="true" style={{ position: 'relative', top: '-86px', display: 'block', visibility: 'hidden' }} />
-      {/* Hidden real audio player streaming genuine prerecorded MP3s from /samples/ */}
+      {/* Player for plan greetings on the home page */}
       <audio 
         ref={audioRef}
         onTimeUpdate={handleTimeUpdate}
@@ -462,7 +423,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
             const isDropdownOpen = openDropdownCard === plan.id;
             const qosInfo = PLAN_QOS[plan.id] || PLAN_QOS.silver;
             
-            // Available genuine audio samples from /samples/ manifest for this plan
+            // Greetings for this tier
             const tierSamples = SAMPLES.filter(s => s.plan === plan.id);
             const currentSampleId = activeSampleByCard[plan.id] || tierSamples[0]?.id;
             const currentSample = tierSamples.find(s => s.id === currentSampleId) || tierSamples[0];
@@ -526,7 +487,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                   <a className="card-voice-dropdown-btn pricing-sample-link"
                     href={`/pricing?plan=${plan.id}#voice-samples`}
                     onClick={event => local(event, `/pricing?plan=${plan.id}#voice-samples`)}>
-                    <Volume2 size={16} aria-hidden="true"/> Hear {plan.name} samples
+                    <Volume2 size={16} aria-hidden="true"/> Hear {plan.name} greetings
                   </a>
                 ) : <div className="card-voice-dropdown-wrapper">
                   <button
@@ -536,7 +497,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
                     aria-controls={`voice-menu-${plan.id}`}
-                    title={`Open ${DISPLAY_NAMES[plan.id]} Original Voice Samples`}
+                    title={`Open ${DISPLAY_NAMES[plan.id]} Voice Greetings`}
                   >
                     <div className="dropdown-btn-main">
                       <Volume2 size={16} className={`voice-icon ${isCardPlaying ? 'voice-icon-pulsing' : ''}`} />
@@ -545,7 +506,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                           ? `Playing: ${currentSample?.name} (${formatTime(playbackState.currentTime)} / ${formatTime(playbackState.duration)})`
                           : isCardPaused 
                             ? `Paused · ${currentSample?.name}`
-                            : `Original Voices · ${DISPLAY_NAMES[plan.id]} (${currentSample?.name})`
+                            : `Greetings · ${DISPLAY_NAMES[plan.id]} (${currentSample?.name})`
                         }
                       </span>
                     </div>
@@ -566,23 +527,21 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                       id={`voice-menu-${plan.id}`}
                       className="card-voice-dropdown-menu animate-dropdown-fade"
                       role="region"
-                      aria-label={`${CARD_TITLES[plan.id]} Original Voice Controls`}
+                      aria-label={`${CARD_TITLES[plan.id]} Greeting Controls`}
                     >
                       <div className="dropdown-menu-header">
                         <span className="dropdown-header-badge">
-                          <Sparkles size={12} /> ORIGINAL SAMPLES · {DISPLAY_NAMES[plan.id].toUpperCase()}
+                          <Sparkles size={12} /> GREETINGS · {DISPLAY_NAMES[plan.id].toUpperCase()}
                         </span>
                         <span className="dropdown-header-rate">
-                          {tierSamples.length} Genuine Recordings
+                          {tierSamples.length} Voice Greetings
                         </span>
                       </div>
 
-                      {/* List of Real Voice Audio Samples from /samples/ */}
                       <div className="dropdown-options-list" role="radiogroup" aria-label={`${DISPLAY_NAMES[plan.id]} Voice Options`}>
                         {tierSamples.map(sampleItem => {
                           const isSelected = currentSampleId === sampleItem.id;
                           const isThisPlaying = isSelected && isCardPlaying;
-                          const details = sampleItem.desc ? { desc: sampleItem.desc } : (SAMPLE_DETAILS[sampleItem.id] || { desc: `${sampleItem.tier} Voice Sample` });
 
                           return (
                             <button
@@ -592,7 +551,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                               aria-checked={isSelected}
                               className={`dropdown-option-row ${isSelected ? 'selected' : ''}`}
                               onClick={() => playSample(plan.id, sampleItem)}
-                              title={`Listen to original audio: ${sampleItem.name} (${sampleItem.src.split('/').pop()})`}
+                              title={`Hear ${sampleItem.name}'s greeting`}
                             >
                               <div className="option-radio-dot">
                                 <span className={`dot-inner ${isSelected ? 'active' : ''}`} />
@@ -600,12 +559,10 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                               <div className="option-text-group">
                                 <div className="option-title-row">
                                   <strong>{sampleItem.name}</strong>
-                                  <span className="sample-file-tag">{sampleItem.src.split('/').pop()}</span>
                                   {isThisPlaying && (
                                     <span className="live-playing-badge">PLAYING</span>
                                   )}
                                 </div>
-                                <p className="option-desc">{details.desc}</p>
                               </div>
                             </button>
                           );
@@ -680,7 +637,6 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                       <div className="dropdown-track-wrap">
                         <div className="dropdown-time-strip">
                           <span>{formatTime(isCardActive ? playbackState.currentTime : 0)}</span>
-                          <span className="sample-file-pill">{currentSample?.src.split('/').pop()}</span>
                           <span>{formatTime(isCardActive ? playbackState.duration : 0)}</span>
                         </div>
                         <div className="dropdown-track-bar">

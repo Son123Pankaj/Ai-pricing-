@@ -1,7 +1,7 @@
 import React from 'react';
 import PlanCards from '../components/PlanCards';
 import VolumeCalculator from '../components/VolumeCalculator';
-import CampaignSamples from '../components/CampaignSamples';
+import VoiceLibrary from '../components/VoiceLibrary';
 import FaqSection from '../components/FaqSection';
 import { CUSTOMER_FAQS, normalizePlan } from '../data/offer';
 import { Eyebrow, BottomCta } from '../components/StudioParts';
@@ -11,7 +11,7 @@ export default function PricingPage({ navigateTo }) {
   const plan = normalizePlan(new URLSearchParams(window.location.search).get('plan'));
   const pricingPath = plan ? `/pricing?plan=${plan}` : '/pricing';
   const shortcuts = [
-    ['voice-samples', 'Listen to samples'],
+    ['voice-samples', 'Listen to greetings'],
     ['pricing', 'Compare plans'],
     ['volume', 'Estimate monthly costs'],
   ];
@@ -29,8 +29,10 @@ export default function PricingPage({ navigateTo }) {
       </nav>
     </section>
     <section id="voice-samples" className="studio-section sample-section">
-      <div id="campaign-samples" className="studio-container">
-        <CampaignSamples key={plan} initialPlan={plan} navigateTo={navigateTo}/>
+      <div id="campaign-samples" className="studio-container pricing-voice-studio">
+        <VoiceLibrary key={plan} initialPlan={plan} navigateTo={navigateTo}/>
+        <a className="studio-text-link" href="/#industries"
+          onClick={event => { event.preventDefault(); navigateTo('/#industries'); }}>Hear full conversations in Industries</a>
       </div>
     </section>
     <PlanCards navigateTo={navigateTo} useSampleLinks/>
