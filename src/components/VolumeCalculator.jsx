@@ -1,7 +1,53 @@
 import React, { useState } from 'react';
 import { PLANS, VOLUME_BANDS, volumeBandFor, rateLabel } from '../data/offer';
+
+const MAX_MINUTES = 1200000;
+
 export default function VolumeCalculator() {
   const [minutes, setMinutes] = useState(60000);
+  const [draft, setDraft] = useState('60000');
+  const valid = Number.isInteger(Number(draft)) && Number(draft) >= 1 && Number(draft) <= MAX_MINUTES;
   const band = volumeBandFor(minutes);
-  return <section className="studio-section volume-estimate" id="volume"><div className="studio-container"><div className="studio-section-heading centered"><span className="studio-eyebrow">SEPARATE VOLUME-OFFER ILLUSTRATION</span><h2>Planning more calls?</h2><p>The existing volume offer uses a separate rate schedule from the plans above. These figures are illustrations, not automatic discounts or a final quote.</p></div><div className="volume-panel"><div className="volume-presets" role="group" aria-label="Illustrative monthly minute bands">{VOLUME_BANDS.map(item => <button key={item.label} type="button" aria-pressed={item === band} onClick={() => setMinutes(item.preset)}>{item.label}</button>)}</div><label htmlFor="estimate-minutes">Estimated monthly connected minutes</label><input id="estimate-minutes" type="number" min="1" max="1200000" step="1" value={minutes} onChange={event => {const value = Number(event.target.value); setMinutes(Math.min(1200000, Math.max(1, Number.isFinite(value) ? value : 1)));}}/><input type="range" min="1" max="1200000" step="1" value={minutes} aria-label="Adjust monthly connected minutes" onChange={event => setMinutes(Number(event.target.value))}/><div className="volume-results" aria-live="polite">{PLANS.map(plan => <article key={plan.id}><h3>{plan.name}</h3><strong>₹{rateLabel(band[plan.id])}<small>/min</small></strong><span>₹{(minutes * band[plan.id]).toLocaleString('en-IN', {maximumFractionDigits: 2})} estimated AI usage</span></article>)}</div><p><strong>Band:</strong> {band.label} minutes/month. Rate eligibility requires an agreed offer. Excludes GST, phone charges, fixed fees and deposits. Individual call rounding may change actual usage.</p></div></div></section>;
+
+  const chooseMinutes = value => {
+    setMinutes(value);
+    setDraft(String(value));
+  };
+
+  return <section className="studio-section volume-estimate" id="volume">
+    <div className="studio-container">
+      <div className="studio-section-heading centered">
+        <h2>Estimate monthly AI usage</h2>
+        <p>The calculator uses a separate volume offer. Ask us to confirm which rates your usage qualifies for.</p>
+      </div>
+      <div className="volume-panel">
+        <div className="volume-presets" role="group" aria-label="Monthly minute bands">
+          {VOLUME_BANDS.map(item => <button key={item.label} type="button"
+            aria-pressed={valid && item === band} onClick={() => chooseMinutes(item.preset)}>{item.label}</button>)}
+        </div>
+        <label htmlFor="estimate-minutes">Estimated monthly connected minutes</label>
+        <input id="estimate-minutes" type="number" min="1" max={MAX_MINUTES} step="1" value={draft}
+          aria-invalid={!valid} aria-describedby={valid ? undefined : 'estimate-minutes-help'}
+          onChange={event => {
+            setDraft(event.target.value);
+            if (event.target.validity.valid && event.target.value) setMinutes(event.target.valueAsNumber);
+          }}/>
+        {!valid && <p id="estimate-minutes-help">Enter a whole number from 1 to 12,00,000 to update the estimate.</p>}
+        <input type="range" min="1" max={MAX_MINUTES} step="1" value={minutes}
+          aria-label="Adjust monthly connected minutes" onChange={event => chooseMinutes(event.target.valueAsNumber)}/>
+        <div aria-live="polite">
+          {valid && <>
+            <div className="volume-results">
+              {PLANS.map(plan => <article key={plan.id}>
+                <h3>{plan.name}</h3>
+                <strong>₹{rateLabel(band[plan.id])}<small>/min</small></strong>
+                <span>₹{(minutes * band[plan.id]).toLocaleString('en-IN', { maximumFractionDigits: 2 })} estimated AI usage</span>
+              </article>)}
+            </div>
+            <p><strong>Band:</strong> {band.label} minutes/month. Estimates exclude GST, phone charges, fixed fees and deposits. Call rounding can affect actual usage.</p>
+          </>}
+        </div>
+      </div>
+    </div>
+  </section>;
 }

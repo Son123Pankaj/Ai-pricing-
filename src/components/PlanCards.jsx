@@ -100,7 +100,7 @@ export const PLAN_QOS = {
     interruption: 'Sentiment-Adaptive Empathy',
     languages: 'Hyper-Local Accents + Custom Clones',
     concurrency: '100+ Dedicated Channels',
-    useCase: 'Executive Brand Ambassador (₹11)',
+    useCase: 'Executive Brand Ambassador',
     badge: 'Executive Brand Trust'
   }
 };
@@ -151,7 +151,7 @@ const formatTime = (secs) => {
   return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 };
 
-export default function PlanCards({ navigateTo }) {
+export default function PlanCards({ navigateTo, useSampleLinks = false }) {
   const [model, setModel] = useState('modular');
   const [showQosTable, setShowQosTable] = useState(false);
   const [openDropdownCard, setOpenDropdownCard] = useState(null); // 'bronze' | 'silver' | 'gold' | 'platinum' | null
@@ -345,8 +345,8 @@ export default function PlanCards({ navigateTo }) {
         
         <div className="studio-plan-heading">
           <div>
-            <h2>AI Pricing <span className="studio-accent">Plans.</span></h2>
-            <p>Choose the right voice tier for your callers. Listen to genuine recorded samples, compare verified call features, and request a tailored quote.</p>
+            <h2>{useSampleLinks ? "Compare plans" : <>AI Pricing <span className="studio-accent">Plans.</span></>}</h2>
+            <p>{useSampleLinks ? "Compare AI minutes and package rates, then request a quote for your setup." : "Compare voice tiers, listen to samples and request a quote for your setup."}</p>
           </div>
         </div>
 
@@ -383,10 +383,10 @@ export default function PlanCards({ navigateTo }) {
                 <thead>
                   <tr>
                     <th>Quality Parameter</th>
-                    <th>Bronze (₹3.50/m)</th>
-                    <th>Silver (₹5.00/m)</th>
-                    <th className="th-featured">Gold · Recommended (₹9.00/m)</th>
-                    <th>Platinum · Executive (₹11.00/m)</th>
+                    <th>Bronze</th>
+                    <th>Silver</th>
+                    <th className="th-featured">Gold · Recommended</th>
+                    <th>Platinum · Executive</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -437,13 +437,23 @@ export default function PlanCards({ navigateTo }) {
                     <td>OTPs, Alerts &amp; Simple FAQs</td>
                     <td>Inbound Reception &amp; Reminders</td>
                     <td className="td-featured"><strong>Outbound Cold Calls &amp; Sales Deals</strong></td>
-                    <td><strong>Executive Brand Ambassador (₹11)</strong></td>
+                    <td><strong>Executive Brand Ambassador</strong></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         )}
+
+        {useSampleLinks && <div className="pricing-model">
+          <div className="studio-plan-toggle" role="group" aria-label="Pricing model">
+            {Object.entries(MODELS).map(([id, option]) => (
+              <button key={id} type="button" className={id === model ? 'active' : ''}
+                aria-pressed={id === model} onClick={() => setModel(id)}>{option.label}</button>
+            ))}
+          </div>
+          <p aria-live="polite">{MODELS[model].detail}</p>
+        </div>}
 
         {/* The 4 Plan Cards: BRONZE | SILVER | GOLD | PLATINUM */}
         <div className="studio-plan-grid conversion-plan-grid">
@@ -512,7 +522,13 @@ export default function PlanCards({ navigateTo }) {
                 </ul>
 
                 {/* Independent Card-Wise Voice Dropdown Component (Below Content) */}
-                <div className="card-voice-dropdown-wrapper">
+                {useSampleLinks ? (
+                  <a className="card-voice-dropdown-btn pricing-sample-link"
+                    href={`/pricing?plan=${plan.id}#voice-samples`}
+                    onClick={event => local(event, `/pricing?plan=${plan.id}#voice-samples`)}>
+                    <Volume2 size={16} aria-hidden="true"/> Hear {plan.name} samples
+                  </a>
+                ) : <div className="card-voice-dropdown-wrapper">
                   <button
                     type="button"
                     className={`card-voice-dropdown-btn ${isDropdownOpen ? 'active' : ''} ${isCardActive ? 'has-audio' : ''}`}
@@ -678,13 +694,13 @@ export default function PlanCards({ navigateTo }) {
                       </div>
                     </div>
                   )}
-                </div>
+                </div>}
 
                 <div className="plan-conversion-actions">
                   <a 
                     className={`studio-plan-cta ${isGold ? 'primary' : ''}`} 
-                    href={demoUrl(plan.id, currentSample?.name)} 
-                    onClick={event => local(event, demoUrl(plan.id, currentSample?.name))}
+                    href={demoUrl(plan.id, useSampleLinks ? undefined : currentSample?.name)}
+                    onClick={event => local(event, demoUrl(plan.id, useSampleLinks ? undefined : currentSample?.name))}
                   >
                     <span>Request {DISPLAY_NAMES[plan.id] || plan.name} demo</span>
                     <ArrowUpRight size={16} />
