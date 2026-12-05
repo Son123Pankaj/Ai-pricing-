@@ -205,7 +205,7 @@ export default function WhyAvyuktaSection({ navigateTo }) {
               <ShieldCheck size={32} />
             </div>
             <div className="refund-text-group">
-              <h4 className="refund-title">⭐ 72-Hour Refund Policy (Paid PoC Phase)</h4>
+              <h4 className="refund-title">72-Hour Refund Policy (Paid PoC Phase)</h4>
               <p className="refund-desc">
                 Evaluate Avyukta AI Voice Agents, dialers, and SIP routing in your live business environment with zero financial risk. Complete commercial confidence before full-scale deployment.
               </p>

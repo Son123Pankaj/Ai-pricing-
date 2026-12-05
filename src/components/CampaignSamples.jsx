@@ -43,7 +43,7 @@ export default function CampaignSamples({ navigateTo, initialTier = 'premium-ind
   const demoLink = `/contact?${new URLSearchParams({ voice: clip?.agent?.name || '', campaign })}`;
 
   return <section className="campaign-samples" aria-label="Sample calls by campaign">
-    <div className="cs-head"><h2>Hear a real call, not a greeting</h2><p>Pick a voice tier and a campaign. Each sample is a full conversation between an AI agent and a customer.</p></div>
+    <div className="cs-head"><h2>Hear a real call, not a greeting</h2><p>Pick a voice tier and a campaign. Each sample is a full conversation between an AI agent and a customer. Agent names differ between samples to show the range of voices. Your agent's voice and name are set up for your brand.</p></div>
     <div className="cs-card">
       {clip && <audio ref={audio} key={clip.src} src={getAssetUrl(clip.src)} preload="none"
         onLoadedMetadata={event => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
