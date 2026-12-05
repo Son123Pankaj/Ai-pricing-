@@ -39,8 +39,8 @@ export const AUTOMATION_CATEGORIES = [
     description: 'Call new leads within 60 seconds with human-like AI agents that pitch offerings, qualify budgets, and book meetings directly into your calendar.',
     image: '/sales-management-dashboard.jpg',
     imageAlt: 'AI Sales Calling CRM and lead conversion dashboard',
-    audioSample: '/samples-v2/industry-mix-bpo.mp3',
-    audioTitle: 'Sales Qualification Demo',
+    audioSample: '/voice-greetings/industry-mix-bpo.mp3',
+    audioTitle: 'Sales call greeting',
     workflow: {
       trigger: {
         step: '01',
@@ -86,8 +86,8 @@ export const AUTOMATION_CATEGORIES = [
     description: 'Eliminate customer queue wait times with conversational voice assistants that resolve common inquiries, track orders, and escalate complex issues.',
     image: '/avyukta-communications-dashboard.png',
     imageAlt: 'AI Customer Support and omnichannel communications desk',
-    audioSample: '/samples-v2/industry-mix-support.mp3',
-    audioTitle: '24/7 Support Desk Demo',
+    audioSample: '/voice-greetings/industry-mix-support.mp3',
+    audioTitle: 'Support call greeting',
     workflow: {
       trigger: {
         step: '01',
@@ -178,8 +178,8 @@ export const AUTOMATION_CATEGORIES = [
     description: 'Automate overdue invoice reminders and payment collections with polite AI voice calls that send instant WhatsApp/SMS UPI payment links.',
     image: '/pricingai.png',
     imageAlt: 'Payment collections and invoice reminder automation',
-    audioSample: '/samples-v2/industry-mix-banking.mp3',
-    audioTitle: 'Invoice Reminder Demo',
+    audioSample: '/voice-greetings/industry-mix-banking.mp3',
+    audioTitle: 'Payment reminder greeting',
     workflow: {
       trigger: {
         step: '01',
@@ -224,8 +224,8 @@ export const AUTOMATION_CATEGORIES = [
     description: 'High-speed cloud predictive dialing with sub-second call connect, answering machine detection (AMD), and carrier-grade 99.99% uptime.',
     image: '/dialer-india-hero.jpg',
     imageAlt: 'Enterprise cloud dialer and call center telephony setup',
-    audioSample: '/samples-v2/industry-mix-bpo.mp3',
-    audioTitle: 'Predictive Dialer Channel Demo',
+    audioSample: '/voice-greetings/industry-mix-bpo.mp3',
+    audioTitle: 'Outbound dialer greeting',
     workflow: {
       trigger: {
         step: '01',
@@ -328,6 +328,7 @@ export default function AutomationShowcase({ navigateTo }) {
     setIsPlaying(false);
     setAudioProgress(0);
     setAudioCurrentTime(0);
+    setAudioDuration(0);
     setSelectedId(id);
   };
 
@@ -589,7 +590,7 @@ export default function AutomationShowcase({ navigateTo }) {
 
                   <h4 className="voice-demo-title">{selectedCategory.audioTitle}</h4>
                   <p className="voice-demo-desc">
-                    Listen to a real prerecorded conversational voice interaction for this automation workflow.
+                    Hear the opening of a prerecorded call for this workflow.
                   </p>
 
                   {/* Audio Controls */}
@@ -607,7 +608,7 @@ export default function AutomationShowcase({ navigateTo }) {
                       <div className="voice-time-row">
                         <span className="time-val">{formatTime(audioCurrentTime)}</span>
                         <span className="time-divider">/</span>
-                        <span className="time-val">{formatTime(audioDuration || 14)}</span>
+                        <span className="time-val">{audioDuration ? formatTime(audioDuration) : '—'}</span>
                       </div>
                       
                       {/* Audio Progress Bar */}

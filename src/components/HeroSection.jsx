@@ -233,7 +233,7 @@ export default function HeroSection({ navigateTo }) {
                       <X size={15} />
                     </button>
                   </div>
-                  <VoiceLibrary navigateTo={navigateTo} isVisible={isVoiceOpen} greetingsOnly />
+                  <VoiceLibrary navigateTo={navigateTo} isVisible={isVoiceOpen} />
                 </div>
               </div>
 
