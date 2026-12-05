@@ -1,4 +1,6 @@
-.ind-table-wrap{margin:8px auto 0;max-width:1000px}
+.ind-table-wrap {
+  margin-block: 8px 24px;
+}
 .ind-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ind-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 0 14px}
 .ind-currency{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
