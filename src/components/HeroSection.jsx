@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   ArrowUpRight, 
   Phone, 
@@ -24,42 +24,33 @@ const FEATURE_CHIPS = [
 
 export default function HeroSection({ navigateTo }) {
   const [isVoiceOpen, setIsVoiceOpen] = useState(false);
-  const leaveTimerRef = useRef(null);
+  const voicePanel = useRef(null);
+  const voiceTrigger = useRef(null);
 
-  const handleMouseEnter = useCallback(() => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
-    }
-    setIsVoiceOpen(true);
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
-    leaveTimerRef.current = setTimeout(() => {
-      setIsVoiceOpen(false);
-    }, 280);
-  }, []);
-
-  const handleToggle = useCallback(() => {
-    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
-    setIsVoiceOpen(prev => !prev);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+  const closeVoice = () => {
     setIsVoiceOpen(false);
-  }, []);
+    voiceTrigger.current?.focus();
+  };
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isVoiceOpen) {
-        handleClose();
+    if (!isVoiceOpen) return;
+
+    const handleOutsideClick = event => {
+      if (!voicePanel.current?.contains(event.target) && !voiceTrigger.current?.contains(event.target)) {
+        setIsVoiceOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isVoiceOpen, handleClose]);
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') closeVoice();
+    };
+
+    document.addEventListener('pointerdown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isVoiceOpen]);
 
   const handleNav = (e, path) => {
     e.preventDefault();
@@ -181,8 +172,6 @@ export default function HeroSection({ navigateTo }) {
           <div className="hero-right-col">
             <div 
               className={`hero-interactive-stage ${isVoiceOpen ? 'overlay-active' : ''}`}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
             >
               
               {/* UPPER AREA: Enlarged AI Caller Portrait (25-40% Scale Increase, 100% Unobstructed) */}
@@ -204,7 +193,8 @@ export default function HeroSection({ navigateTo }) {
                 <button
                   type="button"
                   className={`hero-voice-preview-trigger ${isVoiceOpen ? 'active' : ''}`}
-                  onClick={handleToggle}
+                  ref={voiceTrigger}
+                  onClick={() => setIsVoiceOpen(value => !value)}
                   aria-expanded={isVoiceOpen}
                   aria-controls="voice-samples"
                   aria-label="Explore AI Voices"
@@ -213,17 +203,18 @@ export default function HeroSection({ navigateTo }) {
                     <Headphones size={17} />
                   </span>
                   <span className="trigger-label">Explore AI Voices</span>
-                  <span className="trigger-badge-live">Live Preview</span>
                 </button>
               </div>
 
-              {/* OVERLAY AREA: Full Voice Studio Card displayed over the Girl on Hover / Tap */}
+              {/* OVERLAY AREA: Full Voice Studio Card opened by the Explore AI Voices button */}
               <div 
-                id="voice-samples" 
+                id="voice-samples"
+                ref={voicePanel}
                 className={`hero-voice-studio-wrap hero-voice-studio-overlay ${isVoiceOpen ? 'is-open' : ''}`}
                 role="region"
                 aria-label="Interactive AI Voice Studio"
                 aria-hidden={!isVoiceOpen}
+                inert={!isVoiceOpen}
               >
                 <div className="voice-studio-decorative-tilt" aria-hidden="true" />
                 <div className="voice-studio-card-inner">
@@ -235,14 +226,14 @@ export default function HeroSection({ navigateTo }) {
                     <button
                       type="button"
                       className="overlay-dismiss-btn"
-                      onClick={handleClose}
+                      onClick={closeVoice}
                       aria-label="Close Voice Studio"
                       title="Close Voice Studio (Esc)"
                     >
                       <X size={15} />
                     </button>
                   </div>
-                  <VoiceLibrary navigateTo={navigateTo} isVisible={isVoiceOpen} />
+                  <VoiceLibrary navigateTo={navigateTo} isVisible={isVoiceOpen} greetingsOnly />
                 </div>
               </div>
 
