@@ -1,0 +1,68 @@
+.studio-plan-grid .studio-plan-card {
+  gap: 10px;
+}
+
+.studio-plan-grid .studio-plan-card-top {
+  display: grid;
+  align-items: start;
+  gap: 6px;
+  min-height: 0;
+}
+
+.plan-card-identifiers {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan-card-identifiers .studio-plan-symbol,
+.plan-card-identifiers .plan-recommended-badge,
+.studio-plan-grid .studio-plan-card h3.plan-main-title {
+  margin: 0;
+}
+
+.plan-card-identifiers .plan-recommended-badge {
+  align-self: center;
+  letter-spacing: 0.04em;
+}
+
+.studio-plan-grid .card-qos-pills-row {
+  margin-top: 0 !important;
+}
+
+.studio-plan-grid .studio-plan-price {
+  min-height: 0;
+  margin: 0;
+}
+
+.studio-plan-grid .studio-plan-card .plan-feature-list {
+  border-top: 1px solid var(--studio-stroke);
+  padding-top: 12px;
+  margin: 0;
+}
+
+.studio-plan-grid .card-voice-dropdown-wrapper,
+.studio-plan-grid .pricing-sample-link {
+  margin: 0 !important;
+}
+
+.studio-plan-grid .plan-conversion-actions {
+  margin: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 769px) {
+  @supports (grid-template-rows: subgrid) {
+    .studio-plan-grid .studio-plan-card {
+      display: grid !important;
+      grid-template-rows: subgrid;
+      grid-row: span 9;
+      align-items: start;
+    }
+
+    .studio-plan-grid .studio-plan-card-top {
+      grid-template-rows: subgrid;
+      grid-row: span 5;
+    }
+  }
+}

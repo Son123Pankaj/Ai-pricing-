@@ -18,7 +18,7 @@ const speakerName = clip => /^[\x00-\x7F]+$/.test(clip.agent.name) ? clip.agent.
 
 export const SAMPLES = PLANS.flatMap(plan => {
   const greetings = plan.id === 'bronze'
-    ? manifest.bronze.map(sample => ({ file: sample.file, name: sample.name.replaceAll('_', ' ') }))
+    ? manifest.bronze.map(sample => ({ file: sample.greeting, name: sample.name.replaceAll('_', ' ') }))
     : GREETING_TIERS[plan.id].flatMap(tier => callManifest[tier].clips.map(clip => ({ file: clip.file, name: speakerName(clip) })));
 
   return greetings.map((greeting, index) => ({
