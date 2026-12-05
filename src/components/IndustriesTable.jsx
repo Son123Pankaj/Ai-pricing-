@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Play, Pause, ChevronDown, Workflow } from 'lucide-react';
-import { CURRENCIES, formatRate, industrySamples } from '../data/industrySamples';
+import { industrySamples } from '../data/industrySamples';
 import { getAssetUrl } from '../utils/assetUrl';
 import { claimPlayback, onOtherPlayback } from '../utils/playback';
 import './IndustriesTable.css';
@@ -8,13 +8,11 @@ import './IndustriesTable.css';
 const fmt = seconds => `${Math.floor((seconds || 0) / 60)}:${String(Math.floor((seconds || 0) % 60)).padStart(2, '0')}`;
 
 /**
- * Industries as a table: one row per industry. Pressing play on a row plays its sample call and
- * updates that row's rate, language, gender and accent to match what you are hearing.
+ * Industries as a table: one row per industry, with the voice details and a sample call to play.
  */
 export default function IndustriesTable({ industries }) {
   const owner = useId();
   const audio = useRef(null);
-  const [currency, setCurrency] = useState('INR');
   const [selected, setSelected] = useState({});
   const [active, setActive] = useState(null); // { industry, sample }
   const [status, setStatus] = useState('idle');
@@ -58,28 +56,12 @@ export default function IndustriesTable({ industries }) {
         onEnded={() => { setStatus('ended'); setElapsed(0); }}
         onError={() => setStatus('error')} />
 
-      <div className="ind-toolbar">
-        <div className="ind-currency" role="group" aria-label="Currency">
-          <span>Currency</span>
-          {CURRENCIES.map(code => (
-            <button key={code} type="button" aria-pressed={currency === code} onClick={() => setCurrency(code)}>{code}</button>
-          ))}
-        </div>
-        <p className="ind-note">
-          {currency === 'INR'
-            ? 'Rates are per connected minute, excluding GST. Press play on a row to hear the call.'
-            : `${currency} pricing is quoted on request. Showing sample details only.`}
-        </p>
-      </div>
-
       <div className="ind-scroll">
         <table className="ind-table">
-          <caption className="ind-sr">Industries, with sample calls, voice details and per-minute rates</caption>
+          <caption className="ind-sr">Industries, with a sample call and voice details for each</caption>
           <thead>
             <tr>
               <th scope="col">Industry</th>
-              <th scope="col">Rate / min</th>
-              <th scope="col">Language</th>
               <th scope="col">Voice</th>
               <th scope="col">Accent</th>
               <th scope="col">Samples</th>
@@ -114,8 +96,6 @@ export default function IndustriesTable({ industries }) {
                     </th>
                     {current ? (
                       <>
-                        <td data-label="Rate / min"><strong className="ind-rate">{formatRate(currency, current.plan)}</strong><small>{current.tier}</small></td>
-                        <td data-label="Language">{current.language}</td>
                         <td data-label="Voice">{current.gender}</td>
                         <td data-label="Accent">{current.accent}</td>
                         <td data-label="Samples" className="ind-samples-cell">
@@ -148,12 +128,12 @@ export default function IndustriesTable({ industries }) {
                         </td>
                       </>
                     ) : (
-                      <td colSpan={5} data-label="Samples" className="ind-empty">Sample call coming soon.</td>
+                      <td colSpan={3} data-label="Samples" className="ind-empty">Sample call coming soon.</td>
                     )}
                   </tr>
                   {industry.bpaWorkflow && expanded && (
                     <tr className="ind-flow-row" id={flowId}>
-                      <td colSpan={6}>
+                      <td colSpan={4}>
                         <div className="ind-flow-tag"><Workflow size={13} style={{ color: industry.accent }} /> {industry.bpaWorkflow.tag}</div>
                         <ol className="ind-flow">
                           {industry.bpaWorkflow.steps.map(step => (
