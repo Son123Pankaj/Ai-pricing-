@@ -379,7 +379,10 @@
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--studio-stroke);
-  background: var(--studio-surface-subtle, rgba(0, 0, 0, 0.04));
+  /* Subtle shimmer shows while the lazy-loaded preview image is still on its way; the opaque image covers it. */
+  background: linear-gradient(110deg, rgba(148,163,184,.07) 8%, rgba(148,163,184,.16) 18%, rgba(148,163,184,.07) 33%) var(--studio-surface-subtle, rgba(0, 0, 0, 0.04));
+  background-size: 200% 100%;
+  animation: auto-media-shimmer 1.4s linear infinite;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
   display: flex;
   justify-content: center;
@@ -737,3 +740,6 @@
     height: auto;
   }
 }
+
+@keyframes auto-media-shimmer { to { background-position-x: -200%; } }
+@media (prefers-reduced-motion: reduce) { .auto-media-frame { animation: none; } }

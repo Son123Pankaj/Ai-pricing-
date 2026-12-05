@@ -259,7 +259,7 @@ export default function WhoWeAre() {
             <div className="poc-refund-left">
               <ShieldCheck size={28} className="text-emerald" />
               <div className="poc-refund-text">
-                <b>⭐ 72-Hour Refund Policy (During Paid PoC Phase)</b>
+                <b>72-Hour Refund Policy (During Paid PoC Phase)</b>
                 <p>Evaluate Avyukta AI Voice Agents and SIP routing in your live environment with zero financial risk.</p>
               </div>
             </div>

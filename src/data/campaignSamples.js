@@ -3,8 +3,8 @@ import manifest from '../../public/samples-v2/manifest.json';
 // Pre-rendered two-speaker sample calls: 4 voice tiers x 7 campaigns.
 // Files live in /public/samples-v2 and are static: no TTS is called when a visitor plays them.
 export const CAMPAIGN_TIERS = [
-  { id: 'premium-indian', label: 'Premium · Indian', hint: 'Most expressive, Indian accent' },
-  { id: 'premium-us', label: 'Premium · US', hint: 'Most expressive, US accent' },
+  { id: 'premium-indian', label: 'Platinum · Indian', hint: 'Most expressive, Indian accent' },
+  { id: 'premium-us', label: 'Platinum · US', hint: 'Most expressive, US accent' },
   { id: 'gold', label: 'Gold · Hindi', hint: 'Hindi and Hinglish' },
   { id: 'silver', label: 'Silver', hint: 'Natural English' },
 ];

@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Bot, X, Sparkles, PhoneCall } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Bot, X, Sparkles, PhoneCall, MessageCircle } from 'lucide-react';
 import VoiceAssistantPreview from './VoiceAssistantPreview';
 
 export default function FloatingActions() {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const dockRef = useRef(null);
 
   // Close assistant on Escape key
   useEffect(() => {
@@ -15,6 +17,16 @@ export default function FloatingActions() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isAssistantOpen]);
 
+  // Collapse the quick-contact menu on Escape or when clicking elsewhere
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setIsMenuOpen(false); };
+    const onDown = (e) => { if (dockRef.current && !dockRef.current.contains(e.target)) setIsMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
+  }, [isMenuOpen]);
+
   // Verified company WhatsApp link configured in repository (+91 85600 00600)
   const whatsappUrl = `https://wa.me/918560000600?text=${encodeURIComponent(
     'Hello Avyukta Intellicall, I would like to know more about your services.'
@@ -22,7 +34,9 @@ export default function FloatingActions() {
 
   return (
     <>
-      <div className="floating-actions-dock" aria-label="Quick contact and AI assistant">
+      <div className="floating-actions-dock" ref={dockRef} aria-label="Quick contact and AI assistant">
+        {isMenuOpen && (
+        <div className="floating-actions-list" id="floating-actions-list">
         {/* 1. Official Direct Call Floating Button (+91 85600 00600) */}
         <a 
           href="tel:+918560000600"
@@ -53,7 +67,7 @@ export default function FloatingActions() {
         <button
           type="button"
           className={`floating-btn floating-ai-btn ${isAssistantOpen ? 'active' : ''}`}
-          onClick={() => setIsAssistantOpen(prev => !prev)}
+          onClick={() => { setIsAssistantOpen(prev => !prev); setIsMenuOpen(false); }}
           aria-expanded={isAssistantOpen}
           aria-controls="floating-ai-drawer"
           aria-label={isAssistantOpen ? 'Close AI Assistant' : 'Open Avyukta AI Assistant'}
@@ -63,6 +77,22 @@ export default function FloatingActions() {
           <Bot size={20} className="floating-ai-icon" />
           <span className="floating-ai-badge">AI</span>
           <span className="floating-btn-tooltip">Ask AI Assistant</span>
+        </button>
+        </div>
+        )}
+
+        {/* One collapsed button instead of three always-visible ones, so page content is not covered */}
+        <button
+          type="button"
+          className={`floating-btn floating-main-btn ${isMenuOpen ? 'active' : ''}`}
+          onClick={() => setIsMenuOpen(prev => !prev)}
+          aria-expanded={isMenuOpen}
+          aria-controls="floating-actions-list"
+          aria-label={isMenuOpen ? 'Close contact options' : 'Open contact options: call, WhatsApp or AI assistant'}
+          title="Call, WhatsApp or ask AI"
+        >
+          {isMenuOpen ? <X size={20} /> : <MessageCircle size={20} />}
+          {!isMenuOpen && <span className="floating-ai-badge">AI</span>}
         </button>
       </div>
 
