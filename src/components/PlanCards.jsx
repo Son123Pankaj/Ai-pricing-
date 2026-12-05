@@ -8,6 +8,7 @@ import {
   Play, 
   Square, 
   ChevronDown,
+  X,
   PhoneCall, 
   Zap, 
   ShieldCheck, 
@@ -131,6 +132,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
   });
 
   const audioRef = useRef(null);
+  const voiceDialogRef = useRef(null);
 
   // Audio event listeners
   const handleTimeUpdate = () => {
@@ -217,20 +219,20 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
     setPlaybackState(prev => ({ ...prev, status: 'idle', currentTime: 0 }));
   };
 
-  // Toggle Dropdown for a specific card
-  const handleToggleDropdown = (planId) => {
-    if (openDropdownCard === planId) {
-      // Closing this dropdown: stop audio if this card was playing
-      if (playbackState.cardId === planId) {
-        stopSample();
-      }
-      setOpenDropdownCard(null);
-    } else {
-      // Opening another card's dropdown: stop any existing audio immediately
-      stopSample();
-      setOpenDropdownCard(planId);
-    }
+  const openVoiceDialog = planId => {
+    stopSample();
+    setOpenDropdownCard(planId);
   };
+
+  const closeVoiceDialog = () => {
+    stopSample();
+    voiceDialogRef.current?.close();
+    setOpenDropdownCard(null);
+  };
+
+  useEffect(() => {
+    if (openDropdownCard) voiceDialogRef.current?.showModal();
+  }, [openDropdownCard]);
 
   // Stop audio when another component plays audio globally
   useEffect(() => {
@@ -247,32 +249,6 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
       }
     };
   }, []);
-
-  // Handle click outside to close dropdown and stop audio cleanly
-  useEffect(() => {
-    if (!openDropdownCard) return;
-
-    const handleClickOutside = (e) => {
-      if (!e.target.closest('.card-voice-dropdown-wrapper')) {
-        stopSample();
-        setOpenDropdownCard(null);
-      }
-    };
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        stopSample();
-        setOpenDropdownCard(null);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [openDropdownCard]);
 
   const local = (event, path) => {
     if (!navigateTo) return;
@@ -436,7 +412,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
               <article 
                 id={`plan-${plan.id}`} 
                 key={plan.id} 
-                className={`studio-plan-card plan-tier-${plan.id} ${isGold ? 'featured' : ''} ${isDropdownOpen ? 'dropdown-active' : ''} ${isCardActive ? 'has-audio-playing' : ''}`}
+                className={`studio-plan-card plan-tier-${plan.id} ${isGold ? 'featured' : ''} ${isCardActive ? 'has-audio-playing' : ''}`}
               >
                 {isGold && (
                   <div className="plan-recommended-badge">
@@ -493,11 +469,10 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                   <button
                     type="button"
                     className={`card-voice-dropdown-btn ${isDropdownOpen ? 'active' : ''} ${isCardActive ? 'has-audio' : ''}`}
-                    onClick={() => handleToggleDropdown(plan.id)}
+                    onClick={() => openVoiceDialog(plan.id)}
                     aria-expanded={isDropdownOpen}
-                    aria-haspopup="true"
-                    aria-controls={`voice-menu-${plan.id}`}
-                    title={`Open ${DISPLAY_NAMES[plan.id]} Voice Greetings`}
+                    aria-haspopup="dialog"
+                    aria-controls={isDropdownOpen ? `voice-menu-${plan.id}` : undefined}
                   >
                     <div className="dropdown-btn-main">
                       <Volume2 size={16} className={`voice-icon ${isCardPlaying ? 'voice-icon-pulsing' : ''}`} />
@@ -521,21 +496,29 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                     </div>
                   </button>
 
-                  {/* Dropdown Menu with Original Prerecorded MP3 Voices */}
+                  {/* Keep the greeting controls outside the card grid layout. */}
                   {isDropdownOpen && (
-                    <div 
+                    <dialog
+                      ref={voiceDialogRef}
                       id={`voice-menu-${plan.id}`}
-                      className="card-voice-dropdown-menu animate-dropdown-fade"
-                      role="region"
-                      aria-label={`${CARD_TITLES[plan.id]} Greeting Controls`}
+                      className="card-voice-dropdown-menu"
+                      aria-labelledby={`voice-heading-${plan.id}`}
+                      onCancel={event => { event.preventDefault(); closeVoiceDialog(); }}
+                      onClick={event => {
+                        if (event.target !== event.currentTarget) return;
+                        const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+                        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+                          closeVoiceDialog();
+                        }
+                      }}
                     >
                       <div className="dropdown-menu-header">
-                        <span className="dropdown-header-badge">
-                          <Sparkles size={12} /> GREETINGS · {DISPLAY_NAMES[plan.id].toUpperCase()}
-                        </span>
-                        <span className="dropdown-header-rate">
-                          {tierSamples.length} Voice Greetings
-                        </span>
+                        <h4 id={`voice-heading-${plan.id}`} className="dropdown-header-badge">
+                          {plan.name} greetings
+                        </h4>
+                        <button type="button" className="voice-dialog-close" aria-label="Close greetings" onClick={closeVoiceDialog}>
+                          <X size={20} aria-hidden="true" />
+                        </button>
                       </div>
 
                       <div className="dropdown-options-list" role="radiogroup" aria-label={`${DISPLAY_NAMES[plan.id]} Voice Options`}>
@@ -578,7 +561,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                               ? `Playing: ${currentSample?.name}`
                               : isCardPaused 
                                 ? `Paused (${currentSample?.name})`
-                                : `Select voice to play`
+                                : `Ready to play`
                             }
                           </span>
                         </div>
@@ -648,7 +631,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                           />
                         </div>
                       </div>
-                    </div>
+                    </dialog>
                   )}
                 </div>}
 
