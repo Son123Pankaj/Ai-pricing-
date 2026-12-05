@@ -19,6 +19,7 @@ import { Eyebrow } from './StudioParts';
 import { PLANS, MODELS, SAMPLES, demoUrl, rateLabel } from '../data/offer';
 import { getAssetUrl } from '../utils/assetUrl';
 import { claimPlayback, onOtherPlayback } from '../utils/playback';
+import './PlanCards.css';
 
 const CARD_TITLES = {
   bronze: 'AVYUKTA AI BRONZE',
@@ -414,16 +415,15 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                 key={plan.id} 
                 className={`studio-plan-card plan-tier-${plan.id} ${isGold ? 'featured' : ''} ${isCardActive ? 'has-audio-playing' : ''}`}
               >
-                {isGold && (
-                  <div className="plan-recommended-badge">
-                    <Sparkles size={13} />
-                    <span>RECOMMENDED · MOST POPULAR</span>
-                  </div>
-                )}
-
                 <div className="studio-plan-card-top">
                   <span className="plan-purpose">{plan.label}</span>
-                  <div className="studio-plan-symbol" aria-hidden="true">{plan.icon}</div>
+                  <div className="plan-card-identifiers">
+                    <div className="studio-plan-symbol" aria-hidden="true">{plan.icon}</div>
+                    {isGold && <span className="plan-recommended-badge">
+                      <Sparkles size={13} aria-hidden="true" />
+                      Recommended
+                    </span>}
+                  </div>
                   <h3 className="plan-main-title">{CARD_TITLES[plan.id] || `AVYUKTA AI ${plan.name.toUpperCase()}`}</h3>
                   <p>{plan.description}</p>
 
@@ -445,8 +445,6 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                   <strong><small>₹</small>{rateLabel(plan[model])}</strong>
                   <span>per connected minute · indicative · GST extra</span>
                 </div>
-
-                <div className="studio-plan-divider" />
 
                 {/* Verified Call-Related Features Checklist (Core Plan Content) */}
                 <ul className="plan-feature-list">
