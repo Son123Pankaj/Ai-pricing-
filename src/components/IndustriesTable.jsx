@@ -62,7 +62,7 @@ export default function IndustriesTable({ industries }) {
           <thead>
             <tr>
               <th scope="col">Industry</th>
-              <th scope="col">Samples</th>
+              <th scope="col">Sample &amp; workflow</th>
             </tr>
           </thead>
           <tbody>
@@ -83,49 +83,46 @@ export default function IndustriesTable({ industries }) {
                       <span className="ind-name-text">
                         <strong>{industry.title}</strong>
                         <small>{industry.description}</small>
+                      </span>
+                      </div>
+                    </th>
+                    <td data-label="Sample & workflow" className="ind-samples-cell">
+                      <div className="ind-row-actions" role="group" aria-label={`${industry.title} sample and workflow`}>
+                        {current ? samples.map(sample => {
+                          const on = playing && current.id === sample.id;
+                          const label = `${sample.tier}, ${sample.language}, ${sample.gender} voice, ${sample.accent} accent, ${fmt(sample.duration)}`;
+                          return (
+                            <button key={sample.id} type="button" className={`ind-sample ${current.id === sample.id ? 'is-selected' : ''}`}
+                              aria-label={`${on ? 'Pause' : 'Play'} ${label}`} title={label}
+                              onClick={() => pick(industry, sample)}>
+                              {on ? <Pause size={14} /> : <Play size={14} />}{on ? 'Pause' : 'Play call'}
+                            </button>
+                          );
+                        }) : <span className="ind-empty">Sample call coming soon.</span>}
                         {industry.bpaWorkflow && (
-                          <button type="button" className="ind-flow-toggle" aria-expanded={expanded} aria-controls={flowId}
+                          <button type="button" className="ind-flow-toggle" aria-expanded={expanded}
+                            aria-controls={expanded ? flowId : undefined}
                             onClick={() => setOpen(state => ({ ...state, [industry.id]: !state[industry.id] }))}>
                             <Workflow size={13} /> 4-step workflow <ChevronDown size={13} className={expanded ? 'is-open' : ''} />
                           </button>
                         )}
-                      </span>
                       </div>
-                    </th>
-                    {current ? (
-                      <>
-                        <td data-label="Samples" className="ind-samples-cell">
-                          <div className="ind-sample-buttons" role="group" aria-label={`${industry.title} sample calls`}>
-                            {samples.map(sample => {
-                              const on = active?.industry === industry.id && active.sample === sample.id && (status === 'playing' || status === 'loading');
-                              const label = `${sample.tier}, ${sample.language}, ${sample.gender} voice, ${sample.accent} accent, ${fmt(sample.duration)}`;
-                              return (
-                                <button key={sample.id} type="button" className={`ind-sample ${current.id === sample.id ? 'is-selected' : ''}`}
-                                  aria-label={`${on ? 'Pause' : 'Play'} ${label}`} title={label}
-                                  onClick={() => pick(industry, sample)}>
-                                  {on ? <Pause size={14} /> : <Play size={14} />}{on ? 'Pause' : 'Play call'}
-                                </button>
-                              );
-                            })}
-                          </div>
-                          <div className="ind-sample-meta">
-                            {isActive ? (
-                              <>
-                                <input className="ind-seek" type="range" min="0" max={duration || current.duration} step="0.1"
-                                  value={Math.min(elapsed, duration || current.duration)} onChange={event => seek(Number(event.target.value))}
-                                  aria-label={`Seek within ${industry.title} sample`} aria-valuetext={`${fmt(elapsed)} of ${fmt(duration || current.duration)}`} />
-                                <span>{status === 'error' ? 'Audio unavailable' : `${fmt(elapsed)} / ${fmt(duration || current.duration)}`}</span>
-                              </>
-                            ) : (
-                              <span>{current.agent} · {current.gender} · {current.accent} · {fmt(current.duration)}</span>
-                            )}
-                            {playing && <span className="ind-live" aria-hidden="true">PLAYING</span>}
-                          </div>
-                        </td>
-                      </>
-                    ) : (
-                      <td data-label="Samples" className="ind-empty">Sample call coming soon.</td>
-                    )}
+                      {current && (
+                        <div className="ind-sample-meta">
+                          {isActive ? (
+                            <>
+                              <input className="ind-seek" type="range" min="0" max={duration || current.duration} step="0.1"
+                                value={Math.min(elapsed, duration || current.duration)} onChange={event => seek(Number(event.target.value))}
+                                aria-label={`Seek within ${industry.title} sample`} aria-valuetext={`${fmt(elapsed)} of ${fmt(duration || current.duration)}`} />
+                              <span>{status === 'error' ? 'Audio unavailable' : `${fmt(elapsed)} / ${fmt(duration || current.duration)}`}</span>
+                            </>
+                          ) : (
+                            <span>{current.agent} · {current.gender} · {current.accent} · {fmt(current.duration)}</span>
+                          )}
+                          {playing && <span className="ind-live" aria-hidden="true">PLAYING</span>}
+                        </div>
+                      )}
+                    </td>
                   </tr>
                   {industry.bpaWorkflow && expanded && (
                     <tr className="ind-flow-row" id={flowId}>
