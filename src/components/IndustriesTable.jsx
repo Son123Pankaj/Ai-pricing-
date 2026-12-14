@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Play, Pause, ChevronDown, Workflow } from 'lucide-react';
-import { ACCENTS, CURRENCIES, GENDERS, RATE_PLANS, formatRate, hasGender, hasVariant, industrySample } from '../data/industrySamples';
+import { ACCENTS, CURRENCIES, GENDERS, RATE_PLANS, formatRate, hasGender, hasVariant, industrySample, loadFx } from '../data/industrySamples';
 import { getAssetUrl } from '../utils/assetUrl';
 import { claimPlayback, onOtherPlayback } from '../utils/playback';
 import './IndustriesTable.css';
@@ -21,6 +21,9 @@ export default function IndustriesTable({ industries }) {
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
   const [open, setOpen] = useState({});
+  const [fx, setFx] = useState(null);        // latest exchange rates, when available
+
+  useEffect(() => { let alive = true; loadFx().then(data => { if (alive) setFx(data); }); return () => { alive = false; }; }, []);
 
   useEffect(() => {
     const element = audio.current;
@@ -126,11 +129,11 @@ export default function IndustriesTable({ industries }) {
                       <select className="ind-select" aria-label={`${industry.title}: plan and rate per minute`}
                         value={value.plan} onChange={event => update(industry, { plan: event.target.value })}>
                         {RATE_PLANS.map(plan => {
-                          const amount = formatRate(value.currency, plan.inr);
+                          const amount = formatRate(value.currency, plan.inr, fx);
                           return <option key={plan.id} value={plan.id}>{plan.name} · {amount ? `${amount} / min` : 'on request'}</option>;
                         })}
                       </select>
-                      {formatRate(value.currency, 1) === null && <small className="ind-hint">{value.currency} pricing on request</small>}
+                      {formatRate(value.currency, 1, fx) === null && <small className="ind-hint">{value.currency} pricing on request</small>}
                     </td>
 
                     <td data-label="Gender">
@@ -198,7 +201,8 @@ export default function IndustriesTable({ industries }) {
         </table>
       </div>
       <p className="ind-foot">
-        Rates are per connected minute, excluding GST. Options marked "coming soon" are being recorded. All samples are AI-synthesized demos with fictional names and companies. Ask for a tailored demo in other voices.
+        Rates are per connected minute, excluding GST. {fx?.updated ? `USD, PHP and AED amounts are indicative, converted from INR at the exchange rate of ${new Date(fx.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}; your quote is confirmed in your currency. ` : ''}Options marked "coming soon" are being recorded. All samples are AI-synthesized demos with fictional names and companies. Ask for a tailored demo in other voices.
+        {fx?.updated && <> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates by Exchange Rate API</a>.</>}
       </p>
     </div>
   );
