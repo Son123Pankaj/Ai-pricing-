@@ -1,4 +1,5 @@
 import React from 'react';
+import { withBase } from '../utils/basePath';
 import { 
   Award, 
   Users, 
@@ -123,7 +124,7 @@ export default function WhyAvyuktaSection({ navigateTo }) {
     if (navigateTo) {
       navigateTo(path);
     } else {
-      window.location.href = path;
+      window.location.href = withBase(path);
     }
   };
 

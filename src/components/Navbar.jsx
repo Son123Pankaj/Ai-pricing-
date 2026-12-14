@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { withBase } from '../utils/basePath';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetUrl';
 
@@ -161,7 +162,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
       if (navigateTo) {
         navigateTo(item.href);
       } else {
-        window.location.href = item.href;
+        window.location.href = withBase(item.href);
       }
       return;
     }
@@ -181,7 +182,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
     } else if (navigateTo) {
       navigateTo(item.href);
     } else {
-      window.location.href = item.href;
+      window.location.href = withBase(item.href);
     }
   }, [currentPath, navigateTo]);
 
@@ -191,7 +192,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
 
     if (currentPath !== '/') {
       if (navigateTo) navigateTo('/');
-      else window.location.href = '/';
+      else window.location.href = withBase('/');
       return;
     }
 
