@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import AiSummarizer from './AiSummarizer';
 import { CUSTOMER_FAQS } from '../data/offer';
 
 const INITIAL_COUNT = 10;
@@ -36,18 +35,6 @@ export default function FaqSection({ items = CUSTOMER_FAQS }) {
         
         {/* Section Header */}
         <div className="faq-head-center">
-          <div className="faq-badge-row">
-            <div className="pricing-badge-pro">
-              <span className="badge-dot-coral"></span>
-              <span>✦ FREQUENTLY ASKED QUESTIONS</span>
-            </div>
-            <AiSummarizer 
-              title="Frequently Asked Questions (FAQ)"
-              content={items.map(i => `${i.q} ${i.a}`).join('\n\n')}
-              label="AI FAQ Summary"
-            />
-          </div>
-          
           <h2 className="faq-main-title">
             Frequently Asked <span className="title-coral">Questions</span>
           </h2>

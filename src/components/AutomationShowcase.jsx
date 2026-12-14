@@ -37,8 +37,8 @@ export const AUTOMATION_CATEGORIES = [
     icon: PhoneCall,
     badge: 'Voice AI & Outbound',
     description: 'Call new leads within 60 seconds with human-like AI agents that pitch offerings, qualify budgets, and book meetings directly into your calendar.',
-    image: '/sales-management-dashboard.jpg',
-    imageAlt: 'AI Sales Calling CRM and lead conversion dashboard',
+    image: '/avyukta-ai-sales-calling-banner.jpg',
+    imageAlt: 'Avyukta Intellicall AI Sales Calling banner',
     audioSample: '/voice-greetings/industry-mix-bpo.mp3',
     audioTitle: 'Sales call greeting',
     workflow: {
@@ -84,8 +84,8 @@ export const AUTOMATION_CATEGORIES = [
     icon: Headphones,
     badge: 'Inbound Support',
     description: 'Eliminate customer queue wait times with conversational voice assistants that resolve common inquiries, track orders, and escalate complex issues.',
-    image: '/avyukta-communications-dashboard.png',
-    imageAlt: 'AI Customer Support and omnichannel communications desk',
+    image: '/avyukta-ai-customer-support-banner.jpg',
+    imageAlt: 'Avyukta IntelliCall AI Customer Support banner',
     audioSample: '/voice-greetings/industry-mix-support.mp3',
     audioTitle: 'Support call greeting',
     workflow: {
@@ -131,8 +131,8 @@ export const AUTOMATION_CATEGORIES = [
     icon: MessageSquare,
     badge: 'Omnichannel Chat',
     description: 'Trigger interactive WhatsApp catalogs, brochures, payment links, and dynamic notification journeys directly connected to your telephony campaigns.',
-    image: '/whatsapp-bot-badge.png',
-    imageAlt: 'WhatsApp Business API automation and marketing bots',
+    image: '/avyukta-whatsapp-automation-banner.jpg',
+    imageAlt: 'Avyukta Intellicall WhatsApp Automation banner',
     audioSample: null,
     workflow: {
       trigger: {
@@ -176,8 +176,8 @@ export const AUTOMATION_CATEGORIES = [
     icon: CreditCard,
     badge: 'Collections & Billing',
     description: 'Automate overdue invoice reminders and payment collections with polite AI voice calls that send instant WhatsApp/SMS UPI payment links.',
-    image: '/pricingai.png',
-    imageAlt: 'Payment collections and invoice reminder automation',
+    image: '/avyukta-payment-followup-banner.jpg',
+    imageAlt: 'Avyukta Intellicall Payment Invoice Follow-Up banner',
     audioSample: '/voice-greetings/industry-mix-banking.mp3',
     audioTitle: 'Payment reminder greeting',
     workflow: {
@@ -222,8 +222,8 @@ export const AUTOMATION_CATEGORIES = [
     icon: PhoneForwarded,
     badge: 'Telecom Cloud',
     description: 'High-speed cloud predictive dialing with sub-second call connect, answering machine detection (AMD), and carrier-grade 99.99% uptime.',
-    image: '/dialer-india-hero.jpg',
-    imageAlt: 'Enterprise cloud dialer and call center telephony setup',
+    image: '/avyukta-dialer-solutions-banner.jpg',
+    imageAlt: 'Avyukta Intellicall Dialer and Telephonic Solutions banner',
     audioSample: '/voice-greetings/industry-mix-bpo.mp3',
     audioTitle: 'Outbound dialer greeting',
     workflow: {

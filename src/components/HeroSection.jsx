@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { withBase } from '../utils/basePath';
 import { 
   ArrowUpRight, 
@@ -9,10 +9,7 @@ import {
   MessageSquare, 
   CheckCircle2, 
   ShieldCheck,
-  Headphones,
-  X
 } from 'lucide-react';
-import VoiceLibrary from './VoiceLibrary';
 import heroCallerImg from '../assets/avyukta-ai-caller-hero.png';
 import { getAssetUrl } from '../utils/assetUrl';
 
@@ -24,35 +21,6 @@ const FEATURE_CHIPS = [
 ];
 
 export default function HeroSection({ navigateTo }) {
-  const [isVoiceOpen, setIsVoiceOpen] = useState(false);
-  const voicePanel = useRef(null);
-  const voiceTrigger = useRef(null);
-
-  const closeVoice = () => {
-    setIsVoiceOpen(false);
-    voiceTrigger.current?.focus();
-  };
-
-  useEffect(() => {
-    if (!isVoiceOpen) return;
-
-    const handleOutsideClick = event => {
-      if (!voicePanel.current?.contains(event.target) && !voiceTrigger.current?.contains(event.target)) {
-        setIsVoiceOpen(false);
-      }
-    };
-    const handleKeyDown = event => {
-      if (event.key === 'Escape') closeVoice();
-    };
-
-    document.addEventListener('pointerdown', handleOutsideClick);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', handleOutsideClick);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isVoiceOpen]);
-
   const handleNav = (e, path) => {
     e.preventDefault();
     if (path.startsWith('/#') || path.startsWith('#')) {
@@ -171,9 +139,7 @@ export default function HeroSection({ navigateTo }) {
           {/* 54% RIGHT COLUMN: Enlarged AI Caller & Interactive Studio */}
           {/* ========================================================= */}
           <div className="hero-right-col">
-            <div 
-              className={`hero-interactive-stage ${isVoiceOpen ? 'overlay-active' : ''}`}
-            >
+            <div className="hero-interactive-stage">
               
               {/* UPPER AREA: Enlarged AI Caller Portrait (25-40% Scale Increase, 100% Unobstructed) */}
               <div className="hero-caller-portrait-stage">
@@ -186,55 +152,6 @@ export default function HeroSection({ navigateTo }) {
                     loading="eager"
                     fetchPriority="high"
                   />
-                </div>
-              </div>
-
-              {/* TRIGGER AREA: Premium "Explore AI Voices" Button below Girl */}
-              <div className="hero-trigger-wrap">
-                <button
-                  type="button"
-                  className={`hero-voice-preview-trigger ${isVoiceOpen ? 'active' : ''}`}
-                  ref={voiceTrigger}
-                  onClick={() => setIsVoiceOpen(value => !value)}
-                  aria-expanded={isVoiceOpen}
-                  aria-controls="voice-samples"
-                  aria-label="Explore AI Voices"
-                >
-                  <span className="trigger-icon-pill" aria-hidden="true">
-                    <Headphones size={17} />
-                  </span>
-                  <span className="trigger-label">Explore AI Voices</span>
-                </button>
-              </div>
-
-              {/* OVERLAY AREA: Full Voice Studio Card opened by the Explore AI Voices button */}
-              <div 
-                id="voice-samples"
-                ref={voicePanel}
-                className={`hero-voice-studio-wrap hero-voice-studio-overlay ${isVoiceOpen ? 'is-open' : ''}`}
-                role="region"
-                aria-label="Interactive AI Voice Studio"
-                aria-hidden={!isVoiceOpen}
-                inert={!isVoiceOpen}
-              >
-                <div className="voice-studio-decorative-tilt" aria-hidden="true" />
-                <div className="voice-studio-card-inner">
-                  <div className="overlay-top-utility-bar">
-                    <div className="overlay-badge-wrap">
-                      <span className="overlay-live-dot" aria-hidden="true" />
-                      <span className="overlay-badge-text">VOICE STUDIO OVERLAY</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="overlay-dismiss-btn"
-                      onClick={closeVoice}
-                      aria-label="Close Voice Studio"
-                      title="Close Voice Studio (Esc)"
-                    >
-                      <X size={15} />
-                    </button>
-                  </div>
-                  <VoiceLibrary navigateTo={navigateTo} isVisible={isVoiceOpen} />
                 </div>
               </div>
 

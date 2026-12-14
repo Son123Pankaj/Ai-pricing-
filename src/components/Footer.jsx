@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, BriefcaseBusiness, Camera, ChevronRight, Mail, MapPin, PhoneCall } from 'lucide-react';
+import { ArrowUpRight, BriefcaseBusiness, ChevronRight, Mail, MapPin, PhoneCall } from 'lucide-react';
 
 const YEAR = new Date().getFullYear();
 const PRODUCTS = [
@@ -118,14 +118,6 @@ export default function Footer({ navigateTo }) {
                   aria-label="LinkedIn"
                 >
                   <BriefcaseBusiness size={18} />
-                </a>
-                <a
-                  href="https://www.instagram.com/avyukta_intellicall/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                >
-                  <Camera size={18} />
                 </a>
                 <a
                   href="https://www.youtube.com/channel/UCAsFNU9xLxzQYixHDnronAw/videos"

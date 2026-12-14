@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Play, Pause, ChevronDown, Workflow } from 'lucide-react';
-import { ACCENTS, CURRENCIES, GENDERS, RATE_PLANS, formatRate, hasGaps, hasGender, hasVariant, industrySample, loadFx } from '../data/industrySamples';
+import { ACCENTS, CURRENCIES, FALLBACK_FX, GENDERS, RATE_PLANS, formatRate, hasGaps, hasGender, hasVariant, industrySample, loadFx } from '../data/industrySamples';
 import { getAssetUrl } from '../utils/assetUrl';
 import { claimPlayback, onOtherPlayback } from '../utils/playback';
 import './IndustriesTable.css';
@@ -21,7 +21,7 @@ export default function IndustriesTable({ industries }) {
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
   const [open, setOpen] = useState({});
-  const [fx, setFx] = useState(null);        // latest exchange rates, when available
+  const [fx, setFx] = useState(FALLBACK_FX);        // latest exchange rates, with indicative fallback
 
   useEffect(() => { let alive = true; loadFx().then(data => { if (alive) setFx(data); }); return () => { alive = false; }; }, []);
 

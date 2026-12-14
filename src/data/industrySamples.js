@@ -33,14 +33,20 @@ export const CURRENCIES = [
   { code: 'AED', symbol: 'AED ' },
 ];
 
-/** Loads { updated, rates: { USD, PHP, AED } } (units of that currency per 1 INR), or null when unavailable. */
+export const FALLBACK_FX = {
+  updated: '2026-12-14',
+  base: 'INR',
+  rates: { USD: 0.0117, PHP: 0.68, AED: 0.043 },
+};
+
+/** Loads { updated, rates: { USD, PHP, AED } } (units of that currency per 1 INR), falling back to indicative rates when unavailable. */
 export async function loadFx() {
   try {
     const response = await fetch(getAssetUrl('fx.json'), { cache: 'no-cache' });
-    if (!response.ok) return null;
+    if (!response.ok) return FALLBACK_FX;
     const data = await response.json();
-    return data && data.rates && typeof data.rates === 'object' ? data : null;
-  } catch { return null; }
+    return data && data.rates && typeof data.rates === 'object' ? data : FALLBACK_FX;
+  } catch { return FALLBACK_FX; }
 }
 
 /** The four plans with their per-minute rates (INR, excluding GST), in plan order. */

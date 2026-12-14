@@ -191,6 +191,18 @@ export default function FloatingActions() {
             <MoreHorizontal size={23} />
           </button>
         </div>
+
+        <button
+          type="button"
+          className={`floating-mobile-connect-btn ${isMenuOpen ? 'is-open' : ''}`}
+          onClick={() => setIsMenuOpen(prev => !prev)}
+          aria-expanded={isMenuOpen}
+          aria-controls="floating-actions-list"
+          aria-label={isMenuOpen ? 'Close connect menu' : 'Open connect menu'}
+        >
+          <PhoneCall size={17} />
+          <span>Connect</span>
+        </button>
       </div>
 
       {/* AI Assistant Slide-over / Modal */}

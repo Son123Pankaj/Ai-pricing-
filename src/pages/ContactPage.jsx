@@ -1,42 +1,508 @@
 import React, { useRef, useState } from 'react';
-import { Mail, Phone, ArrowUpRight, CheckCircle2, Send } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  ArrowUpRight,
+  CheckCircle2,
+  Send,
+  Clock,
+  ShieldCheck,
+  MessageCircle,
+  Sparkles,
+} from 'lucide-react';
 import { PLANS, SAMPLES, normalizePlan } from '../data/offer';
 import AiMagicWand from '../components/AiMagicWand';
+import './ContactPage.css';
+
+const USE_CASES = [
+  'Answer customer enquiries',
+  'Follow up leads',
+  'Appointments and reminders',
+  'Customer support',
+  'Something else',
+];
+
+const NEXT_STEPS = [
+  {
+    title: 'Share your requirement',
+    detail: 'Tell us your calling goal, language, and estimated volume.',
+  },
+  {
+    title: 'Review a voice & call flow',
+    detail: 'Hear tailored AI voice samples and map your script.',
+  },
+  {
+    title: 'Confirm setup & quote',
+    detail: 'Get clear per-minute commercials and CRM integration plan.',
+  },
+];
 
 export default function ContactPage() {
   const params = new URLSearchParams(window.location.search);
   const selectedPlan = normalizePlan(params.get('plan'));
-  const selectedVoice = SAMPLES.find(sample => sample.plan === selectedPlan && sample.name === params.get('voice'))?.name || '';
-  const [form, setForm] = useState({name: '', email: '', phone: '', company: '', useCase: '', language: '', message: '', plan: selectedPlan, voice: selectedVoice, consent: false, website: ''});
+  const selectedVoice =
+    SAMPLES.find(sample => sample.plan === selectedPlan && sample.name === params.get('voice'))?.name || '';
+
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    useCase: '',
+    language: '',
+    message: '',
+    plan: selectedPlan,
+    voice: selectedVoice,
+    consent: false,
+    website: '',
+  });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [receipt, setReceipt] = useState('');
   const [failure, setFailure] = useState('');
   const key = useRef(crypto.randomUUID());
-  const change = event => {const {name, value, checked, type} = event.target; setForm(previous => ({...previous, [name]: type === 'checkbox' ? checked : value, ...(name === 'plan' ? {voice: ''} : {})})); setErrors(previous => ({...previous, [name]: ''})); key.current = crypto.randomUUID();};
+
+  const validateField = (name, value, currentForm = form) => {
+    const trimmed = typeof value === 'string' ? value.trim() : value;
+    switch (name) {
+      case 'name': {
+        if (trimmed.length < 2) return 'Please enter your name (at least 2 characters).';
+        if (!/^[\p{L}\s.'-]+$/u.test(trimmed) || !/\p{L}{2,}/u.test(trimmed)) {
+          return 'Enter a valid name using letters only (no numbers).';
+        }
+        return '';
+      }
+      case 'company': {
+        if (trimmed && (trimmed.length < 2 || !/\p{L}/u.test(trimmed))) {
+          return 'Enter a valid company name.';
+        }
+        return '';
+      }
+      case 'email': {
+        if (!trimmed && !currentForm.phone.trim()) {
+          return 'Add a phone number or email so we can contact you.';
+        }
+        if (trimmed && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
+          return 'Enter a valid email address (e.g. you@company.com).';
+        }
+        return '';
+      }
+      case 'phone': {
+        if (!trimmed && !currentForm.email.trim()) {
+          return 'Add a phone number or email so we can contact you.';
+        }
+        const digits = trimmed.replace(/\D/g, '');
+        if (trimmed && (!/^\+?[\d\s().-]{7,25}$/.test(trimmed) || digits.length < 7 || digits.length > 15)) {
+          return 'Enter a valid phone number (7–15 digits, with country code if outside India).';
+        }
+        return '';
+      }
+      case 'language': {
+        if (trimmed && (!/^[\p{L}\s,/&-]+$/u.test(trimmed) || !/\p{L}{2,}/u.test(trimmed))) {
+          return 'Enter a valid language name (e.g. Hindi and English).';
+        }
+        return '';
+      }
+      case 'useCase':
+        return trimmed ? '' : 'Choose what you would like help with.';
+      case 'consent':
+        return value ? '' : 'Please confirm we may contact you about this request.';
+      default:
+        return '';
+    }
+  };
+
+  const change = event => {
+    const { name, checked, type } = event.target;
+    let { value } = event.target;
+    if (name === 'phone') {
+      value = value.replace(/[^\d+\s().-]/g, '');
+    }
+    const nextValue = type === 'checkbox' ? checked : value;
+    const nextForm = {
+      ...form,
+      [name]: nextValue,
+      ...(name === 'plan' ? { voice: '' } : {}),
+    };
+    setForm(nextForm);
+    setErrors(previous => {
+      const updated = { ...previous, [name]: '' };
+      if ((name === 'email' || name === 'phone') && (nextForm.email.trim() || nextForm.phone.trim())) {
+        if (previous.phone === 'Add a phone number or email so we can contact you.') updated.phone = '';
+        if (previous.email === 'Add a phone number or email so we can contact you.') updated.email = '';
+      }
+      return updated;
+    });
+    key.current = crypto.randomUUID();
+  };
+
+  const handleBlur = event => {
+    const { name, value, checked, type } = event.target;
+    const fieldError = validateField(name, type === 'checkbox' ? checked : value);
+    if (fieldError) {
+      setErrors(previous => ({ ...previous, [name]: fieldError }));
+    }
+  };
+
   const validate = () => {
+    const fields = ['name', 'company', 'phone', 'email', 'useCase', 'language', 'consent'];
     const next = {};
-    if (form.name.trim().length < 2) next.name = 'Please enter your name.';
-    if (!form.email.trim() && !form.phone.trim()) next.phone = 'Add a phone number or email so we can contact you.';
-    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Enter a valid email address.';
-    if (form.phone && !/^\+?[\d\s().-]{7,25}$/.test(form.phone.trim())) next.phone = 'Enter a valid phone number, including the country code if outside India.';
-    if (!form.useCase) next.useCase = 'Choose what you would like help with.';
-    if (!form.consent) next.consent = 'Please confirm we may contact you about this request.';
-    setErrors(next); return Object.keys(next).length === 0;
+    for (const field of fields) {
+      const msg = validateField(field, form[field], form);
+      if (msg) next[field] = msg;
+    }
+    setErrors(next);
+    if (Object.keys(next).length > 0) {
+      const firstInvalid = fields.find(field => next[field]);
+      const el = firstInvalid ? document.querySelector(`[name="${firstInvalid}"]`) : null;
+      el?.focus();
+      return false;
+    }
+    return true;
   };
+
   const submit = async event => {
-    event.preventDefault(); if (!validate() || status === 'submitting') return;
-    setStatus('submitting'); setFailure('');
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 15000);
+    event.preventDefault();
+    if (!validate() || status === 'submitting') return;
+    setStatus('submitting');
+    setFailure('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(import.meta.env.VITE_LEAD_ENDPOINT || '/api/leads', {method: 'POST', headers: {'Content-Type': 'application/json', 'Idempotency-Key': key.current}, body: JSON.stringify({...form, source: 'website-demo', page: window.location.pathname}), signal: controller.signal});
+      const response = await fetch(import.meta.env.VITE_LEAD_ENDPOINT || '/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key.current },
+        body: JSON.stringify({ ...form, source: 'website-demo', page: window.location.pathname }),
+        signal: controller.signal,
+      });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.id) throw new Error(result.error || 'We could not save your request. Please retry or contact us directly.');
-      setReceipt(result.id); setStatus('success');
-    } catch (error) {setStatus('error'); setFailure(error.name === 'AbortError' ? 'The request took too long. Please retry; the same request will not be saved twice.' : error.message);}
-    finally {clearTimeout(timeout);}
+      if (!response.ok || !result.id) {
+        throw new Error(result.error || 'We could not save your request. Please retry or contact us directly.');
+      }
+      setReceipt(result.id);
+      setStatus('success');
+    } catch (error) {
+      setStatus('error');
+      setFailure(
+        error.name === 'AbortError'
+          ? 'The request took too long. Please retry; the same request will not be saved twice.'
+          : error.message
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
   };
-  const whatsapp = `https://wa.me/918560000600?text=${encodeURIComponent(`Hello Avyukta team, I would like a demo.\nName: ${form.name}\nCompany: ${form.company}\nPlan: ${form.plan}\nVoice: ${form.voice}\nUse case: ${form.useCase}\nLanguage: ${form.language}\n${form.message}`)}`;
-  const input = (name, label, type = 'text', placeholder = '', required = false) => <label>{label}{required ? ' *' : ' (optional)'}<input name={name} type={type} value={form[name]} onChange={change} autoComplete={{name:'name', email:'email', phone:'tel', company:'organization'}[name]} maxLength={name === 'phone' ? 25 : 160} placeholder={placeholder} aria-required={required} aria-invalid={Boolean(errors[name])} aria-describedby={errors[name] ? `${name}-error` : undefined}/>{errors[name] && <small id={`${name}-error`} role="alert" className="studio-form-error">{errors[name]}</small>}</label>;
-  return <div className="studio-page studio-contact"><section className="pricing-intro studio-container"><span className="studio-eyebrow">LET'S MAKE IT RELEVANT TO YOU</span><h1>Your business.<br/><span className="studio-accent">Your first conversation.</span></h1><p>Tell us what you want your AI assistant to help with. Choose a voice, share a preferred language and request a tailored demo.</p></section><section className="studio-section studio-contact-section"><div className="studio-container studio-contact-grid"><aside className="studio-contact-aside"><h2>Start with a real use case.</h2><p>We'll explore the conversation, supported integrations and complete cost with you. No need to know the technical terms.</p><ol className="contact-next-steps"><li>Share your requirement.</li><li>Review a voice and call flow.</li><li>Confirm the setup and quote.</li></ol><a href="tel:+918560000600" className="studio-contact-info"><Phone size={21}/><span><small>CALL OUR TEAM</small><strong>+91 85600 00600</strong></span><ArrowUpRight size={18}/></a><a href="mailto:sales@avyukta.in" className="studio-contact-info"><Mail size={21}/><span><small>EMAIL US</small><strong>sales[At]avyukta.in</strong></span><ArrowUpRight size={18}/></a></aside><div className="studio-contact-form-card">{status === 'success' ? <div className="studio-form-success" role="status"><CheckCircle2 size={48}/><h2>Your request is saved.</h2><p>Reference: <strong>{receipt}</strong></p><p>You can also reach our team by phone or email with this reference. This is a demo request, not a confirmed appointment.</p><button className="studio-btn studio-btn-primary" type="button" onClick={() => {setStatus('idle'); key.current = crypto.randomUUID();}}>Make another request</button></div> : <><div className="studio-form-head"><span>REQUEST A DEMO</span><h2>What would a useful call do for you?</h2><p>Add your name and at least one contact method. Company and additional details are optional.</p></div><form onSubmit={submit} className="studio-contact-form" noValidate><fieldset disabled={status === 'submitting'} className="lead-fields"><div className="studio-form-grid">{input('name', 'Your name', 'text', 'Your name', true)}{input('company', 'Company', 'text', 'Business name')}{input('phone', 'Phone / WhatsApp', 'tel', '+91…')}{input('email', 'Email', 'email', 'you@company.com')}<label>What do you need help with? *<select name="useCase" value={form.useCase} onChange={change} aria-required="true" aria-invalid={Boolean(errors.useCase)} aria-describedby={errors.useCase ? 'useCase-error' : undefined}><option value="">Choose a use case</option>{['Answer customer enquiries','Follow up leads','Appointments and reminders','Customer support','Something else'].map(item => <option key={item}>{item}</option>)}</select>{errors.useCase && <small id="useCase-error" className="studio-form-error" role="alert">{errors.useCase}</small>}</label>{input('language', 'Preferred language', 'text', 'e.g. Hindi and English')}<label>Voice plan (optional)<select name="plan" value={form.plan} onChange={change}><option value="">Help me choose</option>{PLANS.map(plan => <option key={plan.id} value={plan.id}>{plan.name}</option>)}</select></label><label>Voice (optional)<select name="voice" value={form.voice} onChange={change}><option value="">Help me choose</option>{SAMPLES.filter(sample => !form.plan || sample.plan === form.plan).map(sample => <option key={sample.id} value={sample.name}>{sample.name} · {sample.tier}</option>)}</select></label></div><div className="lead-message-container"><div className="lead-message-header"><label htmlFor="lead-message-input">Anything else? (optional)</label><AiMagicWand currentText={form.message} onApply={newText => setForm(prev => ({ ...prev, message: newText }))} inputName="message" /></div><textarea id="lead-message-input" name="message" value={form.message} onChange={change} rows={4} maxLength={3000} placeholder="Share your call volume, common customer questions or an example conversation."/></div><div className="lead-trap" aria-hidden="true"><label>Website<input name="website" value={form.website} onChange={change} tabIndex={-1} autoComplete="off"/></label></div><label className="lead-consent"><input name="consent" type="checkbox" checked={form.consent} onChange={change} aria-required="true" aria-describedby={errors.consent ? 'consent-error' : undefined}/><span>I agree that Avyukta may use these details to contact me about this demo request. <a href="/privacy" target="_blank" rel="noreferrer">Privacy policy</a></span></label>{errors.consent && <small id="consent-error" role="alert" className="studio-form-error">{errors.consent}</small>}{failure && <p className="lead-submit-error" role="alert">{failure} Your details are still here.</p>}<button type="submit" className="studio-btn studio-btn-primary studio-form-submit">{status === 'submitting' ? 'Saving your request…' : 'Request my demo'}<Send size={17}/></button></fieldset><p className="studio-form-footnote">Your request is confirmed only when a saved reference appears.</p><a className="contact-whatsapp-alternative" href={whatsapp} target="_blank" rel="noopener noreferrer">Prefer WhatsApp? Prepare a message <ArrowUpRight size={15}/></a><p className="studio-form-footnote">WhatsApp opens a draft. Review it and press Send to contact our team.</p></form></>}</div></div></section></div>;
+
+  const whatsapp = `https://wa.me/918560000600?text=${encodeURIComponent(
+    `Hello Avyukta team, I would like a demo.\nName: ${form.name}\nCompany: ${form.company}\nPlan: ${form.plan}\nVoice: ${form.voice}\nUse case: ${form.useCase}\nLanguage: ${form.language}\n${form.message}`
+  )}`;
+
+  const renderInput = (name, label, type = 'text', placeholder = '', required = false) => (
+    <label className="contact-field">
+      <span className="contact-field-label">
+        {label}{' '}
+        {required ? '*' : <span className="contact-field-opt">(optional)</span>}
+      </span>
+      <input
+        name={name}
+        type={type}
+        value={form[name]}
+        onChange={change}
+        onBlur={handleBlur}
+        autoComplete={{ name: 'name', email: 'email', phone: 'tel', company: 'organization' }[name]}
+        maxLength={name === 'phone' ? 25 : 160}
+        placeholder={placeholder}
+        aria-required={required}
+        aria-invalid={Boolean(errors[name])}
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
+      />
+      {errors[name] && (
+        <small id={`${name}-error`} role="alert" className="contact-error-text">
+          {errors[name]}
+        </small>
+      )}
+    </label>
+  );
+
+  return (
+    <div className="studio-page contact-page">
+      <section className="contact-hero">
+        <div className="studio-container contact-hero-inner">
+          <span className="studio-eyebrow">
+            <span className="studio-eyebrow-dot" aria-hidden="true" />
+            LET'S MAKE IT RELEVANT TO YOU
+          </span>
+          <h1 className="contact-hero-title">
+            Your business. <span className="studio-accent">Your first conversation.</span>
+          </h1>
+          <p className="contact-hero-desc">
+            Tell us what you want your AI assistant to help with. Choose a voice, share a preferred
+            language, and request a tailored demo for your team.
+          </p>
+          <div className="contact-hero-pills">
+            <span className="contact-hero-pill">
+              <Clock size={14} aria-hidden="true" />
+              Fast response from our specialists
+            </span>
+            <span className="contact-hero-pill">
+              <Sparkles size={14} aria-hidden="true" />
+              Custom voice &amp; script demo
+            </span>
+            <span className="contact-hero-pill">
+              <ShieldCheck size={14} aria-hidden="true" />
+              Transparent per-minute pricing
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-main-section">
+        <div className="studio-container contact-grid">
+          <aside className="contact-aside">
+            <div className="contact-aside-head">
+              <h2>Start with a real use case.</h2>
+              <p>
+                We'll explore the conversation, supported integrations, and complete cost with you.
+                No need to know the technical terms.
+              </p>
+            </div>
+
+            <div className="contact-steps-card">
+              <span className="contact-steps-label">How it works</span>
+              <ol className="contact-steps-list">
+                {NEXT_STEPS.map((step, index) => (
+                  <li key={step.title}>
+                    <span className="contact-step-num" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <strong>{step.title}</strong>
+                      <span>{step.detail}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="contact-channels">
+              <a href="tel:+918560000600" className="contact-channel-card">
+                <span className="contact-channel-icon" aria-hidden="true">
+                  <Phone size={20} />
+                </span>
+                <span className="contact-channel-meta">
+                  <small>Call our team</small>
+                  <strong>+91 85600 00600</strong>
+                </span>
+                <ArrowUpRight size={18} className="contact-channel-arrow" aria-hidden="true" />
+              </a>
+
+              <a href="mailto:sales@avyukta.in" className="contact-channel-card">
+                <span className="contact-channel-icon" aria-hidden="true">
+                  <Mail size={20} />
+                </span>
+                <span className="contact-channel-meta">
+                  <small>Email us</small>
+                  <strong>sales@avyukta.in</strong>
+                </span>
+                <ArrowUpRight size={18} className="contact-channel-arrow" aria-hidden="true" />
+              </a>
+            </div>
+          </aside>
+
+          <div className="contact-form-card">
+            {status === 'success' ? (
+              <div className="contact-success-box" role="status">
+                <div className="contact-success-icon" aria-hidden="true">
+                  <CheckCircle2 size={34} />
+                </div>
+                <h2>Your request is saved.</h2>
+                <span className="contact-success-ref">Reference: {receipt}</span>
+                <p>
+                  You can also reach our team by phone or email with this reference. This is a demo
+                  request, not a confirmed appointment.
+                </p>
+                <button
+                  className="studio-btn studio-btn-primary"
+                  type="button"
+                  onClick={() => {
+                    setStatus('idle');
+                    key.current = crypto.randomUUID();
+                  }}
+                >
+                  Make another request
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="contact-form-head">
+                  <span className="contact-form-eyebrow">Request a demo</span>
+                  <h2>What would a useful call do for you?</h2>
+                  <p>
+                    Add your name and at least one contact method. Company and additional details
+                    are optional.
+                  </p>
+                </div>
+
+                <form onSubmit={submit} className="contact-form" noValidate>
+                  <fieldset disabled={status === 'submitting'} className="lead-fields">
+                    <div className="contact-form-grid">
+                      {renderInput('name', 'Your name', 'text', 'Your name', true)}
+                      {renderInput('company', 'Company', 'text', 'Business name')}
+                      {renderInput('phone', 'Phone / WhatsApp', 'tel', '+91…')}
+                      {renderInput('email', 'Email', 'email', 'you@company.com')}
+
+                      <label className="contact-field">
+                        <span className="contact-field-label">What do you need help with? *</span>
+                        <select
+                          name="useCase"
+                          value={form.useCase}
+                          onChange={change}
+                          onBlur={handleBlur}
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.useCase)}
+                          aria-describedby={errors.useCase ? 'useCase-error' : undefined}
+                        >
+                          <option value="">Choose a use case</option>
+                          {USE_CASES.map(item => (
+                            <option key={item}>{item}</option>
+                          ))}
+                        </select>
+                        {errors.useCase && (
+                          <small id="useCase-error" className="contact-error-text" role="alert">
+                            {errors.useCase}
+                          </small>
+                        )}
+                      </label>
+
+                      {renderInput('language', 'Preferred language', 'text', 'e.g. Hindi and English')}
+
+                      <label className="contact-field">
+                        <span className="contact-field-label">
+                          Voice plan <span className="contact-field-opt">(optional)</span>
+                        </span>
+                        <select name="plan" value={form.plan} onChange={change}>
+                          <option value="">Help me choose</option>
+                          {PLANS.map(plan => (
+                            <option key={plan.id} value={plan.id}>
+                              {plan.name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className="contact-field">
+                        <span className="contact-field-label">
+                          Voice <span className="contact-field-opt">(optional)</span>
+                        </span>
+                        <select name="voice" value={form.voice} onChange={change}>
+                          <option value="">Help me choose</option>
+                          {SAMPLES.filter(sample => !form.plan || sample.plan === form.plan).map(sample => (
+                            <option key={sample.id} value={sample.name}>
+                              {sample.name} · {sample.tier}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+
+                    <div className="contact-message-wrap">
+                      <div className="contact-message-header">
+                        <label htmlFor="lead-message-input">Anything else? (optional)</label>
+                        <AiMagicWand
+                          currentText={form.message}
+                          onApply={newText => setForm(prev => ({ ...prev, message: newText }))}
+                          inputName="message"
+                        />
+                      </div>
+                      <textarea
+                        id="lead-message-input"
+                        name="message"
+                        value={form.message}
+                        onChange={change}
+                        rows={4}
+                        maxLength={3000}
+                        placeholder="Share your call volume, common customer questions or an example conversation."
+                      />
+                    </div>
+
+                    <div className="lead-trap" aria-hidden="true">
+                      <label>
+                        Website
+                        <input
+                          name="website"
+                          value={form.website}
+                          onChange={change}
+                          tabIndex={-1}
+                          autoComplete="off"
+                        />
+                      </label>
+                    </div>
+
+                    <label className="contact-consent">
+                      <input
+                        name="consent"
+                        type="checkbox"
+                        checked={form.consent}
+                        onChange={change}
+                        aria-required="true"
+                        aria-describedby={errors.consent ? 'consent-error' : undefined}
+                      />
+                      <span>
+                        I agree that Avyukta may use these details to contact me about this demo
+                        request.{' '}
+                        <a href="/privacy" target="_blank" rel="noreferrer">
+                          Privacy policy
+                        </a>
+                      </span>
+                    </label>
+                    {errors.consent && (
+                      <small id="consent-error" role="alert" className="contact-error-text">
+                        {errors.consent}
+                      </small>
+                    )}
+
+                    {failure && (
+                      <p className="lead-submit-error" role="alert">
+                        {failure} Your details are still here.
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="studio-btn studio-btn-primary contact-submit-btn"
+                    >
+                      {status === 'submitting' ? 'Saving your request…' : 'Request my demo'}
+                      <Send size={17} />
+                    </button>
+                  </fieldset>
+
+                  <p className="contact-form-footnote">
+                    Your request is confirmed only when a saved reference appears.
+                  </p>
+
+                  <div className="contact-divider">
+                    <span>or</span>
+                  </div>
+
+                  <a
+                    className="contact-whatsapp-btn"
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle size={17} aria-hidden="true" />
+                    <span>Prefer WhatsApp? Prepare a message</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <p className="contact-form-footnote">
+                    WhatsApp opens a draft. Review it and press Send to contact our team.
+                  </p>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

@@ -31,7 +31,7 @@ const CATEGORIES = [
     icon: Workflow,
     fullForm: 'Business Process Automation (BPA)',
     image: '/avyukta-platform-workflow.png',
-    snapshotCount: 4
+    snapshotCount: 3
   },
   { 
     id: 'crm', 
@@ -40,7 +40,7 @@ const CATEGORIES = [
     icon: Users,
     fullForm: 'Customer Relationship Management (CRM)',
     image: '/crm-platform-pricing-promo.png',
-    snapshotCount: 4
+    snapshotCount: 3
   },
   { 
     id: 'command-center', 
@@ -49,7 +49,7 @@ const CATEGORIES = [
     icon: LayoutDashboard,
     fullForm: 'Command Center',
     image: '/avyukta-command-center-vision.png',
-    snapshotCount: 4
+    snapshotCount: 3
   },
   { 
     id: 'sales', 
@@ -85,13 +85,6 @@ const CATEGORY_SNAPSHOTS = {
       src: '/avyukta-agentic-flow-builder.png',
       alt: 'Avyukta & Datamatics Agentic AI Module: SaaS CX Journey Platform with visual flow builder and knowledge base',
       caption: 'Visual conversational flow builder: interrupt detection, knowledge base ingestion, and bidirectional Avyukta CRM synchronization.'
-    },
-    {
-      id: 3,
-      label: '4. Stage-Based Automation',
-      src: '/avyukta-bpa-stage-flow.png',
-      alt: 'Avyukta AI BPA Platform 8-stage omnichannel automation workflow',
-      caption: '8-stage execution pipeline: from entry gateway to AI dialer follow-up, calendar booking, and commercial proposal closure.'
     }
   ],
   crm: [
@@ -111,14 +104,7 @@ const CATEGORY_SNAPSHOTS = {
     },
     {
       id: 2,
-      label: '3. Agent Extension Directory',
-      src: '/avyukta-crm-live-workspace.png',
-      alt: 'Avyukta Intellicall live employee insights dashboard and integrated WebRTC softphone',
-      caption: 'Multi-seat extension management, live SIP registration monitoring, and agent productivity KPIs.'
-    },
-    {
-      id: 3,
-      label: '4. Performance & Work Matrix',
+      label: '3. Performance & Work Matrix',
       src: '/avyukta-crm-performance-matrix.png',
       alt: 'Avyukta CRM: Plan, Assign, Execute, Assess, Grow with KRA, SOD and Happy Code',
       caption: 'Team success engine: track Key Result Areas (KRA), Schedule of the Day (SOD), task completion, and Happy Code recognition.'
@@ -145,13 +131,6 @@ const CATEGORY_SNAPSHOTS = {
       src: '/avyukta-pan-india-network-map.png',
       alt: 'Avyukta Pan-India Telecom Footprint across 11 countries, 700+ live centers, and 4000+ installations',
       caption: 'Pan-India telecom presence: redundant carrier switching hubs across all major metro and Tier-2 business corridors.'
-    },
-    {
-      id: 3,
-      label: '4. Live Operations Console',
-      src: '/command-center-operations.jpg',
-      alt: 'Avyukta live operations command center, active calls and SIP trunk NOC',
-      caption: 'Live trunk monitor: sub-500ms voice cadence, zero runaway bill protection, and continuous telecom SLA tracking.'
     }
   ],
   sales: [
@@ -274,7 +253,7 @@ export default function DynamicPricingSection({ navigateTo }) {
             <Eyebrow>DYNAMIC PLATFORM &amp; PRICING WORKSPACE</Eyebrow>
             <span className="snapshot-total-pill">
               <Camera size={13} />
-              <span>16 Live Product Snapshots · Click to Preview</span>
+              <span>13 Live Product Snapshots · Click to Preview</span>
             </span>
           </div>
           <h2 className="dynamic-section-title">
