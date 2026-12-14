@@ -1,5 +1,6 @@
 import manifest from '../../public/samples-v2/manifest.json';
 import { PLANS } from './offer';
+import { getAssetUrl } from '../utils/assetUrl';
 
 /**
  * Recorded sample calls offered in the Industries table, one entry per voice combination.
@@ -14,25 +15,39 @@ export const GENDERS = ['Female', 'Male'];
 export const ACCENTS = ['Indian', 'American', 'British', 'Australian'];
 
 /**
- * Currencies for the Rate dropdown. INR is the published rate list.
- * perINR is "how many units of this currency equal 1 INR". Leave it null until real exchange rates are supplied:
- * a null rate shows "on request" instead of an invented number.
+ * Currencies for the Rate dropdown. INR is the published rate list. Other currencies are converted from INR at the
+ * latest exchange rate in fx.json (refreshed daily by a job on the server). If fx.json is missing, amounts show
+ * "on request" rather than an invented number.
  */
 export const CURRENCIES = [
-  { code: 'INR', symbol: '₹', perINR: 1 },
-  { code: 'USD', symbol: '$', perINR: null },
-  { code: 'PHP', symbol: '₱', perINR: null },
-  { code: 'AED', symbol: 'AED ', perINR: null },
+  { code: 'INR', symbol: '₹' },
+  { code: 'USD', symbol: '$' },
+  { code: 'PHP', symbol: '₱' },
+  { code: 'AED', symbol: 'AED ' },
 ];
+
+/** Loads { updated, rates: { USD, PHP, AED } } (units of that currency per 1 INR), or null when unavailable. */
+export async function loadFx() {
+  try {
+    const response = await fetch(getAssetUrl('fx.json'), { cache: 'no-cache' });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data && data.rates && typeof data.rates === 'object' ? data : null;
+  } catch { return null; }
+}
 
 /** The four plans with their per-minute rates (INR, excluding GST), in plan order. */
 export const RATE_PLANS = PLANS.map(plan => ({ id: plan.id, name: plan.name, inr: plan.modular }));
 
-/** "₹3.50", "$0.04", or null when no exchange rate is configured for that currency. */
-export function formatRate(currencyCode, inrAmount) {
+/** "₹3.50", "$0.038", or null when no exchange rate is available for that currency. */
+export function formatRate(currencyCode, inrAmount, fx) {
   const currency = CURRENCIES.find(item => item.code === currencyCode);
-  if (!currency || currency.perINR == null) return null;
-  return `${currency.symbol}${(inrAmount * currency.perINR).toFixed(2)}`;
+  if (!currency) return null;
+  if (currencyCode === 'INR') return `${currency.symbol}${inrAmount.toFixed(2)}`;
+  const perINR = Number(fx?.rates?.[currencyCode]);
+  if (!Number.isFinite(perINR) || perINR <= 0) return null;
+  const value = inrAmount * perINR;
+  return `≈ ${currency.symbol}${value < 1 ? value.toFixed(3) : value.toFixed(2)}`;
 }
 
 export const hasVariant = (gender, accent) => VARIANTS.some(item => item.gender === gender && item.accent === accent);
