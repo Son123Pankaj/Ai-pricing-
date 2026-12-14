@@ -9,6 +9,13 @@ import { getAssetUrl } from '../utils/assetUrl';
  */
 export const VARIANTS = [
   { key: 'industry-mix', gender: 'Female', accent: 'Indian', language: 'Hindi + English' },
+  { key: 'intl-indian-male', gender: 'Male', accent: 'Indian', language: 'English' },
+  { key: 'intl-american-female', gender: 'Female', accent: 'American', language: 'English' },
+  { key: 'intl-american-male', gender: 'Male', accent: 'American', language: 'English' },
+  { key: 'intl-british-female', gender: 'Female', accent: 'British', language: 'English' },
+  { key: 'intl-british-male', gender: 'Male', accent: 'British', language: 'English' },
+  { key: 'intl-australian-female', gender: 'Female', accent: 'Australian', language: 'English' },
+  { key: 'intl-australian-male', gender: 'Male', accent: 'Australian', language: 'English' },
 ];
 
 export const GENDERS = ['Female', 'Male'];
@@ -51,6 +58,8 @@ export function formatRate(currencyCode, inrAmount, fx) {
 }
 
 export const hasVariant = (gender, accent) => VARIANTS.some(item => item.gender === gender && item.accent === accent);
+/** True while any gender/accent option has no recording yet (used to show the 'coming soon' note). */
+export const hasGaps = () => GENDERS.some(gender => ACCENTS.some(accent => !hasVariant(gender, accent)));
 export const hasGender = gender => VARIANTS.some(item => item.gender === gender);
 
 const latinName = clip => (/^[\x00-\x7F]+$/.test(clip.agent.name) ? clip.agent.name : clip.agent.voice.charAt(0).toUpperCase() + clip.agent.voice.slice(1));

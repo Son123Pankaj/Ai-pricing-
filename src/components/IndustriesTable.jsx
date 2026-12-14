@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Play, Pause, ChevronDown, Workflow } from 'lucide-react';
-import { ACCENTS, CURRENCIES, GENDERS, RATE_PLANS, formatRate, hasGender, hasVariant, industrySample, loadFx } from '../data/industrySamples';
+import { ACCENTS, CURRENCIES, GENDERS, RATE_PLANS, formatRate, hasGaps, hasGender, hasVariant, industrySample, loadFx } from '../data/industrySamples';
 import { getAssetUrl } from '../utils/assetUrl';
 import { claimPlayback, onOtherPlayback } from '../utils/playback';
 import './IndustriesTable.css';
@@ -201,7 +201,7 @@ export default function IndustriesTable({ industries }) {
         </table>
       </div>
       <p className="ind-foot">
-        Rates are per connected minute, excluding GST. {fx?.updated ? `USD, PHP and AED amounts are indicative, converted from INR at the exchange rate of ${new Date(fx.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}; your quote is confirmed in your currency. ` : ''}Options marked "coming soon" are being recorded. All samples are AI-synthesized demos with fictional names and companies. Ask for a tailored demo in other voices.
+        Rates are per connected minute, excluding GST. {fx?.updated ? `USD, PHP and AED amounts are indicative, converted from INR at the exchange rate of ${new Date(fx.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}; your quote is confirmed in your currency. ` : ''}{hasGaps() ? 'Options marked "coming soon" are being recorded. ' : ''}All samples are AI-synthesized demos with fictional names and companies. Ask for a tailored demo in other voices.
         {fx?.updated && <> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates by Exchange Rate API</a>.</>}
       </p>
     </div>
