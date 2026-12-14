@@ -3658,5 +3658,4156 @@
     ]
    }
   ]
+ },
+ "intl-american-female": {
+  "label": "Industries · American English, female agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-american-female-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 53.1,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Emily from Greenfield Homes. Got a quick minute?",
+      "start": 0.1,
+      "end": 4.1
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Frank. Who's this again?",
+      "start": 4.76,
+      "end": 9.78
+     },
+     {
+      "speaker": "agent",
+      "text": "Emily, Greenfield Homes. You asked about our two-bedroom townhomes online.",
+      "start": 10.42,
+      "end": 15.16
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, right, right. My daughter, she, she put my name in. I'm looking to downsize.",
+      "start": 15.7,
+      "end": 21.1
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, that's sweet of her. Any must-haves? Like one level?",
+      "start": 21.76,
+      "end": 25.48
+     },
+     {
+      "speaker": "customer",
+      "text": "One level, yes. No stairs, the, the knees, you know. Around four hundred thousand?",
+      "start": 26.14,
+      "end": 32.18
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. I've got single-level ones from three ninety-five. Want to see one Saturday morning?",
+      "start": 32.8,
+      "end": 37.98
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. What, what time was that?",
+      "start": 38.68,
+      "end": 41.92
+     },
+     {
+      "speaker": "agent",
+      "text": "Ten thirty. I'll text the address to you, or your daughter.",
+      "start": 42.56,
+      "end": 45.88
+     },
+     {
+      "speaker": "customer",
+      "text": "Her phone, please. She's better with all that. Thank you, dear.",
+      "start": 46.38,
+      "end": 50.3
+     },
+     {
+      "speaker": "agent",
+      "text": "Anytime, Frank. See you Saturday!",
+      "start": 50.9,
+      "end": 52.76
+     }
+    ]
+   },
+   {
+    "file": "intl-american-female-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 48.2,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Emily from Sunrise Bank. Got a quick minute?",
+      "start": 0.1,
+      "end": 3.76
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Frank. Is something wrong?",
+      "start": 4.3,
+      "end": 10.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 10.52,
+      "end": 16.34
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 16.96,
+      "end": 23.6
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is three hundred and forty dollars.",
+      "start": 24.04,
+      "end": 28.02
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 28.58,
+      "end": 31.78
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 32.3,
+      "end": 34.48
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My daughter helps with the, the phone.",
+      "start": 35.08,
+      "end": 38.66
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by text.",
+      "start": 39.24,
+      "end": 42.7
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. Sorry for the trouble.",
+      "start": 43.16,
+      "end": 45.02
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Frank. Have a good day!",
+      "start": 45.7,
+      "end": 47.96
+     }
+    ]
+   },
+   {
+    "file": "intl-american-female-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 49.9,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Emily from SpeedNet. Have you got two minutes?",
+      "start": 0.1,
+      "end": 4.24
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 4.7,
+      "end": 7.92
+     },
+     {
+      "speaker": "agent",
+      "text": "Emily, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 8.5,
+      "end": 13.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 13.66,
+      "end": 18.38
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 18.86,
+      "end": 21.6
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 22.16,
+      "end": 27.16
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for forty-nine dollars a month.",
+      "start": 27.84,
+      "end": 33.68
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 34.12,
+      "end": 35.84
+     },
+     {
+      "speaker": "agent",
+      "text": "forty-nine dollars a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 36.4,
+      "end": 42.1
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 42.64,
+      "end": 46.34
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll text you the details. Thanks, Frank!",
+      "start": 46.98,
+      "end": 49.84
+     }
+    ]
+   },
+   {
+    "file": "intl-american-female-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 45.8,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Emily from CityCare Clinic. Got a quick minute?",
+      "start": 0.1,
+      "end": 4.24
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Frank. Is it the, the doctor?",
+      "start": 4.82,
+      "end": 9.44
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Patel tomorrow at ten thirty.",
+      "start": 10.06,
+      "end": 14.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 14.5,
+      "end": 19.36
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 19.98,
+      "end": 24.28
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 24.84,
+      "end": 28.6
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 29.02,
+      "end": 32.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my daughter to find them.",
+      "start": 33.2,
+      "end": 37.6
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by text this evening.",
+      "start": 37.98,
+      "end": 40.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. You're very kind.",
+      "start": 41.26,
+      "end": 43.28
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Frank. Take care!",
+      "start": 43.76,
+      "end": 45.46
+     }
+    ]
+   },
+   {
+    "file": "intl-american-female-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 49.3,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Emily from BrightPath Institute. Got a quick minute?",
+      "start": 0.1,
+      "end": 4.0
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Frank. What, what is it about?",
+      "start": 4.72,
+      "end": 9.76
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 10.56,
+      "end": 13.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 13.52,
+      "end": 18.32
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 18.76,
+      "end": 22.7
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 23.22,
+      "end": 27.6
+     },
+     {
+      "speaker": "agent",
+      "text": "It's twelve thousand dollars, and there's an easy instalment plan.",
+      "start": 28.18,
+      "end": 31.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 32.18,
+      "end": 37.42
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 37.92,
+      "end": 42.56
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 43.1,
+      "end": 46.34
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Frank!",
+      "start": 46.8,
+      "end": 49.12
+     }
+    ]
+   },
+   {
+    "file": "intl-american-female-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 49.9,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Emily from StyleKart. Got a quick minute?",
+      "start": 0.1,
+      "end": 3.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Frank. Is it about the, the parcel?",
+      "start": 4.2,
+      "end": 9.8
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, forty-five dollars, paying on delivery.",
+      "start": 10.28,
+      "end": 15.76
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My daughter ordered it. It's, it's a gift.",
+      "start": 16.2,
+      "end": 21.3
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says apartment four zero two.",
+      "start": 21.78,
+      "end": 26.48
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 26.96,
+      "end": 31.58
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 32.06,
+      "end": 37.68
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 38.1,
+      "end": 42.2
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 42.74,
+      "end": 45.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, dear.",
+      "start": 45.42,
+      "end": 47.62
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Frank. Have a good day!",
+      "start": 48.08,
+      "end": 49.6
+     }
+    ]
+   },
+   {
+    "file": "intl-american-female-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 48.3,
+    "agent": {
+     "name": "Emily",
+     "provider": "eleven",
+     "voice": "lrfe24jkwfbITko9bwYN"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Emily. How can I help?",
+      "start": 0.1,
+      "end": 2.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.08,
+      "end": 9.64
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 10.04,
+      "end": 13.3
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 13.64,
+      "end": 19.24
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 19.82,
+      "end": 22.08
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 22.5,
+      "end": 26.76
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 27.26,
+      "end": 32.16
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 32.66,
+      "end": 36.44
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 36.88,
+      "end": 40.04
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, dear. You're very patient.",
+      "start": 40.4,
+      "end": 45.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Frank. Take care!",
+      "start": 46.04,
+      "end": 47.8
+     }
+    ]
+   }
+  ]
+ },
+ "intl-american-male": {
+  "label": "Industries · American English, male agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-american-male-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 49.8,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Michael from Greenfield Homes. Got a quick minute?",
+      "start": 0.12,
+      "end": 3.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Frank. Who's this again?",
+      "start": 4.42,
+      "end": 9.32
+     },
+     {
+      "speaker": "agent",
+      "text": "Michael, Greenfield Homes. You asked about our two-bedroom townhomes online.",
+      "start": 9.7,
+      "end": 13.88
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, right, right. My daughter, she, she put my name in. I'm looking to downsize.",
+      "start": 14.48,
+      "end": 20.54
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, that's sweet of her. Any must-haves? Like one level?",
+      "start": 20.96,
+      "end": 23.9
+     },
+     {
+      "speaker": "customer",
+      "text": "One level, yes. No stairs, the, the knees, you know. Around four hundred thousand?",
+      "start": 24.46,
+      "end": 30.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. I've got single-level ones from three ninety-five. Want to see one Saturday morning?",
+      "start": 30.98,
+      "end": 35.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. What, what time was that?",
+      "start": 36.56,
+      "end": 39.86
+     },
+     {
+      "speaker": "agent",
+      "text": "Ten thirty. I'll text the address to you, or your daughter.",
+      "start": 40.3,
+      "end": 43.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Her phone, please. She's better with all that. Thank you, dear.",
+      "start": 43.58,
+      "end": 47.4
+     },
+     {
+      "speaker": "agent",
+      "text": "Anytime, Frank. See you Saturday!",
+      "start": 48.04,
+      "end": 49.74
+     }
+    ]
+   },
+   {
+    "file": "intl-american-male-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 51.4,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Michael from Sunrise Bank. Got a quick minute?",
+      "start": 0.12,
+      "end": 3.78
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Frank. Is something wrong?",
+      "start": 4.64,
+      "end": 9.4
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 10.16,
+      "end": 15.62
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 16.74,
+      "end": 25.88
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is three hundred and forty dollars.",
+      "start": 26.72,
+      "end": 30.5
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 31.36,
+      "end": 34.5
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 35.24,
+      "end": 37.12
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My daughter helps with the, the phone.",
+      "start": 38.14,
+      "end": 42.14
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by text.",
+      "start": 42.92,
+      "end": 45.64
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. Sorry for the trouble.",
+      "start": 46.44,
+      "end": 48.6
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Frank. Have a good day!",
+      "start": 49.52,
+      "end": 51.22
+     }
+    ]
+   },
+   {
+    "file": "intl-american-male-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 46.9,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Michael from SpeedNet. Have you got two minutes?",
+      "start": 0.12,
+      "end": 3.84
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 4.5,
+      "end": 7.1
+     },
+     {
+      "speaker": "agent",
+      "text": "Michael, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 7.66,
+      "end": 11.96
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 12.56,
+      "end": 17.62
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 18.14,
+      "end": 20.6
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 21.42,
+      "end": 26.22
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for forty-nine dollars a month.",
+      "start": 26.92,
+      "end": 31.84
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 32.36,
+      "end": 34.08
+     },
+     {
+      "speaker": "agent",
+      "text": "forty-nine dollars a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 34.78,
+      "end": 39.36
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 39.98,
+      "end": 43.3
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll text you the details. Thanks, Frank!",
+      "start": 44.12,
+      "end": 46.74
+     }
+    ]
+   },
+   {
+    "file": "intl-american-male-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 46.9,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Michael from CityCare Clinic. Got a quick minute?",
+      "start": 0.12,
+      "end": 3.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Frank. Is it the, the doctor?",
+      "start": 4.34,
+      "end": 10.36
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Patel tomorrow at ten thirty.",
+      "start": 10.96,
+      "end": 14.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 15.04,
+      "end": 21.72
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 22.3,
+      "end": 25.7
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 26.32,
+      "end": 30.44
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 30.92,
+      "end": 34.3
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my daughter to find them.",
+      "start": 34.84,
+      "end": 39.12
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by text this evening.",
+      "start": 39.54,
+      "end": 42.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. You're very kind.",
+      "start": 42.64,
+      "end": 44.68
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Frank. Take care!",
+      "start": 45.2,
+      "end": 46.74
+     }
+    ]
+   },
+   {
+    "file": "intl-american-male-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 51.0,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Michael from BrightPath Institute. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.14
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Frank. What, what is it about?",
+      "start": 4.78,
+      "end": 10.74
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 11.44,
+      "end": 13.34
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 13.84,
+      "end": 20.02
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 20.52,
+      "end": 24.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 25.2,
+      "end": 29.36
+     },
+     {
+      "speaker": "agent",
+      "text": "It's twelve thousand dollars, and there's an easy instalment plan.",
+      "start": 30.14,
+      "end": 33.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 34.0,
+      "end": 39.2
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 39.82,
+      "end": 44.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 44.84,
+      "end": 47.98
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Frank!",
+      "start": 48.6,
+      "end": 50.92
+     }
+    ]
+   },
+   {
+    "file": "intl-american-male-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 48.7,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Frank? It's Michael from StyleKart. Got a quick minute?",
+      "start": 0.12,
+      "end": 3.24
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Frank. Is it about the, the parcel?",
+      "start": 3.82,
+      "end": 9.08
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, forty-five dollars, paying on delivery.",
+      "start": 9.66,
+      "end": 14.88
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My daughter ordered it. It's, it's a gift.",
+      "start": 15.46,
+      "end": 20.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says apartment four zero two.",
+      "start": 21.38,
+      "end": 25.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 26.26,
+      "end": 31.12
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 31.66,
+      "end": 35.98
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 36.52,
+      "end": 41.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 41.58,
+      "end": 43.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, dear.",
+      "start": 43.96,
+      "end": 46.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Frank. Have a good day!",
+      "start": 47.06,
+      "end": 48.42
+     }
+    ]
+   },
+   {
+    "file": "intl-american-male-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 46.3,
+    "agent": {
+     "name": "Michael",
+     "provider": "eleven",
+     "voice": "iP95p4xoKVk53GoZ742B"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "pqHfZKP75CvOlQylNhV4",
+     "name": "Frank"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Michael. How can I help?",
+      "start": 0.08,
+      "end": 2.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.72,
+      "end": 9.28
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 10.0,
+      "end": 12.78
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 13.52,
+      "end": 20.22
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 21.14,
+      "end": 22.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 23.68,
+      "end": 27.26
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 28.1,
+      "end": 32.44
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 33.14,
+      "end": 36.52
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 37.24,
+      "end": 40.08
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, dear. You're very patient.",
+      "start": 40.8,
+      "end": 43.9
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Frank. Take care!",
+      "start": 44.7,
+      "end": 46.2
+     }
+    ]
+   }
+  ]
+ },
+ "intl-british-female": {
+  "label": "Industries · British English, female agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-british-female-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 55.3,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, is that Geoffrey? It's Charlotte from Greenfield Homes. Have you got a quick minute?",
+      "start": 0.08,
+      "end": 4.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, yes, yes, this is, this is Geoffrey. Who's that again?",
+      "start": 5.56,
+      "end": 9.26
+     },
+     {
+      "speaker": "agent",
+      "text": "Charlotte, Greenfield Homes. You enquired about our two-bedroom flats online.",
+      "start": 9.9,
+      "end": 14.58
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, right, right. My daughter, she, she put my name down. I'm looking to downsize, you see.",
+      "start": 15.34,
+      "end": 20.86
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, how kind of her. Any must-haves? Perhaps ground floor?",
+      "start": 21.62,
+      "end": 26.14
+     },
+     {
+      "speaker": "customer",
+      "text": "Ground floor, yes. No stairs, the, the knees, you know. Around three hundred thousand?",
+      "start": 26.8,
+      "end": 32.88
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I've a few ground-floor flats from two ninety-five. Shall we say a viewing on Saturday morning?",
+      "start": 33.58,
+      "end": 39.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. What, what time was that?",
+      "start": 40.44,
+      "end": 43.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Half past ten. I'll text the address to you, or your daughter.",
+      "start": 44.14,
+      "end": 47.88
+     },
+     {
+      "speaker": "customer",
+      "text": "Her phone, please. She's better with all that. Thank you, dear.",
+      "start": 48.74,
+      "end": 52.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Not at all, Geoffrey. See you Saturday!",
+      "start": 53.18,
+      "end": 55.24
+     }
+    ]
+   },
+   {
+    "file": "intl-british-female-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 47.6,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Charlotte from Sunrise Bank. Got a quick minute?",
+      "start": 0.1,
+      "end": 3.72
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Geoffrey. Is something wrong?",
+      "start": 4.44,
+      "end": 8.52
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 9.06,
+      "end": 14.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 15.44,
+      "end": 23.42
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is two hundred and eighty pounds.",
+      "start": 23.98,
+      "end": 27.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 28.16,
+      "end": 30.92
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 31.62,
+      "end": 33.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My daughter helps with the, the phone.",
+      "start": 34.6,
+      "end": 38.28
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by text.",
+      "start": 38.88,
+      "end": 42.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. Sorry for the trouble.",
+      "start": 42.72,
+      "end": 44.78
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Geoffrey. Have a good day!",
+      "start": 45.5,
+      "end": 47.52
+     }
+    ]
+   },
+   {
+    "file": "intl-british-female-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 44.6,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Charlotte from SpeedNet. Have you got two minutes?",
+      "start": 0.1,
+      "end": 3.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 4.44,
+      "end": 6.36
+     },
+     {
+      "speaker": "agent",
+      "text": "Charlotte, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 6.84,
+      "end": 11.22
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 11.8,
+      "end": 16.3
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 16.9,
+      "end": 19.54
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 20.18,
+      "end": 23.9
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for twenty-six pounds a month.",
+      "start": 24.58,
+      "end": 29.86
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 30.32,
+      "end": 31.98
+     },
+     {
+      "speaker": "agent",
+      "text": "twenty-six pounds a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 32.5,
+      "end": 37.48
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 38.08,
+      "end": 41.08
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll text you the details. Thanks, Geoffrey!",
+      "start": 41.68,
+      "end": 44.42
+     }
+    ]
+   },
+   {
+    "file": "intl-british-female-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 46.3,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Charlotte from CityCare Surgery. Got a quick minute?",
+      "start": 0.1,
+      "end": 3.98
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Geoffrey. Is it the, the doctor?",
+      "start": 4.88,
+      "end": 9.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Patel tomorrow at ten thirty.",
+      "start": 10.08,
+      "end": 13.78
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 14.6,
+      "end": 20.26
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 20.86,
+      "end": 24.72
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 25.7,
+      "end": 29.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 30.06,
+      "end": 33.56
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my daughter to find them.",
+      "start": 34.36,
+      "end": 38.16
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by text this evening.",
+      "start": 38.72,
+      "end": 41.38
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. You're very kind.",
+      "start": 42.06,
+      "end": 43.88
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Geoffrey. Take care!",
+      "start": 44.58,
+      "end": 46.2
+     }
+    ]
+   },
+   {
+    "file": "intl-british-female-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 46.2,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Charlotte from BrightPath Institute. Got a quick minute?",
+      "start": 0.1,
+      "end": 4.26
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Geoffrey. What, what is it about?",
+      "start": 4.84,
+      "end": 8.66
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 9.24,
+      "end": 11.56
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 12.18,
+      "end": 16.72
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 17.3,
+      "end": 20.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 21.44,
+      "end": 25.26
+     },
+     {
+      "speaker": "agent",
+      "text": "It's nine thousand pounds, and there's an easy instalment plan.",
+      "start": 25.86,
+      "end": 29.0
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 29.56,
+      "end": 33.94
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 34.66,
+      "end": 39.4
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 40.02,
+      "end": 43.0
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Geoffrey!",
+      "start": 43.62,
+      "end": 46.1
+     }
+    ]
+   },
+   {
+    "file": "intl-british-female-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 50.6,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Charlotte from StyleKart. Got a quick minute?",
+      "start": 0.04,
+      "end": 4.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Geoffrey. Is it about the, the parcel?",
+      "start": 4.82,
+      "end": 9.52
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, thirty-five pounds, paying on delivery.",
+      "start": 10.18,
+      "end": 15.04
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My daughter ordered it. It's, it's a gift.",
+      "start": 15.74,
+      "end": 20.54
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says flat four zero two.",
+      "start": 21.34,
+      "end": 25.38
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 26.34,
+      "end": 30.6
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 31.38,
+      "end": 36.24
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 37.14,
+      "end": 41.16
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 41.98,
+      "end": 44.0
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, dear.",
+      "start": 45.02,
+      "end": 47.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Geoffrey. Have a good day!",
+      "start": 48.64,
+      "end": 50.4
+     }
+    ]
+   },
+   {
+    "file": "intl-british-female-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 46.4,
+    "agent": {
+     "name": "Charlotte",
+     "provider": "eleven",
+     "voice": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Charlotte. How can I help?",
+      "start": 0.1,
+      "end": 3.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.58,
+      "end": 9.0
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 9.32,
+      "end": 12.28
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 12.8,
+      "end": 19.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 19.52,
+      "end": 21.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 22.24,
+      "end": 26.24
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 26.66,
+      "end": 30.88
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 31.42,
+      "end": 35.38
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 36.0,
+      "end": 39.04
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, dear. You're very patient.",
+      "start": 39.74,
+      "end": 43.98
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Geoffrey. Take care!",
+      "start": 44.34,
+      "end": 46.22
+     }
+    ]
+   }
+  ]
+ },
+ "intl-british-male": {
+  "label": "Industries · British English, male agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-british-male-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 54.0,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, is that Geoffrey? It's Oliver from Greenfield Homes. Have you got a quick minute?",
+      "start": 0.08,
+      "end": 4.98
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, yes, yes, this is, this is Geoffrey. Who's that again?",
+      "start": 5.5,
+      "end": 9.94
+     },
+     {
+      "speaker": "agent",
+      "text": "Oliver, Greenfield Homes. You enquired about our two-bedroom flats online.",
+      "start": 10.52,
+      "end": 15.44
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, right, right. My daughter, she, she put my name down. I'm looking to downsize, you see.",
+      "start": 16.04,
+      "end": 22.22
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, how kind. Any must-haves?",
+      "start": 22.94,
+      "end": 25.12
+     },
+     {
+      "speaker": "customer",
+      "text": "Ground floor, yes. No stairs, the, the knees, you know. Around three hundred thousand?",
+      "start": 25.72,
+      "end": 32.0
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I've ground-floor flats from two ninety-five. Viewing on Saturday morning?",
+      "start": 32.76,
+      "end": 38.3
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. What, what time was that?",
+      "start": 39.0,
+      "end": 42.12
+     },
+     {
+      "speaker": "agent",
+      "text": "Half past ten. I'll text the address to you, or your daughter.",
+      "start": 42.8,
+      "end": 46.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Her phone, please. She's better with all that. Thank you, dear.",
+      "start": 47.36,
+      "end": 51.1
+     },
+     {
+      "speaker": "agent",
+      "text": "Not at all, Geoffrey. See you Saturday!",
+      "start": 51.78,
+      "end": 53.88
+     }
+    ]
+   },
+   {
+    "file": "intl-british-male-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 55.9,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Oliver from Sunrise Bank. Got a quick minute?",
+      "start": 0.1,
+      "end": 4.36
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Geoffrey. Is something wrong?",
+      "start": 5.2,
+      "end": 9.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 10.0,
+      "end": 16.72
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 18.06,
+      "end": 25.22
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is two hundred and eighty pounds.",
+      "start": 26.32,
+      "end": 30.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 31.6,
+      "end": 34.88
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 36.06,
+      "end": 38.46
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My daughter helps with the, the phone.",
+      "start": 39.74,
+      "end": 44.2
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by text.",
+      "start": 45.26,
+      "end": 49.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. Sorry for the trouble.",
+      "start": 50.2,
+      "end": 52.62
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Geoffrey. Have a good day!",
+      "start": 53.72,
+      "end": 55.82
+     }
+    ]
+   },
+   {
+    "file": "intl-british-male-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 54.1,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Oliver from SpeedNet. Have you got two minutes?",
+      "start": 0.14,
+      "end": 3.98
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 5.16,
+      "end": 7.16
+     },
+     {
+      "speaker": "agent",
+      "text": "Oliver, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 8.16,
+      "end": 12.84
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 14.02,
+      "end": 18.6
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 19.76,
+      "end": 22.5
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 23.82,
+      "end": 27.56
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for twenty-six pounds a month.",
+      "start": 28.88,
+      "end": 34.6
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 35.94,
+      "end": 37.72
+     },
+     {
+      "speaker": "agent",
+      "text": "twenty-six pounds a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 38.98,
+      "end": 44.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 46.04,
+      "end": 49.72
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll text you the details. Thanks, Geoffrey!",
+      "start": 51.14,
+      "end": 54.02
+     }
+    ]
+   },
+   {
+    "file": "intl-british-male-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 54.0,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Oliver from CityCare Surgery. Got a quick minute?",
+      "start": 0.1,
+      "end": 4.2
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Geoffrey. Is it the, the doctor?",
+      "start": 5.46,
+      "end": 10.0
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Patel tomorrow at ten thirty.",
+      "start": 11.3,
+      "end": 14.88
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 16.0,
+      "end": 22.04
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 23.14,
+      "end": 27.14
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 28.48,
+      "end": 32.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 33.64,
+      "end": 37.4
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my daughter to find them.",
+      "start": 38.48,
+      "end": 42.7
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by text this evening.",
+      "start": 43.84,
+      "end": 46.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, dear. You're very kind.",
+      "start": 48.34,
+      "end": 50.44
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Geoffrey. Take care!",
+      "start": 51.6,
+      "end": 53.58
+     }
+    ]
+   },
+   {
+    "file": "intl-british-male-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 54.2,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Oliver from BrightPath Institute. Got a quick minute?",
+      "start": 0.08,
+      "end": 4.14
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Geoffrey. What, what is it about?",
+      "start": 4.98,
+      "end": 9.66
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 10.8,
+      "end": 13.24
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 14.36,
+      "end": 18.44
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 19.5,
+      "end": 23.48
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 24.7,
+      "end": 28.8
+     },
+     {
+      "speaker": "agent",
+      "text": "It's nine thousand pounds, and there's an easy instalment plan.",
+      "start": 30.1,
+      "end": 33.4
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 34.54,
+      "end": 39.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 40.88,
+      "end": 45.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 46.82,
+      "end": 50.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Geoffrey!",
+      "start": 51.74,
+      "end": 54.06
+     }
+    ]
+   },
+   {
+    "file": "intl-british-male-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 50.2,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Geoffrey? It's Oliver from StyleKart. Got a quick minute?",
+      "start": 0.08,
+      "end": 3.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Geoffrey. Is it about the, the parcel?",
+      "start": 4.6,
+      "end": 9.08
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, thirty-five pounds, paying on delivery.",
+      "start": 9.68,
+      "end": 14.68
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My daughter ordered it. It's, it's a gift.",
+      "start": 15.5,
+      "end": 19.74
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says flat four zero two.",
+      "start": 20.48,
+      "end": 24.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 25.78,
+      "end": 30.54
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 31.4,
+      "end": 36.48
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 37.1,
+      "end": 41.56
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 42.08,
+      "end": 44.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, dear.",
+      "start": 44.84,
+      "end": 47.72
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Geoffrey. Have a good day!",
+      "start": 48.38,
+      "end": 50.08
+     }
+    ]
+   },
+   {
+    "file": "intl-british-male-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 50.2,
+    "agent": {
+     "name": "Oliver",
+     "provider": "eleven",
+     "voice": "UMvZPTwyjIr3xswRoyDs"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "iZ6BlQ9w8LYVdZKD58my",
+     "name": "Geoffrey"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Oliver. How can I help?",
+      "start": 0.08,
+      "end": 3.08
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.56,
+      "end": 8.88
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 9.42,
+      "end": 12.46
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 13.12,
+      "end": 20.2
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 20.84,
+      "end": 22.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 23.42,
+      "end": 28.18
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 28.68,
+      "end": 33.2
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 33.9,
+      "end": 38.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 38.6,
+      "end": 41.98
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, dear. You're very patient.",
+      "start": 42.7,
+      "end": 47.6
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Geoffrey. Take care!",
+      "start": 48.18,
+      "end": 50.06
+     }
+    ]
+   }
+  ]
+ },
+ "intl-australian-female": {
+  "label": "Industries · Australian English, female agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-australian-female-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 54.6,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is that Graham? It's Chloe from Greenfield Homes. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.4
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yeah, yeah, this is, this is Graham. Who's this again?",
+      "start": 5.16,
+      "end": 9.24
+     },
+     {
+      "speaker": "agent",
+      "text": "Chloe, Greenfield Homes. You enquired about our two-bedroom units online.",
+      "start": 9.86,
+      "end": 14.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, right, right. My daughter, she, she put my name in. I'm looking to downsize, mate.",
+      "start": 15.42,
+      "end": 20.4
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, that's lovely of her. Any must-haves? Like a ground floor?",
+      "start": 21.12,
+      "end": 25.1
+     },
+     {
+      "speaker": "customer",
+      "text": "Ground floor, yeah. No stairs, the, the knees, you know. Around six hundred thousand?",
+      "start": 25.82,
+      "end": 31.36
+     },
+     {
+      "speaker": "agent",
+      "text": "No worries. I've got some ground-floor units from five ninety-five. Want to come for an inspection Saturday morning?",
+      "start": 32.0,
+      "end": 38.6
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yeah. What, what time was that?",
+      "start": 39.3,
+      "end": 42.64
+     },
+     {
+      "speaker": "agent",
+      "text": "Ten thirty. I'll text the address to you, or your daughter.",
+      "start": 43.36,
+      "end": 46.64
+     },
+     {
+      "speaker": "customer",
+      "text": "Her phone, please. She's better with all that. Thanks, love.",
+      "start": 47.48,
+      "end": 50.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Anytime, Graham. See you Saturday!",
+      "start": 51.54,
+      "end": 53.74
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-female-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 51.4,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Chloe from Sunrise Bank. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.1
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Graham. Is something wrong?",
+      "start": 4.84,
+      "end": 10.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 11.0,
+      "end": 17.76
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 18.42,
+      "end": 26.66
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is three hundred and ten dollars.",
+      "start": 27.18,
+      "end": 30.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 31.48,
+      "end": 34.42
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 34.96,
+      "end": 37.16
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My daughter helps with the, the phone.",
+      "start": 37.72,
+      "end": 41.64
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by text.",
+      "start": 42.16,
+      "end": 45.76
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, love. Sorry for the trouble.",
+      "start": 46.2,
+      "end": 48.3
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Graham. Have a good day!",
+      "start": 48.88,
+      "end": 51.08
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-female-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 52.2,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Chloe from SpeedNet. Have you got two minutes?",
+      "start": 0.12,
+      "end": 4.16
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 4.92,
+      "end": 8.68
+     },
+     {
+      "speaker": "agent",
+      "text": "Chloe, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 9.42,
+      "end": 14.26
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 14.9,
+      "end": 19.94
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 20.58,
+      "end": 23.24
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 23.86,
+      "end": 28.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for seventy-nine dollars a month.",
+      "start": 29.3,
+      "end": 34.8
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 35.48,
+      "end": 37.4
+     },
+     {
+      "speaker": "agent",
+      "text": "seventy-nine dollars a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 38.28,
+      "end": 43.66
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 44.28,
+      "end": 48.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll text you the details. Thanks, Graham!",
+      "start": 48.84,
+      "end": 51.9
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-female-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 48.7,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Chloe from CityCare Medical Centre. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Graham. Is it the, the doctor?",
+      "start": 5.86,
+      "end": 10.6
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Nguyen tomorrow at ten thirty.",
+      "start": 11.4,
+      "end": 15.32
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 16.08,
+      "end": 21.8
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 22.46,
+      "end": 26.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 27.3,
+      "end": 30.66
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 31.3,
+      "end": 35.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my daughter to find them.",
+      "start": 36.1,
+      "end": 39.8
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by text this evening.",
+      "start": 40.34,
+      "end": 43.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, love. You're very kind.",
+      "start": 44.18,
+      "end": 46.02
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Graham. Take care!",
+      "start": 46.56,
+      "end": 48.28
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-female-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 51.2,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Chloe from BrightPath Institute. Got a quick minute?",
+      "start": 0.08,
+      "end": 4.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Graham. What, what is it about?",
+      "start": 5.68,
+      "end": 9.8
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 10.84,
+      "end": 13.36
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 14.28,
+      "end": 18.88
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 19.66,
+      "end": 23.76
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 24.8,
+      "end": 28.06
+     },
+     {
+      "speaker": "agent",
+      "text": "It's fifteen thousand dollars, and there's an easy instalment plan.",
+      "start": 29.08,
+      "end": 32.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 33.82,
+      "end": 37.96
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 38.98,
+      "end": 43.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 45.0,
+      "end": 47.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Graham!",
+      "start": 48.42,
+      "end": 51.16
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-female-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 51.9,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Chloe from StyleKart. Got a quick minute?",
+      "start": 0.08,
+      "end": 3.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Graham. Is it about the, the parcel?",
+      "start": 5.22,
+      "end": 10.84
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, sixty dollars, paying on delivery.",
+      "start": 11.66,
+      "end": 16.5
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My daughter ordered it. It's, it's a gift.",
+      "start": 17.3,
+      "end": 21.72
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says unit four zero two.",
+      "start": 22.66,
+      "end": 26.52
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 27.32,
+      "end": 32.52
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 33.48,
+      "end": 38.2
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 39.04,
+      "end": 42.8
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 43.64,
+      "end": 45.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, love.",
+      "start": 46.62,
+      "end": 49.36
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Graham. Have a good day!",
+      "start": 50.26,
+      "end": 51.8
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-female-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 46.7,
+    "agent": {
+     "name": "Chloe",
+     "provider": "eleven",
+     "voice": "3F0Z2rlB8b72i7fhQVJ1"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Chloe. How can I help?",
+      "start": 0.08,
+      "end": 3.22
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.72,
+      "end": 9.02
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 9.52,
+      "end": 12.38
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 12.84,
+      "end": 18.7
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 19.28,
+      "end": 21.52
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 22.1,
+      "end": 26.32
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 26.82,
+      "end": 31.4
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 31.82,
+      "end": 35.32
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 35.94,
+      "end": 39.42
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, love. You're very patient.",
+      "start": 39.92,
+      "end": 43.98
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Graham. Take care!",
+      "start": 44.48,
+      "end": 46.32
+     }
+    ]
+   }
+  ]
+ },
+ "intl-australian-male": {
+  "label": "Industries · Australian English, male agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-australian-male-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 49.3,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is that Graham? It's Jack from Greenfield Homes. Got a quick minute?",
+      "start": 0.12,
+      "end": 3.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yeah, yeah, this is, this is Graham. Who's this again?",
+      "start": 4.46,
+      "end": 8.3
+     },
+     {
+      "speaker": "agent",
+      "text": "Jack, Greenfield Homes. You enquired about our two-bedroom units online.",
+      "start": 8.7,
+      "end": 12.64
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, right, right. My daughter, she, she put my name in. I'm looking to downsize, mate.",
+      "start": 13.1,
+      "end": 19.16
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, that's lovely of her. Any must-haves? Like a ground floor?",
+      "start": 19.66,
+      "end": 23.12
+     },
+     {
+      "speaker": "customer",
+      "text": "Ground floor, yeah. No stairs, the, the knees, you know. Around six hundred thousand?",
+      "start": 23.7,
+      "end": 29.82
+     },
+     {
+      "speaker": "agent",
+      "text": "No worries. I've got some ground-floor units from five ninety-five. Want to come for an inspection Saturday morning?",
+      "start": 30.32,
+      "end": 35.86
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yeah. What, what time was that?",
+      "start": 36.38,
+      "end": 39.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Ten thirty. I'll text the address to you, or your daughter.",
+      "start": 39.96,
+      "end": 42.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Her phone, please. She's better with all that. Thanks, love.",
+      "start": 43.28,
+      "end": 46.96
+     },
+     {
+      "speaker": "agent",
+      "text": "Anytime, Graham. See you Saturday!",
+      "start": 47.4,
+      "end": 49.2
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-male-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 51.5,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Jack from Sunrise Bank. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.08
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Graham. Is something wrong?",
+      "start": 4.72,
+      "end": 9.02
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 9.64,
+      "end": 15.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 16.24,
+      "end": 25.88
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is three hundred and ten dollars.",
+      "start": 26.54,
+      "end": 30.2
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 30.88,
+      "end": 34.14
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 34.7,
+      "end": 36.82
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My daughter helps with the, the phone.",
+      "start": 37.64,
+      "end": 41.88
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by text.",
+      "start": 42.52,
+      "end": 45.88
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, love. Sorry for the trouble.",
+      "start": 46.5,
+      "end": 48.68
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Graham. Have a good day!",
+      "start": 49.3,
+      "end": 51.26
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-male-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 42.3,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Jack from SpeedNet. Have you got two minutes?",
+      "start": 0.08,
+      "end": 3.8
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 4.32,
+      "end": 6.66
+     },
+     {
+      "speaker": "agent",
+      "text": "Jack, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 7.06,
+      "end": 11.32
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 11.78,
+      "end": 15.82
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 16.18,
+      "end": 18.38
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 18.7,
+      "end": 22.4
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for seventy-nine dollars a month.",
+      "start": 22.9,
+      "end": 27.84
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 28.24,
+      "end": 29.94
+     },
+     {
+      "speaker": "agent",
+      "text": "seventy-nine dollars a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 30.46,
+      "end": 35.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 35.62,
+      "end": 39.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll text you the details. Thanks, Graham!",
+      "start": 39.52,
+      "end": 42.2
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-male-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 47.0,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Jack from CityCare Medical Centre. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Graham. Is it the, the doctor?",
+      "start": 4.86,
+      "end": 9.6
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Nguyen tomorrow at ten thirty.",
+      "start": 10.36,
+      "end": 14.04
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 14.64,
+      "end": 21.72
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 22.38,
+      "end": 25.92
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 26.64,
+      "end": 30.5
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 31.08,
+      "end": 34.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my daughter to find them.",
+      "start": 35.1,
+      "end": 39.12
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by text this evening.",
+      "start": 39.64,
+      "end": 42.34
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, love. You're very kind.",
+      "start": 42.94,
+      "end": 44.84
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Graham. Take care!",
+      "start": 45.3,
+      "end": 46.8
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-male-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 49.2,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Jack from BrightPath Institute. Got a quick minute?",
+      "start": 0.14,
+      "end": 3.96
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Graham. What, what is it about?",
+      "start": 4.72,
+      "end": 10.38
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 11.02,
+      "end": 13.32
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 14.18,
+      "end": 19.7
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 20.26,
+      "end": 23.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 24.26,
+      "end": 28.22
+     },
+     {
+      "speaker": "agent",
+      "text": "It's fifteen thousand dollars, and there's an easy instalment plan.",
+      "start": 28.88,
+      "end": 31.96
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 32.62,
+      "end": 37.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 37.94,
+      "end": 41.9
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 42.58,
+      "end": 45.86
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Graham!",
+      "start": 46.42,
+      "end": 48.82
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-male-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 45.1,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Graham? It's Jack from StyleKart. Got a quick minute?",
+      "start": 0.1,
+      "end": 3.68
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Graham. Is it about the, the parcel?",
+      "start": 4.34,
+      "end": 9.28
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, sixty dollars, paying on delivery.",
+      "start": 9.78,
+      "end": 14.52
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My daughter ordered it. It's, it's a gift.",
+      "start": 14.98,
+      "end": 18.9
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says unit four zero two.",
+      "start": 19.38,
+      "end": 23.02
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 23.52,
+      "end": 28.38
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 28.8,
+      "end": 33.14
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 33.52,
+      "end": 37.36
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 37.78,
+      "end": 39.6
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, love.",
+      "start": 40.08,
+      "end": 42.82
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Graham. Have a good day!",
+      "start": 43.3,
+      "end": 44.8
+     }
+    ]
+   },
+   {
+    "file": "intl-australian-male-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 46.2,
+    "agent": {
+     "name": "Jack",
+     "provider": "eleven",
+     "voice": "N5p6hq223Sr7OhihUahk"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "SWresH2PfQg4m4UlAgKp",
+     "name": "Graham"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Jack. How can I help?",
+      "start": 0.08,
+      "end": 3.32
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.74,
+      "end": 9.54
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 9.92,
+      "end": 12.92
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 13.34,
+      "end": 20.0
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 20.44,
+      "end": 22.5
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 22.96,
+      "end": 27.16
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 27.54,
+      "end": 31.84
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 32.22,
+      "end": 35.82
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 36.26,
+      "end": 39.36
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, love. You're very patient.",
+      "start": 39.7,
+      "end": 43.6
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Graham. Take care!",
+      "start": 44.02,
+      "end": 45.74
+     }
+    ]
+   }
+  ]
+ },
+ "intl-indian-male": {
+  "label": "Industries · Indian English, male agent (ElevenLabs Text to Dialogue)",
+  "clips": [
+   {
+    "file": "intl-indian-male-realestate.mp3",
+    "campaign": "realestate",
+    "title": "Real Estate & Builders · Flat visit booking",
+    "duration": 44.6,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hello, is this Mr. Verma? It's Arjun from Greenfield Homes. Do you have a minute?",
+      "start": 0.12,
+      "end": 4.34
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Verma. Who, who is this?",
+      "start": 5.1,
+      "end": 8.22
+     },
+     {
+      "speaker": "agent",
+      "text": "Arjun, Greenfield Homes. You enquired about our two-bedroom flats online.",
+      "start": 8.8,
+      "end": 12.54
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes, yes. My son, he, he filled the form. I'm looking to, to downsize.",
+      "start": 13.28,
+      "end": 17.88
+     },
+     {
+      "speaker": "agent",
+      "text": "Oh, that's kind of him. Any must-haves? Maybe a lift?",
+      "start": 18.42,
+      "end": 21.3
+     },
+     {
+      "speaker": "customer",
+      "text": "Lift, yes. No stairs, the, the knees, you know. Around sixty lakhs?",
+      "start": 21.88,
+      "end": 26.44
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. I have flats from fifty-eight lakhs. Would you like to visit on Saturday morning?",
+      "start": 27.04,
+      "end": 31.12
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. What, what time was that?",
+      "start": 31.86,
+      "end": 34.38
+     },
+     {
+      "speaker": "agent",
+      "text": "Ten thirty. I'll send the address by SMS, to you or your son.",
+      "start": 34.96,
+      "end": 38.34
+     },
+     {
+      "speaker": "customer",
+      "text": "His phone, please. He is better with all that. Thank you, beta.",
+      "start": 38.96,
+      "end": 41.9
+     },
+     {
+      "speaker": "agent",
+      "text": "Anytime, Mr. Verma. See you Saturday!",
+      "start": 42.76,
+      "end": 44.52
+     }
+    ]
+   },
+   {
+    "file": "intl-indian-male-banking.mp3",
+    "campaign": "banking",
+    "title": "Banking & Financial · EMI reminder",
+    "duration": 44.0,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Mr. Verma? It's Arjun from Sunrise Bank. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.18
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... uh, yes, yes, this is, this is Mr. Verma. Is something wrong?",
+      "start": 4.92,
+      "end": 9.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Nothing serious. Your loan payment was due on the fourth. Can you confirm the last four digits of your account first?",
+      "start": 9.62,
+      "end": 14.78
+     },
+     {
+      "speaker": "customer",
+      "text": "Um... three, four... two, three. Three four two three. Is that, is that right?",
+      "start": 15.52,
+      "end": 21.94
+     },
+     {
+      "speaker": "agent",
+      "text": "That's right, thank you. The payment is twelve thousand five hundred rupees.",
+      "start": 22.5,
+      "end": 25.78
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh dear, I forgot. My pension came late.",
+      "start": 26.34,
+      "end": 28.94
+     },
+     {
+      "speaker": "agent",
+      "text": "No problem at all. Could you pay by Monday?",
+      "start": 29.52,
+      "end": 31.32
+     },
+     {
+      "speaker": "customer",
+      "text": "Monday... yes. My son helps with the, the phone.",
+      "start": 32.0,
+      "end": 35.4
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect, I've noted Monday. I'll send a reminder by SMS.",
+      "start": 36.02,
+      "end": 39.1
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, beta. Sorry for the trouble.",
+      "start": 39.66,
+      "end": 41.22
+     },
+     {
+      "speaker": "agent",
+      "text": "No trouble at all, Mr. Verma. Have a good day!",
+      "start": 41.82,
+      "end": 43.82
+     }
+    ]
+   },
+   {
+    "file": "intl-indian-male-bpo.mp3",
+    "campaign": "bpo",
+    "title": "BPO & Call Centers · Outbound sales",
+    "duration": 42.6,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Mr. Verma? It's Arjun from SpeedNet. Have you got two minutes?",
+      "start": 0.1,
+      "end": 4.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... er, who, who is this, sorry?",
+      "start": 4.9,
+      "end": 6.64
+     },
+     {
+      "speaker": "agent",
+      "text": "Arjun, from SpeedNet. We're offering a faster home internet plan in your area.",
+      "start": 7.24,
+      "end": 11.28
+     },
+     {
+      "speaker": "customer",
+      "text": "Internet... I, I already have the internet. My grandson set it up.",
+      "start": 12.1,
+      "end": 15.98
+     },
+     {
+      "speaker": "agent",
+      "text": "That's great. Is it quick enough for video calls?",
+      "start": 16.54,
+      "end": 18.72
+     },
+     {
+      "speaker": "customer",
+      "text": "It, it keeps stopping in the evenings. The, the little light goes red.",
+      "start": 19.56,
+      "end": 22.92
+     },
+     {
+      "speaker": "agent",
+      "text": "Ah, that happens a lot. Our plan stays steady in the evenings, for nine hundred rupees a month.",
+      "start": 23.68,
+      "end": 28.24
+     },
+     {
+      "speaker": "customer",
+      "text": "How much, how much did you say?",
+      "start": 28.9,
+      "end": 30.12
+     },
+     {
+      "speaker": "agent",
+      "text": "nine hundred rupees a month, with free installation. Can I book a free visit for tomorrow evening?",
+      "start": 30.88,
+      "end": 35.52
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... yes, yes. My grandson will be here.",
+      "start": 36.28,
+      "end": 38.86
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. I'll SMS you the details. Thanks, Mr. Verma!",
+      "start": 39.88,
+      "end": 42.52
+     }
+    ]
+   },
+   {
+    "file": "intl-indian-male-healthcare.mp3",
+    "campaign": "healthcare",
+    "title": "Healthcare & Clinics · OPD appointment confirmation",
+    "duration": 39.3,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Mr. Verma? It's Arjun from CityCare Clinic. Got a quick minute?",
+      "start": 0.14,
+      "end": 4.06
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Mr. Verma. Is it the, the doctor?",
+      "start": 4.8,
+      "end": 8.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm calling about your appointment with Doctor Mehta tomorrow at ten thirty.",
+      "start": 9.06,
+      "end": 12.62
+     },
+     {
+      "speaker": "customer",
+      "text": "Tomorrow... oh. That's, that's a bit early for me. The, the buses, you know.",
+      "start": 13.1,
+      "end": 17.62
+     },
+     {
+      "speaker": "agent",
+      "text": "I understand. We have a slot at five in the afternoon. Would that suit you?",
+      "start": 18.2,
+      "end": 21.52
+     },
+     {
+      "speaker": "customer",
+      "text": "Five... yes, yes, that's better. Five o'clock.",
+      "start": 22.04,
+      "end": 24.74
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please bring your old reports, and arrive ten minutes early.",
+      "start": 25.16,
+      "end": 28.32
+     },
+     {
+      "speaker": "customer",
+      "text": "Reports... the blood ones? I'll ask my son to find them.",
+      "start": 28.88,
+      "end": 31.94
+     },
+     {
+      "speaker": "agent",
+      "text": "That'd be great. I'll send a reminder by SMS this evening.",
+      "start": 32.32,
+      "end": 35.16
+     },
+     {
+      "speaker": "customer",
+      "text": "Thank you, beta. You're very kind.",
+      "start": 35.58,
+      "end": 37.08
+     },
+     {
+      "speaker": "agent",
+      "text": "My pleasure, Mr. Verma. Take care!",
+      "start": 37.58,
+      "end": 39.2
+     }
+    ]
+   },
+   {
+    "file": "intl-indian-male-education.mp3",
+    "campaign": "education",
+    "title": "Education & EdTech · Admissions counselling",
+    "duration": 45.7,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Mr. Verma? It's Arjun from BrightPath Institute. Got a quick minute?",
+      "start": 0.12,
+      "end": 4.76
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Mr. Verma. What, what is it about?",
+      "start": 5.44,
+      "end": 9.52
+     },
+     {
+      "speaker": "agent",
+      "text": "You asked about our data science course online.",
+      "start": 10.18,
+      "end": 12.3
+     },
+     {
+      "speaker": "customer",
+      "text": "Ah, yes. It's, it's for my grandson. He, he's good with computers.",
+      "start": 13.38,
+      "end": 17.28
+     },
+     {
+      "speaker": "agent",
+      "text": "That's wonderful. It's a six-month course, and it runs on weekends.",
+      "start": 17.96,
+      "end": 21.22
+     },
+     {
+      "speaker": "customer",
+      "text": "Weekends, good. And the, the fee, what is the fee?",
+      "start": 22.08,
+      "end": 24.96
+     },
+     {
+      "speaker": "agent",
+      "text": "It's one lakh twenty thousand rupees, and there's an easy instalment plan.",
+      "start": 25.86,
+      "end": 29.34
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... that's, that's quite a lot. Can he, can he try it first?",
+      "start": 30.14,
+      "end": 34.06
+     },
+     {
+      "speaker": "agent",
+      "text": "Of course. We offer a free counselling session. Would Saturday at eleven work?",
+      "start": 34.78,
+      "end": 39.0
+     },
+     {
+      "speaker": "customer",
+      "text": "Saturday... yes. He'll, he'll be free then.",
+      "start": 39.82,
+      "end": 42.48
+     },
+     {
+      "speaker": "agent",
+      "text": "Great, I'll email the link. Thank you, Mr. Verma!",
+      "start": 43.28,
+      "end": 45.58
+     }
+    ]
+   },
+   {
+    "file": "intl-indian-male-ecommerce.mp3",
+    "campaign": "ecommerce",
+    "title": "E-commerce & Retail · COD order verification",
+    "duration": 45.6,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Hi, is this Mr. Verma? It's Arjun from StyleKart. Got a quick minute?",
+      "start": 0.12,
+      "end": 3.6
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... yes, yes, this is, this is Mr. Verma. Is it about the, the parcel?",
+      "start": 4.52,
+      "end": 8.8
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, I'm confirming your order for a Bluetooth speaker, two thousand three hundred rupees, paying on delivery.",
+      "start": 9.9,
+      "end": 14.9
+     },
+     {
+      "speaker": "customer",
+      "text": "The speaker, yes, yes. My son ordered it. It's, it's a gift.",
+      "start": 15.9,
+      "end": 19.1
+     },
+     {
+      "speaker": "agent",
+      "text": "Lovely. Can I confirm the address? It says flat four zero two.",
+      "start": 20.18,
+      "end": 23.42
+     },
+     {
+      "speaker": "customer",
+      "text": "Four... no, no. Four one two. Four, one, two.",
+      "start": 24.56,
+      "end": 27.98
+     },
+     {
+      "speaker": "agent",
+      "text": "Got it, four one two. I've updated it. Delivery will be the day after tomorrow.",
+      "start": 29.12,
+      "end": 33.24
+     },
+     {
+      "speaker": "customer",
+      "text": "The day after... yes. Someone, someone will be home.",
+      "start": 34.24,
+      "end": 37.46
+     },
+     {
+      "speaker": "agent",
+      "text": "Perfect. Please keep the cash ready.",
+      "start": 38.48,
+      "end": 40.0
+     },
+     {
+      "speaker": "customer",
+      "text": "Cash, yes, yes. Thank you, beta.",
+      "start": 41.16,
+      "end": 42.82
+     },
+     {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Verma. Have a good day!",
+      "start": 43.94,
+      "end": 45.44
+     }
+    ]
+   },
+   {
+    "file": "intl-indian-male-support.mp3",
+    "campaign": "support",
+    "title": "Customer Support · 24/7 inbound triage + handoff",
+    "duration": 46.5,
+    "agent": {
+     "name": "Arjun",
+     "provider": "eleven",
+     "voice": "g89btDxBnkNwQlAVlRmA"
+    },
+    "customer": {
+     "provider": "eleven",
+     "voice": "4h3x1wgso8IfFC42Ii38",
+     "name": "Mr. Verma"
+    },
+    "turns": [
+     {
+      "speaker": "agent",
+      "text": "Thanks for calling TechHelp support, this is Arjun. How can I help?",
+      "start": 0.12,
+      "end": 2.94
+     },
+     {
+      "speaker": "customer",
+      "text": "Oh... hello? Yes, my, my internet is not working. Since last night.",
+      "start": 3.82,
+      "end": 7.7
+     },
+     {
+      "speaker": "agent",
+      "text": "I'm sorry to hear that. Is there a red light on your router?",
+      "start": 9.3,
+      "end": 11.54
+     },
+     {
+      "speaker": "customer",
+      "text": "A red light... yes, yes, it's blinking. It says, um, L, O, S.",
+      "start": 12.98,
+      "end": 17.56
+     },
+     {
+      "speaker": "agent",
+      "text": "Okay. Have you tried switching it off and on?",
+      "start": 19.28,
+      "end": 21.2
+     },
+     {
+      "speaker": "customer",
+      "text": "Twice, yes, twice. I, I even checked the, the cable.",
+      "start": 22.68,
+      "end": 25.36
+     },
+     {
+      "speaker": "agent",
+      "text": "Thanks for trying. It looks like a fault on the line. I'll register a complaint now.",
+      "start": 27.12,
+      "end": 30.54
+     },
+     {
+      "speaker": "customer",
+      "text": "A fault... oh dear. Will, will somebody come?",
+      "start": 32.02,
+      "end": 34.52
+     },
+     {
+      "speaker": "agent",
+      "text": "Yes, a technician will call you today. I'll note this number.",
+      "start": 36.04,
+      "end": 38.72
+     },
+     {
+      "speaker": "customer",
+      "text": "This number, yes, yes. Thank you, beta. You're very patient.",
+      "start": 40.34,
+      "end": 43.08
+     },
+     {
+      "speaker": "agent",
+      "text": "Happy to help, Mr. Verma. Take care!",
+      "start": 44.46,
+      "end": 46.2
+     }
+    ]
+   }
+  ]
  }
 }
