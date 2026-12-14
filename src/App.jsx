@@ -41,9 +41,17 @@ const descriptions = {
   about: 'Meet Avyukta IntelliCall and learn about its approach to customer conversations and communications.',
 };
 const readLocation = () => window.location.pathname + window.location.search + window.location.hash;
+const readThemePreference = () => {
+  try {
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+  } catch (error) {
+    console.warn('Unable to read the saved theme preference.', error);
+    return 'dark';
+  }
+};
 export default function App() {
   const [location, setLocation] = useState(readLocation);
-  const [theme, setTheme] = useState(() => {try {const s = localStorage.getItem('theme'); return s ? s : 'dark';} catch {return 'dark';}});
+  const [theme, setTheme] = useState(readThemePreference);
   const [image, setImage] = useState(null);
   const url = new URL(location, window.location.origin);
   const path = url.pathname.replace(/\/$/, '') || '/';
@@ -55,7 +63,17 @@ export default function App() {
   }, []);
   const closeImage = useCallback(() => setImage(null), []);
   useEffect(() => {const update = () => setLocation(readLocation()); window.addEventListener('popstate', update); window.addEventListener('hashchange', update); return () => {window.removeEventListener('popstate', update); window.removeEventListener('hashchange', update);};}, []);
-  useEffect(() => {document.documentElement.dataset.theme = theme; document.documentElement.classList.toggle('dark', theme === 'dark'); try {localStorage.setItem('theme', theme);} catch { /* theme remains usable without storage */ }}, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = theme === 'dark' ? '#060f24' : '#f5f8fd';
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      console.warn('Unable to save the theme preference.', error);
+    }
+  }, [theme]);
   useEffect(() => {
     document.title = `${title} | Avyukta IntelliCall`;
     const description = descriptions[page] || `${title} for Avyukta IntelliCall customers.`;
@@ -63,14 +81,26 @@ export default function App() {
       let meta = document.head.querySelector(`meta[${attribute}="${name}"]`); if (!meta) {meta = document.createElement('meta'); meta.setAttribute(attribute,name); document.head.appendChild(meta);} meta.content = content;
     }
     let canonical = document.head.querySelector('link[rel="canonical"]'); if (!canonical) {canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical);} canonical.href = window.location.origin + path;
-    const timer = window.setTimeout(() => {
+    const scrollToTarget = () => {
       const targetId = hash.slice(1) || aliasHash;
       const target = targetId ? document.getElementById(targetId === 'plan-diamond' ? 'plan-platinum' : targetId) : document.getElementById('main-content');
-      if (target) {let ancestor = target.parentElement; while (ancestor) {if (ancestor.tagName === 'DETAILS') ancestor.open = true; ancestor = ancestor.parentElement;} if (targetId) target.scrollIntoView({block:'start'}); else window.scrollTo({top:0}); target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});}
-    }, 30);
-    return () => window.clearTimeout(timer);
+      if (!target) return;
+      let ancestor = target.parentElement;
+      while (ancestor) { if (ancestor.tagName === 'DETAILS') ancestor.open = true; ancestor = ancestor.parentElement; }
+      if (targetId) {
+        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
+        window.scrollTo({ top, behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      target.setAttribute('tabindex', '-1');
+      target.focus({preventScroll:true});
+    };
+    const timers = [30, 150, 400].map(delay => window.setTimeout(scrollToTarget, delay));
+    return () => timers.forEach(timer => window.clearTimeout(timer));
   }, [location, page, title, path, aliasHash, hash]);
   const props = {navigateTo, locationKey: location};
   const content = page === 'home' ? <HomePage {...props}/> : page === 'pricing' ? <PricingPage {...props}/> : page === 'contact' ? <ContactPage {...props}/> : page === 'features' ? <FeaturesPage {...props}/> : page === 'services' ? <ServicesPage {...props}/> : page === 'about' ? <AboutPage {...props}/> : ['privacy','terms','refund'].includes(page) ? <PolicyPage type={page} {...props}/> : <section className="pricing-intro studio-container"><h1>We couldn't find that page.</h1><p>Explore our voice samples or request help from our team.</p><a className="studio-btn studio-btn-primary" href="/" onClick={event => {event.preventDefault(); navigateTo('/');}}>Return home</a></section>;
-  return <div className="app-shell"><a className="skip-link" href="#main-content">Skip to content</a><Navbar currentPath={path} navigateTo={navigateTo} theme={theme} toggleTheme={() => setTheme(value => value === 'light' ? 'dark' : 'light')}/><main id="main-content" tabIndex={-1} key={path + url.search} onClickCapture={event => {const target = event.target.closest('img[data-zoom="true"]'); if (target) {event.preventDefault(); setImage({src:target.currentSrc || target.src, alt:target.alt});}}}>{content}</main><Footer navigateTo={navigateTo}/><FloatingActions /><KommunicateWidget/>{image && <ImageLightbox image={image} onClose={closeImage}/>}</div>;
+  return <div className="app-shell"><a className="skip-link" href="#main-content">Skip to content</a><Navbar currentPath={path} navigateTo={navigateTo} theme={theme} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}/><main id="main-content" tabIndex={-1} key={path + url.search} onClickCapture={event => {const target = event.target.closest('img[data-zoom="true"]'); if (target) {event.preventDefault(); setImage({src:target.currentSrc || target.src, alt:target.alt});}}}>{content}</main><Footer navigateTo={navigateTo}/><FloatingActions /><KommunicateWidget/>{image && <ImageLightbox image={image} onClose={closeImage}/>}</div>;
 }

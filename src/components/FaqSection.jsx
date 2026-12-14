@@ -36,7 +36,7 @@ export default function FaqSection({ items = CUSTOMER_FAQS }) {
         
         {/* Section Header */}
         <div className="faq-head-center">
-          <div className="faq-badge-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div className="faq-badge-row">
             <div className="pricing-badge-pro">
               <span className="badge-dot-coral"></span>
               <span>✦ FREQUENTLY ASKED QUESTIONS</span>
@@ -52,14 +52,13 @@ export default function FaqSection({ items = CUSTOMER_FAQS }) {
             Frequently Asked <span className="title-coral">Questions</span>
           </h2>
 
-          {/* <p className="faq-lead-desc">
-            Everything you need to know about Avyukta AI Voice Agents, Cloud Dialers, Telecom Interconnects, and CRM Integrations. Have another question?{' '}
-  
-          </p> */}
+          <p className="faq-lead-desc">
+            Find clear answers about AI calling, voice plans, billing, integrations and the workflows Avyukta can support for your business.
+          </p>
         </div>
 
         {/* 2-Column Responsive Card Grid */}
-        <div className="faq-cards-grid">
+        <div className="faq-cards-grid" id="faq-list">
           {visibleItems.map((item) => {
             const isOpen = activeId === item.id;
             return (
@@ -112,7 +111,7 @@ export default function FaqSection({ items = CUSTOMER_FAQS }) {
               className="faq-view-toggle-btn"
               onClick={handleToggleExpand}
               aria-expanded={isExpanded}
-              aria-controls="faq"
+              aria-controls="faq-list"
             >
               <span>
                 {isExpanded 

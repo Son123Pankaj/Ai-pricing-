@@ -1,0 +1,784 @@
+/* =========================================================================
+   AVYUKTA INTELLICALL — 2026 PROFESSIONAL REDESIGN LAYER
+   Loaded LAST (see main.jsx). Re-themes the existing markup without
+   touching layout logic: palette, Jost Italic typography, surfaces,
+   buttons, cards, plans, FAQ, CTA and footer.
+
+   Palette  : Midnight navy + Azure blue (taken from the logo) with a
+              single warm accent (amber) used sparingly.
+   Typeface : Jost Italic everywhere (headings 600-700, body 400-500).
+   Selector : every rule is prefixed with  :root[data-theme]  so it wins
+              over the legacy  [data-theme="dark"] .x  rules.
+   ========================================================================= */
+
+/* ---------- 1. DESIGN TOKENS ------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  --rd-ink: #0a1b3d;
+  --rd-text: #1c2c4c;
+  --rd-muted: #5a6a86;
+  --rd-bg: #f5f8fd;
+  --rd-bg-alt: #eaf1fb;
+  --rd-surface: #ffffff;
+  --rd-surface-2: #f1f6fd;
+  --rd-line: #dde6f3;
+  --rd-accent: #1b7fe6;
+  --rd-accent-deep: #0f5fbf;
+  --rd-accent-soft: #e8f2ff;
+  --rd-warm: #ff8a3d;
+  --rd-warm-soft: #fff1e6;
+  --rd-good: #0f9d6b;
+  --rd-hero-a: #f5f9ff;
+  --rd-hero-b: #e4efff;
+  --rd-navy-a: #0a1b3d;
+  --rd-navy-b: #10306b;
+  --rd-shadow-sm: 0 1px 2px rgba(10, 27, 61, .06), 0 4px 14px -6px rgba(10, 27, 61, .10);
+  --rd-shadow-md: 0 2px 4px rgba(10, 27, 61, .04), 0 18px 40px -18px rgba(10, 27, 61, .18);
+  --rd-shadow-lg: 0 4px 8px rgba(10, 27, 61, .04), 0 36px 70px -30px rgba(15, 63, 140, .35);
+  --rd-radius: 16px;
+  --rd-radius-lg: 22px;
+  --rd-radius-btn: 12px;
+}
+
+:root[data-theme="dark"] {
+  --rd-ink: #f1f6ff;
+  --rd-text: #e3ecfb;
+  --rd-muted: #9fb2d4;
+  --rd-bg: #060f24;
+  --rd-bg-alt: #091733;
+  --rd-surface: #0d1b3c;
+  --rd-surface-2: #122451;
+  --rd-line: rgba(150, 182, 255, .15);
+  --rd-accent: #4da8ff;
+  --rd-accent-deep: #8cc8ff;
+  --rd-accent-soft: rgba(77, 168, 255, .13);
+  --rd-warm: #ffa561;
+  --rd-warm-soft: rgba(255, 165, 97, .12);
+  --rd-good: #35d29a;
+  --rd-hero-a: #060f24;
+  --rd-hero-b: #0b1d45;
+  --rd-navy-a: #0b1d45;
+  --rd-navy-b: #123a86;
+  --rd-shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px -8px rgba(0, 0, 0, .5);
+  --rd-shadow-md: 0 2px 4px rgba(0, 0, 0, .3), 0 22px 44px -20px rgba(0, 0, 0, .65);
+  --rd-shadow-lg: 0 4px 8px rgba(0, 0, 0, .3), 0 40px 80px -30px rgba(0, 0, 0, .8);
+}
+
+/* Map the new tokens onto every variable the legacy CSS already reads */
+:root[data-theme] {
+  --color-primary: var(--rd-ink);
+  --color-teal: var(--rd-accent);
+  --color-cyan: var(--rd-accent);
+  --color-bg: var(--rd-bg);
+  --color-surface: var(--rd-surface);
+  --color-text: var(--rd-text);
+  --color-text-secondary: var(--rd-muted);
+  --color-border: var(--rd-line);
+
+  --studio-bg: var(--rd-bg);
+  --studio-surface: var(--rd-surface);
+  --studio-ink: var(--rd-ink);
+  --studio-muted: var(--rd-muted);
+  --studio-stroke: var(--rd-line);
+  --studio-accent: var(--rd-accent);
+  --studio-accent-deep: var(--rd-accent-deep);
+  --studio-orange: var(--rd-warm);
+  --studio-soft: var(--rd-accent-soft);
+  --studio-shadow: var(--rd-shadow-md);
+  --studio-radius: var(--rd-radius-lg);
+
+  --bg: var(--rd-bg);
+  --bg-alt: var(--rd-bg-alt);
+  --ink: var(--rd-ink);
+  --text: var(--rd-text);
+  --body: var(--rd-muted);
+  --mute: var(--rd-muted);
+  --line: var(--rd-line);
+  --card: var(--rd-surface);
+  --brand: var(--rd-accent);
+  --brand-2: var(--rd-accent-deep);
+  --brand-soft: var(--rd-accent-soft);
+  --brand-ink: var(--rd-accent-deep);
+  --good: var(--rd-good);
+  --amber: var(--rd-warm);
+  --r: var(--rd-radius);
+  --sh: var(--rd-shadow-sm);
+  --sh-lg: var(--rd-shadow-lg);
+  --sh-hover: var(--rd-shadow-md);
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-heading: 'Jost', system-ui, sans-serif;
+  --font-primary: 'Jost', system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- 2. TYPOGRAPHY — JOST ITALIC EVERYWHERE ---------------------- */
+:root[data-theme] body,
+:root[data-theme] body *:not(svg):not(svg *):not(code):not(pre):not(kbd) {
+  font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  font-style: italic !important;
+}
+:root[data-theme] body { 
+  background: var(--rd-bg) !important;
+  color: var(--rd-text);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme] .studio-page { background: var(--rd-bg); }
+:root[data-theme] .studio-page h1,
+:root[data-theme] .studio-page h2,
+:root[data-theme] .studio-page h3,
+:root[data-theme] .studio-page h4,
+:root[data-theme] .studio-footer h3 {
+  color: var(--rd-ink);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+:root[data-theme] .studio-page h1 { font-weight: 700; letter-spacing: -0.035em; }
+:root[data-theme] .studio-page p { color: var(--rd-muted); line-height: 1.7; }
+:root[data-theme] .studio-accent,
+:root[data-theme] .hero-title-accent,
+:root[data-theme] .title-coral {
+  background: linear-gradient(100deg, var(--rd-accent) 0%, var(--rd-accent-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+:root[data-theme="dark"] .studio-accent,
+:root[data-theme="dark"] .hero-title-accent,
+:root[data-theme="dark"] .title-coral {
+  background: linear-gradient(100deg, #7cc0ff 0%, #4da8ff 55%, #9fd2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Section rhythm + eyebrow labels */
+:root[data-theme] .studio-section { padding: clamp(64px, 8vw, 112px) 0; }
+:root[data-theme] .studio-section-heading h2 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  margin: 16px 0 14px;
+}
+:root[data-theme] .studio-eyebrow,
+:root[data-theme] .studio-kicker {
+  color: var(--rd-accent-deep);
+  background: var(--rd-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 22%, transparent);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .14em;
+}
+:root[data-theme] .studio-eyebrow-dot {
+  background: var(--rd-warm);
+  box-shadow: 0 0 0 4px var(--rd-warm-soft);
+}
+
+/* ---------- 3. BUTTONS --------------------------------------------------- */
+:root[data-theme] .studio-btn {
+  border-radius: var(--rd-radius-btn);
+  padding: 14px 24px;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+:root[data-theme] .studio-btn:hover { transform: translateY(-2px); }
+:root[data-theme] .studio-btn-primary,
+:root[data-theme] .hero-primary-cta,
+:root[data-theme] .studio-nav-contact,
+:root[data-theme] .studio-plan-cta.primary {
+  color: #fff !important;
+  background: linear-gradient(135deg, #2b8cf0 0%, #0f5fbf 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  box-shadow: 0 10px 24px -10px rgba(15, 95, 191, .65), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+:root[data-theme] .studio-btn-primary:hover,
+:root[data-theme] .hero-primary-cta:hover,
+:root[data-theme] .studio-nav-contact:hover,
+:root[data-theme] .studio-plan-cta.primary:hover {
+  background: linear-gradient(135deg, #3a97f7 0%, #1169cf 100%) !important;
+  box-shadow: 0 16px 30px -12px rgba(15, 95, 191, .75), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+}
+:root[data-theme] .studio-btn-secondary,
+:root[data-theme] .hero-secondary-cta {
+  color: var(--rd-ink) !important;
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  box-shadow: var(--rd-shadow-sm);
+}
+:root[data-theme] .studio-btn-secondary:hover,
+:root[data-theme] .hero-secondary-cta:hover {
+  border-color: var(--rd-accent) !important;
+  color: var(--rd-accent-deep) !important;
+}
+:root[data-theme] .studio-text-link { color: var(--rd-accent-deep); font-weight: 600; }
+
+/* ---------- 4. HEADER / NAVIGATION -------------------------------------- */
+:root[data-theme] .studio-header {
+  background: color-mix(in srgb, var(--rd-surface) 86%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid var(--rd-line) !important;
+  box-shadow: none;
+}
+:root[data-theme] .studio-header.scrolled { box-shadow: 0 10px 30px -18px rgba(10, 27, 61, .35) !important; }
+:root[data-theme] .studio-desktop-nav {
+  background: var(--rd-surface-2) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 14px !important;
+  padding: 4px;
+}
+:root[data-theme] .studio-desktop-nav > a,
+:root[data-theme] .studio-desktop-nav a {
+  color: var(--rd-muted) !important;
+  font-weight: 550;
+  border-radius: 10px !important;
+  transition: color .2s, background .2s;
+}
+:root[data-theme] .studio-desktop-nav > a:hover,
+:root[data-theme] .studio-desktop-nav > a.active,
+:root[data-theme] .studio-desktop-nav a:hover,
+:root[data-theme] .studio-desktop-nav a.active {
+  background: var(--rd-surface) !important;
+  color: var(--rd-accent-deep) !important;
+  box-shadow: var(--rd-shadow-sm) !important;
+}
+:root[data-theme] .studio-desktop-nav a:after { display: none !important; }
+:root[data-theme] .studio-theme-btn,
+:root[data-theme] .studio-menu-btn {
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  color: var(--rd-accent-deep) !important;
+  border-radius: 12px !important;
+}
+:root[data-theme] .studio-mobile-menu { background: var(--rd-surface) !important; }
+:root[data-theme] .studio-mobile-menu nav a { color: var(--rd-ink) !important; }
+:root[data-theme] .studio-mobile-menu nav a.active,
+:root[data-theme] .studio-mobile-menu nav a:hover {
+  background: var(--rd-accent-soft) !important;
+  color: var(--rd-accent-deep) !important;
+}
+
+/* ---------- 5. HERO ------------------------------------------------------ */
+:root[data-theme] .hero-voice-studio-section,
+:root[data-theme] .studio-hero,
+:root[data-theme] .avyukta-hero-section,
+:root[data-theme] .landing-hero {
+  background:
+    radial-gradient(900px 480px at 88% 8%, color-mix(in srgb, var(--rd-accent) 20%, transparent), transparent 70%),
+    radial-gradient(700px 420px at 6% 96%, color-mix(in srgb, var(--rd-warm) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--rd-hero-a) 0%, var(--rd-hero-b) 100%) !important;
+  border-bottom: 1px solid var(--rd-line);
+}
+:root[data-theme] .hero-grid-pattern { opacity: .35; }
+:root[data-theme] .hero-halo-light { opacity: .55; filter: blur(60px); }
+:root[data-theme] .hero-title {
+  color: var(--rd-ink) !important;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+:root[data-theme] .hero-desc { color: var(--rd-muted) !important; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.7; }
+:root[data-theme] .hero-top-badge,
+:root[data-theme] .hero-trust-tag,
+:root[data-theme] .hero-chip-item {
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  color: var(--rd-text) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--rd-shadow-sm);
+}
+:root[data-theme] .hero-badge-dot { background: var(--rd-good) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--rd-good) 18%, transparent); }
+:root[data-theme] .hero-chip-icon { color: var(--rd-accent) !important; }
+:root[data-theme] .hero-girl-frame,
+:root[data-theme] .voice-studio-card-inner {
+  border-radius: 26px !important;
+  border: 1px solid var(--rd-line) !important;
+  box-shadow: var(--rd-shadow-lg) !important;
+  background: var(--rd-surface) !important;
+}
+:root[data-theme] .hero-girl-halo { background: radial-gradient(circle, color-mix(in srgb, var(--rd-accent) 35%, transparent), transparent 68%) !important; }
+:root[data-theme] .hero-voice-studio-section {
+  color: #e3ecfb;
+  background:
+    radial-gradient(900px 480px at 88% 8%, rgba(77, 168, 255, .18), transparent 70%),
+    radial-gradient(700px 420px at 6% 96%, rgba(255, 165, 97, .08), transparent 70%),
+    linear-gradient(135deg, #071827 0%, #0b2340 58%, #102b4b 100%) !important;
+  border-bottom: 1px solid rgba(150, 182, 255, .18);
+}
+:root[data-theme] .hero-voice-studio-section .hero-title { color: #f1f6ff !important; }
+:root[data-theme] .hero-voice-studio-section .hero-title-accent {
+  color: #8bd5ff !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #8bd5ff !important;
+  text-shadow: none !important;
+}
+:root[data-theme] .hero-voice-studio-section .hero-desc { color: #d3e1f1 !important; }
+:root[data-theme] .hero-voice-studio-section .hero-top-badge,
+:root[data-theme] .hero-voice-studio-section .hero-trust-tag,
+:root[data-theme] .hero-voice-studio-section .hero-chip-item {
+  color: #e3ecfb !important;
+  background: rgba(255, 255, 255, .07) !important;
+  border: 1px solid rgba(173, 208, 244, .22) !important;
+  box-shadow: none !important;
+}
+:root[data-theme] .hero-voice-studio-section .hero-badge-title,
+:root[data-theme] .hero-voice-studio-section .hero-chip-text,
+:root[data-theme] .hero-voice-studio-section .hero-trust-tag {
+  color: #e3ecfb !important;
+}
+:root[data-theme] .hero-voice-studio-section .hero-chip-icon,
+:root[data-theme] .hero-voice-studio-section .hero-trust-tag svg {
+  color: #8bd5ff !important;
+}
+:root[data-theme] .hero-voice-studio-section .hero-girl-frame {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:root[data-theme] .hero-voice-studio-wrap.hero-voice-studio-overlay .voice-studio-card-inner {
+  background: linear-gradient(160deg, #0b1a2a 0%, #06111f 100%) !important;
+  border: 1px solid rgba(18, 221, 226, .35) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .65), 0 0 35px rgba(18, 221, 226, .15) !important;
+}
+:root[data-theme] .hero-voice-studio-wrap .voice-library {
+  background: linear-gradient(145deg, #172b3a 0%, #101e2b 100%) !important;
+  border-color: rgba(18, 221, 226, .28) !important;
+  color: #f8fcff !important;
+}
+:root[data-theme] .studio-page .voice-library h3 { color: #f8fcff !important; }
+:root[data-theme] .studio-page .voice-library p { color: #c4dbe3 !important; }
+
+/* ---------- 6. PRICING PLAN CARDS --------------------------------------- */
+:root[data-theme] .studio-plan-grid { gap: 22px; }
+:root[data-theme] .studio-plan-card {
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: var(--rd-radius-lg) !important;
+  box-shadow: var(--rd-shadow-sm) !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+:root[data-theme] .studio-plan-card::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--rd-accent), var(--rd-accent-deep));
+  opacity: .55;
+}
+:root[data-theme] .studio-plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--rd-shadow-md) !important;
+  border-color: color-mix(in srgb, var(--rd-accent) 45%, var(--rd-line)) !important;
+}
+:root[data-theme] .studio-plan-card.featured {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rd-accent) 9%, var(--rd-surface)) 0%, var(--rd-surface) 42%) !important;
+  border: 1.5px solid var(--rd-accent) !important;
+  box-shadow: var(--rd-shadow-lg) !important;
+}
+:root[data-theme] .studio-plan-card.featured::before { opacity: 1; height: 5px; background: linear-gradient(90deg, #2b8cf0, #ff8a3d); }
+:root[data-theme] .plan-recommended-badge {
+  background: linear-gradient(135deg, #ff9a52, #ff7a2f) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-weight: 650;
+  letter-spacing: .06em;
+  box-shadow: 0 8px 18px -8px rgba(255, 122, 47, .7);
+}
+:root[data-theme] .plan-main-title,
+:root[data-theme] .studio-plan-heading { color: var(--rd-ink) !important; font-weight: 700; letter-spacing: -0.02em; }
+:root[data-theme] .studio-plan-price { color: var(--rd-ink) !important; font-weight: 700; letter-spacing: -0.04em; }
+:root[data-theme] .studio-plan-symbol { color: var(--rd-accent) !important; }
+:root[data-theme] .plan-purpose { color: var(--rd-muted) !important; }
+:root[data-theme] .plan-check-icon { color: var(--rd-good) !important; }
+:root[data-theme] .plan-feature-list li { color: var(--rd-text) !important; border-color: var(--rd-line) !important; }
+:root[data-theme] .studio-plan-cta:not(.primary) {
+  background: var(--rd-surface-2) !important;
+  color: var(--rd-ink) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: var(--rd-radius-btn) !important;
+  font-weight: 600;
+}
+:root[data-theme] .studio-plan-cta:not(.primary):hover {
+  border-color: var(--rd-accent) !important;
+  color: var(--rd-accent-deep) !important;
+}
+:root[data-theme] .studio-plan-toggle {
+  background: var(--rd-surface-2) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 14px !important;
+}
+:root[data-theme] .studio-plan-toggle button { color: var(--rd-muted) !important; border-radius: 10px !important; font-weight: 600; }
+:root[data-theme] .studio-plan-toggle button.active {
+  background: var(--rd-surface) !important;
+  color: var(--rd-accent-deep) !important;
+  box-shadow: var(--rd-shadow-sm) !important;
+}
+:root[data-theme] .card-qos-pill {
+  border-radius: 999px !important;
+  background: var(--rd-accent-soft) !important;
+  color: var(--rd-accent-deep) !important;
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 20%, transparent) !important;
+}
+:root[data-theme] .card-voice-dropdown-btn {
+  background: var(--rd-surface-2) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: var(--rd-radius-btn) !important;
+  color: var(--rd-ink) !important;
+}
+:root[data-theme] .card-voice-dropdown-menu,
+:root[data-theme] .dynamic-custom-dropdown-popover {
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--rd-shadow-lg) !important;
+}
+
+/* Comparison / QoS tables */
+:root[data-theme] .qos-matrix-card,
+:root[data-theme] .qos-retention-banner {
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: var(--rd-radius-lg) !important;
+  box-shadow: var(--rd-shadow-sm) !important;
+}
+:root[data-theme] .qos-comparison-table th {
+  background: var(--rd-surface-2) !important;
+  color: var(--rd-ink) !important;
+  font-weight: 650;
+}
+:root[data-theme] .qos-comparison-table td { color: var(--rd-text) !important; border-color: var(--rd-line) !important; }
+:root[data-theme] .th-featured, :root[data-theme] .td-featured { background: var(--rd-accent-soft) !important; }
+
+/* ---------- 7. GENERIC CARDS (features, billing, industries, why) ------- */
+:root[data-theme] .studio-feature-card,
+:root[data-theme] .customer-job-grid > article,
+:root[data-theme] .faq-card-item,
+:root[data-theme] .included-features-card,
+:root[data-theme] .brand-logo-tile {
+  background: var(--rd-surface) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: var(--rd-radius) !important;
+  box-shadow: var(--rd-shadow-sm) !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+:root[data-theme] .studio-feature-card:hover,
+:root[data-theme] .customer-job-grid > article:hover,
+:root[data-theme] .faq-card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--rd-shadow-md) !important;
+  border-color: color-mix(in srgb, var(--rd-accent) 40%, var(--rd-line)) !important;
+}
+:root[data-theme] .studio-feature-icon {
+  background: var(--rd-accent-soft) !important;
+  color: var(--rd-accent) !important;
+  border-radius: 14px !important;
+}
+:root[data-theme] .studio-feature-number { color: var(--rd-accent) !important; opacity: .5; }
+:root[data-theme] .customer-job-grid h3 { color: var(--rd-ink); font-size: 20px; }
+
+/* ---------- 8. FAQ ------------------------------------------------------- */
+:root[data-theme] .faq-section-block { background: var(--rd-bg-alt) !important; }
+:root[data-theme] .faq-main-title { color: var(--rd-ink) !important; font-weight: 700; letter-spacing: -0.03em; }
+:root[data-theme] .faq-lead-desc { color: var(--rd-muted) !important; }
+:root[data-theme] .faq-card-q-text { color: var(--rd-ink) !important; font-weight: 600; }
+:root[data-theme] .faq-card-a-text { color: var(--rd-muted) !important; line-height: 1.7; }
+:root[data-theme] .faq-category-chip,
+:root[data-theme] .pricing-badge-pro {
+  background: var(--rd-accent-soft) !important;
+  color: var(--rd-accent-deep) !important;
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 22%, transparent) !important;
+  border-radius: 999px !important;
+}
+:root[data-theme] .faq-chevron-pill { background: var(--rd-surface-2) !important; color: var(--rd-accent) !important; }
+:root[data-theme] .faq-card-divider { background: var(--rd-line) !important; }
+:root[data-theme] .badge-dot-coral { background: var(--rd-warm) !important; }
+
+/* ---------- 9. BOTTOM CTA ------------------------------------------------ */
+:root[data-theme] .studio-bottom-cta-panel {
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(77, 168, 255, .35), transparent 70%),
+    linear-gradient(135deg, var(--rd-navy-a) 0%, var(--rd-navy-b) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-radius: 28px !important;
+  box-shadow: var(--rd-shadow-lg) !important;
+  overflow: hidden;
+}
+:root[data-theme] .studio-bottom-cta-panel h2,
+:root[data-theme] .studio-bottom-cta-panel h3 { color: #fff !important; }
+:root[data-theme] .studio-bottom-cta-panel p { color: rgba(226, 236, 255, .82) !important; }
+:root[data-theme] .studio-bottom-cta-panel .studio-btn-primary {
+  background: #fff !important;
+  color: var(--rd-navy-a) !important;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, .5) !important;
+}
+:root[data-theme] .studio-cta-orb { opacity: .35; }
+
+/* ---------- 10. FORMS (contact / trial) --------------------------------- */
+:root[data-theme] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-theme] textarea,
+:root[data-theme] select {
+  background: var(--rd-surface) !important;
+  color: var(--rd-ink) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: 12px !important;
+  padding: 13px 15px;
+  transition: border-color .2s, box-shadow .2s;
+}
+:root[data-theme] input:focus,
+:root[data-theme] textarea:focus,
+:root[data-theme] select:focus {
+  outline: none !important;
+  border-color: var(--rd-accent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rd-accent) 20%, transparent) !important;
+}
+:root[data-theme] ::placeholder { color: var(--rd-muted); opacity: .8; }
+
+/* ---------- 11. FOOTER --------------------------------------------------- */
+:root[data-theme] .studio-footer {
+  background: linear-gradient(180deg, #08142e 0%, #050d20 100%) !important;
+  color: #c3d1ee;
+  border-top: 1px solid rgba(150, 182, 255, .12);
+}
+:root[data-theme] .studio-footer h3,
+:root[data-theme] .studio-footer h4 { color: #fff !important; font-weight: 650; }
+:root[data-theme] .studio-footer p,
+:root[data-theme] .studio-footer li,
+:root[data-theme] .studio-footer a { color: #aebfe0 !important; }
+:root[data-theme] .studio-footer a:hover { color: #7cc0ff !important; }
+:root[data-theme] .studio-footer-col {
+  background: rgba(255, 255, 255, .03) !important;
+  border: 1px solid rgba(150, 182, 255, .12) !important;
+  border-radius: 18px !important;
+}
+:root[data-theme] .studio-footer-bottom { border-top: 1px solid rgba(150, 182, 255, .12) !important; color: #8ea3cb; }
+:root[data-theme] .studio-socials a {
+  background: rgba(255, 255, 255, .06) !important;
+  border: 1px solid rgba(150, 182, 255, .16) !important;
+  border-radius: 12px !important;
+}
+:root[data-theme] .studio-reference-footer {
+  padding: 28px 0 0 !important;
+  background: #050b16 !important;
+  border-top: 0 !important;
+}
+:root[data-theme] .studio-reference-footer .studio-container {
+  width: min(100% - 88px, 1560px);
+  max-width: 1560px;
+}
+.studio-footer-panels {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 24px;
+  padding: 24px 0;
+}
+:root[data-theme] .studio-footer-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-content: start;
+  gap: clamp(22px, 3vw, 54px);
+  min-width: 0;
+  overflow: hidden;
+  padding: 40px clamp(22px, 3vw, 48px);
+  background: linear-gradient(145deg, #1d293b, #1a2535) !important;
+  border: 1px solid rgba(148, 163, 184, .24) !important;
+  border-radius: 28px !important;
+}
+.studio-footer-panel::after {
+  position: absolute;
+  right: -44px;
+  bottom: -96px;
+  width: 184px;
+  height: 184px;
+  content: "";
+  pointer-events: none;
+  background: rgba(110, 169, 208, .09);
+  border-radius: 50%;
+}
+.studio-footer-panel > section,
+.studio-footer-panel > nav { position: relative; z-index: 1; }
+:root[data-theme] .studio-reference-footer .studio-footer-panel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-panel h3 {
+  margin: 0 0 5px;
+  color: #f3f6fb !important;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-intro p {
+  max-width: 300px;
+  margin: 8px 0 18px;
+  color: #c0cfdd !important;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.studio-footer-link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 15px 18px;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-link-grid > a {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  color: #c0cfdd !important;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-link-grid > a:hover {
+  color: #83d8ff !important;
+}
+.studio-footer-link-icon {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  place-items: center;
+  color: #80d5ff;
+  background: rgba(101, 194, 242, .12);
+  border-radius: 7px;
+}
+:root[data-theme] .studio-reference-footer .studio-socials a {
+  width: 43px;
+  height: 43px;
+  color: #d3e2ef !important;
+  border-radius: 12px !important;
+}
+.studio-social-letter {
+  color: currentColor;
+  font-size: 17px;
+  font-style: normal !important;
+  font-weight: 800;
+  line-height: 1;
+}
+:root[data-theme] .studio-footer-contact-label {
+  margin: 2px 0 -7px;
+  color: #79d5ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-contact > a:not(.studio-footer-cta) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c0cfdd !important;
+  font-size: 13px;
+  font-weight: 650;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-contact > a svg,
+:root[data-theme] .studio-reference-footer .footer-address svg {
+  flex: 0 0 auto;
+  color: #82d8ff;
+}
+:root[data-theme] .studio-reference-footer .footer-address {
+  align-items: flex-start;
+  color: #c0cfdd;
+  font-size: 13px;
+  line-height: 1.55;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-cta {
+  width: fit-content;
+  margin-top: 2px;
+}
+:root[data-theme] .studio-reference-footer .studio-footer-bottom {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .studio-footer-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  :root[data-theme] .studio-reference-footer .studio-container {
+    width: calc(100% - 32px);
+  }
+  :root[data-theme] .studio-footer-panel {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 28px 24px;
+    border-radius: 22px !important;
+  }
+  .studio-footer-link-grid { gap: 12px 10px; }
+  :root[data-theme] .studio-reference-footer .studio-footer-panel h3 { font-size: 20px; }
+}
+:root[data-theme] .studio-socials a:hover { background: var(--rd-accent) !important; color: #fff !important; }
+
+/* ---------- LIGHT THEME CONTRAST FIXES --------------------------------- */
+:root[data-theme="light"] .qos-banner-title { color: var(--rd-ink) !important; }
+:root[data-theme="light"] .qos-banner-desc { color: #42536d !important; }
+:root[data-theme="light"] .qos-banner-icon-box {
+  color: var(--rd-accent-deep) !important;
+  background: var(--rd-accent-soft) !important;
+  border-color: color-mix(in srgb, var(--rd-accent-deep) 28%, var(--rd-line)) !important;
+}
+:root[data-theme="light"] .qos-toggle-btn {
+  color: #0f4e91 !important;
+  background: #e8f2ff !important;
+  border-color: #9dc2e9 !important;
+}
+:root[data-theme="light"] .qos-toggle-btn:hover {
+  color: #fff !important;
+  background: #0f5fbf !important;
+}
+:root[data-theme="light"] .ai-summarize-btn {
+  color: #0f5fbf !important;
+  background: #e8f2ff !important;
+  border-color: #a8c9ef !important;
+}
+:root[data-theme="light"] .ai-summarize-btn:hover {
+  color: #fff !important;
+  background: #0f5fbf !important;
+}
+:root[data-theme="light"] .ai-magic-wand-trigger {
+  color: #0f5fbf !important;
+  background: #e8f2ff !important;
+  border-color: #a8c9ef !important;
+}
+:root[data-theme="light"] .ai-magic-wand-trigger:hover {
+  color: #fff !important;
+  background: #0f5fbf !important;
+}
+:root[data-theme="light"] .ind-sample.is-selected {
+  color: #fff !important;
+  background: #0f5fbf !important;
+  border-color: #0f5fbf !important;
+}
+
+/* ---------- 12. MISC POLISH --------------------------------------------- */
+:root[data-theme] ::selection { background: var(--rd-accent); color: #fff; }
+:root[data-theme] a:focus-visible,
+:root[data-theme] button:focus-visible,
+:root[data-theme] summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--rd-accent) 70%, transparent); outline-offset: 3px; }
+:root[data-theme] ::-webkit-scrollbar { width: 11px; height: 11px; }
+:root[data-theme] ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--rd-accent) 35%, var(--rd-line)); border-radius: 999px; border: 3px solid var(--rd-bg); }
+:root[data-theme] ::-webkit-scrollbar-track { background: var(--rd-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] * { transition: none !important; animation: none !important; }
+}
+@media (max-width: 768px) {
+  :root[data-theme] body { font-size: 16px; }
+  :root[data-theme] .studio-bottom-cta-panel { border-radius: 22px !important; }
+  :root[data-theme] .studio-plan-card:hover,
+  :root[data-theme] .studio-feature-card:hover { transform: none; }
+}

@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bot, X, Sparkles, PhoneCall, MessageCircle } from 'lucide-react';
+import { Bot, Copy, Globe, MessageCircle, MoreHorizontal, PhoneCall, Sparkles, X } from 'lucide-react';
 import VoiceAssistantPreview from './VoiceAssistantPreview';
 
 export default function FloatingActions() {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
   const dockRef = useRef(null);
 
   // Close assistant on Escape key
@@ -31,69 +32,165 @@ export default function FloatingActions() {
   const whatsappUrl = `https://wa.me/918560000600?text=${encodeURIComponent(
     'Hello Avyukta Intellicall, I would like to know more about your services.'
   )}`;
+  const dubaiWhatsappUrl = 'https://wa.me/971501020519';
+  const aiWhatsappUrl = 'https://wa.me/919216024667';
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('sales@avyukta.in');
+      setCopyStatus('success');
+    } catch (error) {
+      console.warn('Unable to copy the sales email address.', error);
+      setCopyStatus('error');
+    }
+  };
 
   return (
     <>
       <div className="floating-actions-dock" ref={dockRef} aria-label="Quick contact and AI assistant">
         {isMenuOpen && (
-        <div className="floating-actions-list" id="floating-actions-list">
-        {/* 1. Official Direct Call Floating Button (+91 85600 00600) */}
-        <a 
-          href="tel:+918560000600"
-          className="floating-btn floating-call-btn"
-          aria-label="Call Avyukta IntelliCall (+91 85600 00600)"
-          title="Call +91 85600 00600"
-        >
-          <PhoneCall size={20} className="floating-call-icon" />
-          <span className="floating-btn-tooltip">Call +91 85600 00600</span>
-        </a>
-
-        {/* 2. Official WhatsApp Floating Button (+91 85600 00600) */}
-        <a 
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="floating-btn floating-whatsapp-btn"
-          aria-label="Chat on WhatsApp with Avyukta IntelliCall (+91 85600 00600)"
-          title="Chat on WhatsApp (+91 85600 00600)"
-        >
-          <svg viewBox="0 0 32 32" fill="currentColor" width="22" height="22" aria-hidden="true">
-            <path d="M16 2a13.9 13.9 0 00-12 21L2 30l7.2-1.9A14 14 0 1016 2zm0 25.5a11.5 11.5 0 01-5.9-1.6l-.4-.3-4.4 1.2 1.2-4.2-.3-.4A11.5 11.5 0 1116 27.5zm6.3-8.6c-.3-.2-2-.9-2.3-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a9 9 0 01-2.6-1.6 10 10 0 01-1.8-2.3c-.2-.3 0-.5.2-.7l.5-.6.3-.5a.6.6 0 000-.5c-.1-.2-.7-1.7-.9-2.3s-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.7 3.7 0 00-1.2 2.8 6.4 6.4 0 001.3 3.4 14.6 14.6 0 005.6 5 13 13 0 001.9.7 4.5 4.5 0 002.1.1 3.4 3.4 0 002.2-1.6 2.8 2.8 0 00.2-1.5c-.2-.1-.5-.2-.8-.4z" />
-          </svg>
-          <span className="floating-btn-tooltip">WhatsApp Us</span>
-        </a>
-
-        {/* 3. Avyukta AI Voice Assistant Floating Button */}
-        <button
-          type="button"
-          className={`floating-btn floating-ai-btn ${isAssistantOpen ? 'active' : ''}`}
-          onClick={() => { setIsAssistantOpen(prev => !prev); setIsMenuOpen(false); }}
-          aria-expanded={isAssistantOpen}
-          aria-controls="floating-ai-drawer"
-          aria-label={isAssistantOpen ? 'Close AI Assistant' : 'Open Avyukta AI Assistant'}
-          title="Talk to Avyukta AI Voice Assistant"
-        >
-          <span className="floating-ai-pulse" aria-hidden="true" />
-          <Bot size={20} className="floating-ai-icon" />
-          <span className="floating-ai-badge">AI</span>
-          <span className="floating-btn-tooltip">Ask AI Assistant</span>
-        </button>
-        </div>
+          <section
+            className="floating-contact-panel"
+            id="floating-actions-list"
+            role="dialog"
+            aria-labelledby="floating-contact-title"
+          >
+            <div className="floating-contact-header">
+              <h2 id="floating-contact-title">Global Contact Desk</h2>
+              <button
+                type="button"
+                className="floating-contact-close"
+                onClick={() => setIsMenuOpen(false)}
+                aria-label="Close contact desk"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="floating-contact-options">
+              <a
+                className="floating-contact-item"
+                href="tel:+918560000600"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="floating-contact-icon is-blue"><PhoneCall size={19} /></span>
+                <span><strong>Call Us (India Main)</strong><small>+91 85600 00600</small></span>
+              </a>
+              <a
+                className="floating-contact-item"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="floating-contact-icon is-green"><MessageCircle size={19} /></span>
+                <span><strong>WhatsApp (India Main)</strong><small>+91 85600 00600</small></span>
+              </a>
+              <a
+                className="floating-contact-item"
+                href={aiWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="floating-contact-icon is-violet"><Bot size={19} /></span>
+                <span><strong>Chat with AI Bot</strong><small>+91 92160 24667</small></span>
+              </a>
+              <a
+                className="floating-contact-item"
+                href={dubaiWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="floating-contact-icon is-teal"><Globe size={19} /></span>
+                <span><strong>Dubai Enquiry</strong><small>+971 50 102 0519 (WhatsApp)</small></span>
+              </a>
+              <a
+                className="floating-contact-item"
+                href="tel:+14084262726"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="floating-contact-icon is-navy"><Globe size={19} /></span>
+                <span><strong>US Enquiry</strong><small>+1 408 426 2726 · Voice Call Only</small></span>
+              </a>
+            </div>
+            <div className="floating-contact-email">
+              <span className="floating-contact-email-label">EMAIL SALES</span>
+              <div>
+                <a href="mailto:sales@avyukta.in">sales@avyukta.in</a>
+                <button type="button" onClick={copyEmail}>
+                  <Copy size={14} /> {copyStatus === 'success' ? 'Copied' : 'Copy Email'}
+                </button>
+              </div>
+              <span className="floating-contact-copy-status" role="status">
+                {copyStatus === 'success' ? 'Email address copied.' : ''}
+                {copyStatus === 'error' ? 'Unable to copy. Please copy the email address above.' : ''}
+              </span>
+            </div>
+          </section>
         )}
 
-        {/* One collapsed button instead of three always-visible ones, so page content is not covered */}
-        <button
-          type="button"
-          className={`floating-btn floating-main-btn ${isMenuOpen ? 'active' : ''}`}
-          onClick={() => setIsMenuOpen(prev => !prev)}
-          aria-expanded={isMenuOpen}
-          aria-controls="floating-actions-list"
-          aria-label={isMenuOpen ? 'Close contact options' : 'Open contact options: call, WhatsApp or AI assistant'}
-          title="Call, WhatsApp or ask AI"
-        >
-          {isMenuOpen ? <X size={20} /> : <MessageCircle size={20} />}
-          {!isMenuOpen && <span className="floating-ai-badge">AI</span>}
-        </button>
+        <div className="floating-contact-rail" role="group" aria-label="Quick contact shortcuts">
+          <a
+            href="tel:+918560000600"
+            className="floating-btn floating-call-btn"
+            aria-label="Call Avyukta IntelliCall"
+            title="Call +91 85600 00600"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <PhoneCall size={19} />
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="floating-btn floating-whatsapp-btn"
+            aria-label="WhatsApp Avyukta IntelliCall"
+            title="WhatsApp +91 85600 00600"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <MessageCircle size={19} />
+          </a>
+          <button
+            type="button"
+            className="floating-btn floating-ai-btn"
+            onClick={() => { setIsAssistantOpen(true); setIsMenuOpen(false); }}
+            aria-label="Open AI assistant"
+            title="Chat with AI assistant"
+          >
+            <Bot size={19} />
+          </button>
+          <a
+            href={dubaiWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="floating-btn floating-dubai-btn"
+            aria-label="WhatsApp Dubai enquiry"
+            title="Dubai enquiry on WhatsApp"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <MessageCircle size={19} />
+          </a>
+          <a
+            href="tel:+14084262726"
+            className="floating-btn floating-us-btn"
+            aria-label="Call US enquiry line"
+            title="US enquiry +1 408 426 2726"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <Globe size={19} />
+          </a>
+          <button
+            type="button"
+            className={`floating-btn floating-main-btn ${isMenuOpen ? 'active' : ''}`}
+            onClick={() => setIsMenuOpen(prev => !prev)}
+            aria-expanded={isMenuOpen}
+            aria-controls="floating-actions-list"
+            aria-label={isMenuOpen ? 'Close contact desk' : 'Open global contact desk'}
+            title={isMenuOpen ? 'Close contact desk' : 'Open global contact desk'}
+          >
+            <MoreHorizontal size={23} />
+          </button>
+        </div>
       </div>
 
       {/* AI Assistant Slide-over / Modal */}

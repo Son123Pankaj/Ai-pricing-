@@ -1,12 +1,13 @@
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f8fafc;
-  --ink: #091b48; /* Deep Rich Enterprise Navy */
-  --text: #091b48;
-  --body: #475569; /* Balanced slate text for high legibility */
-  --mute: #64748b; /* Clean muted slate */
-  --line: #e2e8f0; /* Crisp subtle border */
-  --card: #ffffff;
+  color-scheme: dark;
+  --bg: #08212b;
+  --bg-alt: #051922;
+  --ink: #ffffff;
+  --text: #ffffff;
+  --body: #cbd5e1;
+  --mute: #94a3b8;
+  --line: rgba(255, 255, 255, 0.09);
+  --card: #0e3745;
   --brand: #f97316; /* Signature Avyukta Coral Orange */
   --brand-2: #ea580c;
   --brand-soft: rgba(249, 115, 22, 0.08);
@@ -2031,6 +2032,7 @@ section {
   background: var(--bg);
   border-top: 1px solid var(--line);
   position: relative;
+  scroll-margin-top: 100px;
 }
 
 .faq-head-center {
@@ -2111,9 +2113,10 @@ section {
 /* 2-Column Responsive Card Grid (Side-by-Side Questions) */
 .faq-cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
+  min-width: 0;
 }
 
 @media (max-width: 840px) {
@@ -2130,6 +2133,7 @@ section {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
   overflow: hidden;
+  min-width: 0;
 }
 
 .faq-card-item:hover {
@@ -2156,6 +2160,7 @@ section {
   gap: 16px;
   font-family: inherit;
   transition: background 0.18s ease;
+  min-width: 0;
 }
 
 .faq-card-header:hover {
@@ -2170,6 +2175,8 @@ section {
   margin: 0;
   letter-spacing: -0.01em;
   transition: color 0.2s ease;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .faq-card-item.is-open .faq-card-q-text {

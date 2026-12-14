@@ -274,14 +274,14 @@ export default function DynamicPricingSection({ navigateTo }) {
             <Eyebrow>DYNAMIC PLATFORM &amp; PRICING WORKSPACE</Eyebrow>
             <span className="snapshot-total-pill">
               <Camera size={13} />
-              <span>16 Live Product Snapshots · Hover to Preview</span>
+              <span>16 Live Product Snapshots · Click to Preview</span>
             </span>
           </div>
           <h2 className="dynamic-section-title">
             One Connected Workspace. <span className="studio-accent">Four Core Solutions.</span>
           </h2>
           <p className="dynamic-section-desc">
-            Explore Avyukta&apos;s process automation, customer CRM, live operations command center, and sales pipeline management. Hover over any snapshot to inspect interface details without leaving the page.
+            Explore Avyukta&apos;s process automation, customer CRM, live operations command center, and sales pipeline management. Click a category or snapshot to inspect interface details without leaving the page.
           </p>
         </div>
 
@@ -361,7 +361,6 @@ export default function DynamicPricingSection({ navigateTo }) {
                     tabIndex={isSelected ? 0 : -1}
                     className={`dynamic-category-tab ${isSelected ? 'active' : ''}`}
                     onClick={() => handleCategoryChange(cat.id)}
-                    onMouseEnter={() => handleCategoryChange(cat.id)}
                     onKeyDown={e => handleKeyDown(e, idx)}
                   >
                     <div className="cat-tab-icon-wrap">
@@ -403,7 +402,7 @@ export default function DynamicPricingSection({ navigateTo }) {
               <div className="dynamic-view-title-row">
                 <h1 className="dynamic-view-title">{currentCategory.fullForm}</h1>
 
-                {/* In-Page Snapshot Tabs (Hover or Click to Preview - Sir Review Point 10) */}
+                {/* In-Page Snapshot Tabs */}
                 <div className="product-snapshot-bar" role="tablist" aria-label={`${currentCategory.label} views`}>
                   {currentSnapshots.map((snap, idx) => (
                     <button
@@ -414,7 +413,6 @@ export default function DynamicPricingSection({ navigateTo }) {
                       aria-selected={snapshotIdx === idx}
                       className={`snapshot-tab-btn ${snapshotIdx === idx ? 'active' : ''}`}
                       onClick={() => setSnapshotIdx(idx)}
-                      onMouseEnter={() => setSnapshotIdx(idx)}
                       title={`Preview ${snap.label}`}
                     >
                       {snap.label}

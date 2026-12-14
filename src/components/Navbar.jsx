@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { ArrowUpRight, Menu, X, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetUrl';
 
 const SANDBOX_URL = 'https://ai.avyukta.in/';
@@ -47,7 +47,7 @@ function resolveElement(targetId) {
   return null;
 }
 
-export default function Navbar({ currentPath, navigateTo, theme, toggleTheme }) {
+export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('hero');
@@ -246,15 +246,14 @@ export default function Navbar({ currentPath, navigateTo, theme, toggleTheme }) 
 
         {/* Right Action Buttons */}
         <div className="landing-actions studio-nav-actions">
-          {/* Light / Dark Theme Toggle */}
-          <button 
-            type="button" 
-            className="landing-icon studio-theme-btn" 
-            onClick={toggleTheme} 
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} 
-            title="Change color theme"
+          <button
+            type="button"
+            className="studio-theme-btn"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
-            {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+            {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           </button>
 
           {/* Sandbox CTA Button */}
