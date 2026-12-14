@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { withBase } from '../utils/basePath';
 import { 
   ArrowUpRight, 
   Phone, 
@@ -67,7 +68,7 @@ export default function HeroSection({ navigateTo }) {
     if (navigateTo) {
       navigateTo(path);
     } else {
-      window.location.href = path;
+      window.location.href = withBase(path);
     }
   };
 

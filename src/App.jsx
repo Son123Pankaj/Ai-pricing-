@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { withBase, stripBase } from './utils/basePath';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ImageLightbox from './components/ImageLightbox';
@@ -40,7 +41,7 @@ const descriptions = {
   services: 'Explore business calling, phone connectivity and supported customer communication tools with Avyukta IntelliCall.',
   about: 'Meet Avyukta IntelliCall and learn about its approach to customer conversations and communications.',
 };
-const readLocation = () => window.location.pathname + window.location.search + window.location.hash;
+const readLocation = () => stripBase(window.location.pathname) + window.location.search + window.location.hash;
 const readThemePreference = () => {
   try {
     return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
@@ -59,9 +60,33 @@ export default function App() {
   const [page, title, aliasHash] = ROUTES[path] || ['404', 'Page Not Found'];
   useScrollReveal(location);
   const navigateTo = useCallback(destination => {
-    window.history.pushState({}, '', destination); setLocation(readLocation());
+    window.history.pushState({}, '', withBase(destination)); setLocation(readLocation());
   }, []);
   const closeImage = useCallback(() => setImage(null), []);
+  // When hosted under a subfolder: send plain internal links (href="/contact") through the router and
+  // rewrite their hrefs so right-click / open-in-new-tab also land inside the subfolder.
+  useEffect(() => {
+    if (withBase('/x') === '/x') return undefined; // hosted at the domain root: nothing to rewrite
+    const fix = root => root.querySelectorAll?.('a[href^="/"]:not([href^="//"])').forEach(a => {
+      const href = a.getAttribute('href');
+      const next = withBase(href);
+      if (next !== href) a.setAttribute('href', next);
+    });
+    fix(document);
+    const observer = new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches?.('a[href^="/"]')) fix({ querySelectorAll: () => [n] }); fix(n); } })));
+    observer.observe(document.body, { childList: true, subtree: true });
+    const onClick = event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const a = event.target.closest?.('a[href]');
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const href = a.getAttribute('href');
+      if (!href.startsWith('/') || href.startsWith('//')) return;
+      event.preventDefault();
+      navigateTo(href);
+    };
+    document.addEventListener('click', onClick);
+    return () => { observer.disconnect(); document.removeEventListener('click', onClick); };
+  }, [navigateTo]);
   useEffect(() => {const update = () => setLocation(readLocation()); window.addEventListener('popstate', update); window.addEventListener('hashchange', update); return () => {window.removeEventListener('popstate', update); window.removeEventListener('hashchange', update);};}, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
