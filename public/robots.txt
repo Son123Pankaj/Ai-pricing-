@@ -1,7 +1,7 @@
 # ==============================================================================
 # Avyukta IntelliCall - Robots Exclusion Protocol (SEO & Generative AI Crawlers)
 # Website: https://www.avyukta.in/
-# Contact: salesat@dialerpune.in | +91 85600 00600
+# Contact: sales@avyukta.in | +91 85600 00600
 # ==============================================================================
 
 # Traditional Search Engine Crawlers (Google, Bing, Yahoo, DuckDuckGo, Baidu, Yandex)
@@ -47,6 +47,6 @@ Sitemap: https://www.avyukta.in/sitemap.xml
 # LLM Specification Manifests (Generative Engine Optimization - GEO standard)
 # LLMs.txt Standard: https://llmstxt.org/
 # Concise context for LLM agents:
-# https://www.avyukta.in/llms.txt
+# https://ai-pricing-bice.vercel.app/llms.txt
 # Comprehensive context for LLM agents:
-# https://www.avyukta.in/llms_full.txt
+# https://ai-pricing-bice.vercel.app/llms_full.txt

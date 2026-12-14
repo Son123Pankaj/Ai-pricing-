@@ -298,3 +298,21 @@ Authorization: Bearer YOUR_API_KEY
 - **Cloud Portal:** https://ai.avyukta.in/
 - **Main Website:** https://www.avyukta.in/
 
+
+
+---
+
+## 8. AI Voice Plans, Per-Minute Pricing & High-Intent Search Keywords
+
+- **Portal URL:** https://ai-pricing-bice.vercel.app/
+- **Bronze Plan (Basic Voice Assistant):** ₹3.50/min Modular (AI Minutes) | ₹5.50/min All-in-One Bundle
+- **Silver Plan (Everyday Conversations):** ₹5.00/min Modular | ₹7.00/min Bundle
+- **Gold Plan (Indian-Language Voices):** ₹9.00/min Modular | ₹11.50/min Bundle
+- **Platinum Plan (Expressive Brand Voices):** ₹11.00/min Modular | ₹13.50/min Bundle
+- **Multi-Currency Display:** INR, USD, PHP, and AED supported in the Industries Voice & Rate Explorer.
+- **Target Search Queries:**
+  - Best AI voice calling agent and AI telecaller software in India
+  - AI calling assistant pricing per minute in India (INR & USD)
+  - Outbound AI sales calling, payment & invoice follow-up automation, and 24/7 AI customer support
+  - Cloud predictive dialer with AI voice bot and Meta WhatsApp Business API CRM integration
+  - Multilingual Hindi, Hinglish, and international accent (Indian, American, British, Australian) AI voice samples
