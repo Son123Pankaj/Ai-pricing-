@@ -662,8 +662,28 @@
 :root[data-theme] .studio-reference-footer .studio-socials a {
   width: 43px;
   height: 43px;
-  color: #d3e2ef !important;
+  color: #ffffff !important;
   border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease !important;
+}
+:root[data-theme] .studio-reference-footer .studio-socials a.social-fb {
+  background: #1877F2 !important;
+}
+:root[data-theme] .studio-reference-footer .studio-socials a.social-x {
+  background: #0f1419 !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+:root[data-theme] .studio-reference-footer .studio-socials a.social-in {
+  background: #0A66C2 !important;
+}
+:root[data-theme] .studio-reference-footer .studio-socials a.social-yt {
+  background: #FF0000 !important;
+}
+:root[data-theme] .studio-reference-footer .studio-socials a:hover {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.1) !important;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5) !important;
 }
 .studio-social-letter {
   color: currentColor;
