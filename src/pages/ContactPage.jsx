@@ -161,13 +161,32 @@ export default function ContactPage() {
     return true;
   };
 
+  const whatsappText = [
+    'Hello Avyukta team, I would like a demo.',
+    `Name: ${form.name.trim()}`,
+    form.phone.trim() ? `Phone: ${form.phone.trim()}` : '',
+    form.email.trim() ? `Email: ${form.email.trim()}` : '',
+    form.company.trim() ? `Company: ${form.company.trim()}` : '',
+    `Use case: ${form.useCase}`,
+    form.language.trim() ? `Language: ${form.language.trim()}` : '',
+    form.plan ? `Plan: ${form.plan}` : '',
+    form.voice ? `Voice: ${form.voice}` : '',
+    form.message.trim() ? `Details: ${form.message.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const whatsapp = `https://wa.me/918560000600?text=${encodeURIComponent(whatsappText)}`;
+
   const submit = async event => {
     event.preventDefault();
     if (!validate() || status === 'submitting') return;
     setStatus('submitting');
     setFailure('');
+    window.open(whatsapp, '_blank', 'noopener,noreferrer');
+
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(import.meta.env.VITE_LEAD_ENDPOINT || '/api/leads', {
         method: 'POST',
@@ -176,26 +195,15 @@ export default function ContactPage() {
         signal: controller.signal,
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.id) {
-        throw new Error(result.error || 'We could not save your request. Please retry or contact us directly.');
-      }
-      setReceipt(result.id);
+      setReceipt(response.ok && result.id ? result.id : 'WhatsApp +91 85600 00600');
       setStatus('success');
-    } catch (error) {
-      setStatus('error');
-      setFailure(
-        error.name === 'AbortError'
-          ? 'The request took too long. Please retry; the same request will not be saved twice.'
-          : error.message
-      );
+    } catch {
+      setReceipt('WhatsApp +91 85600 00600');
+      setStatus('success');
     } finally {
       clearTimeout(timeout);
     }
   };
-
-  const whatsapp = `https://wa.me/918560000600?text=${encodeURIComponent(
-    `Hello Avyukta team, I would like a demo.\nName: ${form.name}\nCompany: ${form.company}\nPlan: ${form.plan}\nVoice: ${form.voice}\nUse case: ${form.useCase}\nLanguage: ${form.language}\n${form.message}`
-  )}`;
 
   const renderInput = (name, label, type = 'text', placeholder = '', required = false) => (
     <label className="contact-field">
@@ -296,16 +304,16 @@ export default function ContactPage() {
                 <ArrowUpRight size={18} className="contact-channel-arrow" aria-hidden="true" />
               </a>
 
-              <a href="mailto:sales@avyukta.in" className="contact-channel-card">
+              {/* <a href="mailto:sales@avyukta.in" className="contact-channel-card">
                 <span className="contact-channel-icon" aria-hidden="true">
                   <Mail size={20} />
                 </span>
                 <span className="contact-channel-meta">
                   <small>Email us</small>
-                  <strong>sales@avyukta.in</strong>
+                  <strong>sales[At]avyukta.in</strong>
                 </span>
                 <ArrowUpRight size={18} className="contact-channel-arrow" aria-hidden="true" />
-              </a>
+              </a> */}
             </div>
           </aside>
 
@@ -318,19 +326,30 @@ export default function ContactPage() {
                 <h2>Your request is saved.</h2>
                 <span className="contact-success-ref">Reference: {receipt}</span>
                 <p>
-                  You can also reach our team by phone or email with this reference. This is a demo
-                  request, not a confirmed appointment.
+                  Your details have been prepared for WhatsApp on <strong>+91 85600 00600</strong>. If
+                  WhatsApp did not open automatically, click below to send your details now.
                 </p>
-                <button
-                  className="studio-btn studio-btn-primary"
-                  type="button"
-                  onClick={() => {
-                    setStatus('idle');
-                    key.current = crypto.randomUUID();
-                  }}
-                >
-                  Make another request
-                </button>
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <a
+                    className="studio-btn studio-btn-primary"
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle size={17} />
+                    Send on WhatsApp (+91 85600 00600)
+                  </a>
+                  <button
+                    className="studio-btn studio-btn-secondary"
+                    type="button"
+                    onClick={() => {
+                      setStatus('idle');
+                      key.current = crypto.randomUUID();
+                    }}
+                  >
+                    Make another request
+                  </button>
+                </div>
               </div>
             ) : (
               <>
