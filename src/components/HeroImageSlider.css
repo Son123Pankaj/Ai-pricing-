@@ -107,18 +107,112 @@
   .voice-trust ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 0; }
   .voice-trust li { justify-content:flex-start; padding:2px 6px; }
   .voice-trust li:nth-child(odd) { border:0; }
-  .promo-panel .hero-two-col-layout { grid-template-columns:minmax(0,1fr) 30% !important; gap:12px 8px !important; }
-  .promo-panel .hero-left-col { display:contents !important; }
-  .promo-panel .hero-top-badge,.promo-panel .hero-desc,.promo-panel .hero-feature-chips,.promo-panel .hero-cta-group,.promo-panel .hero-trust-row { grid-column:1/-1; margin:0 !important; }
-  .promo-panel .hero-top-badge { justify-self:center; }
-  .promo-panel .hero-title { grid-column:1; grid-row:2; margin:0 !important; }
-  .promo-panel .hero-right-col { grid-column:2; grid-row:2; }
-  .promo-panel .hero-girl-img { width:100% !important; height:auto !important; max-height:160px; }
-  .promo-panel .hero-feature-chips { grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-width:none !important; }
-  .promo-panel .hero-cta-group { flex-direction:row !important; max-width:none !important; }
-  .promo-panel .hero-cta-group a { min-width:0; padding-inline:6px !important; }
-  /* Left-aligned so the fixed "Connect" button at the bottom right never covers it */
-  .promo-controls { left:12px; bottom:10px; transform:none; }
+
+  /* Slide 2 mobile layout: clean centered stack without cramped columns or stretched badges */
+  :root[data-theme] .promo-panel .hero-two-col-layout {
+    grid-template-columns:1fr !important;
+    gap:12px !important;
+  }
+  :root[data-theme] .promo-panel .hero-left-col {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center !important;
+    gap:10px !important;
+  }
+  :root[data-theme] .promo-panel .hero-top-badge {
+    width:fit-content !important;
+    max-width:100% !important;
+    align-self:center !important;
+    margin:0 auto !important;
+    padding:6px 14px !important;
+    white-space:nowrap !important;
+  }
+  :root[data-theme] .promo-panel .hero-badge-title {
+    font-size:10.5px !important;
+    letter-spacing:0.1em !important;
+  }
+  :root[data-theme] .promo-panel .hero-title {
+    font-size:clamp(1.65rem,6.6vw,2.15rem) !important;
+    line-height:1.14 !important;
+    margin:0 !important;
+    text-align:center !important;
+  }
+  :root[data-theme] .promo-panel .hero-desc {
+    font-size:13.5px !important;
+    line-height:1.5 !important;
+    margin:0 !important;
+    max-width:340px !important;
+  }
+  :root[data-theme] .promo-panel .hero-right-col {
+    order:-1;
+    display:flex !important;
+    justify-content:center !important;
+    width:100% !important;
+  }
+  :root[data-theme] .promo-panel .hero-caller-portrait-stage {
+    width:auto !important;
+  }
+  :root[data-theme] .promo-panel .hero-girl-halo {
+    width:190px !important;
+    height:190px !important;
+    top:0 !important;
+  }
+  :root[data-theme] .promo-panel .hero-girl-img {
+    width:auto !important;
+    height:165px !important;
+    max-height:165px !important;
+  }
+  :root[data-theme] .promo-panel .hero-feature-chips {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:7px !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:2px 0 0 !important;
+  }
+  :root[data-theme] .promo-panel .hero-chip-item {
+    min-height:44px !important;
+    padding:7px 9px !important;
+    justify-content:flex-start !important;
+    text-align:left !important;
+    gap:7px !important;
+  }
+  :root[data-theme] .promo-panel .hero-chip-text {
+    font-size:11.5px !important;
+    line-height:1.25 !important;
+  }
+  :root[data-theme] .promo-panel .hero-cta-group {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:2px 0 0 !important;
+  }
+  :root[data-theme] .promo-panel .hero-primary-cta,
+  :root[data-theme] .promo-panel .hero-secondary-cta {
+    width:100% !important;
+    min-width:0 !important;
+    min-height:44px !important;
+    padding:10px 8px !important;
+    font-size:13px !important;
+    gap:5px !important;
+  }
+  :root[data-theme] .promo-panel .hero-trust-row {
+    justify-content:center !important;
+    gap:6px 12px !important;
+    margin:2px 0 0 !important;
+  }
+  :root[data-theme] .promo-panel .hero-trust-tag {
+    font-size:11.5px !important;
+  }
+
+  /* Centered carousel controls on mobile */
+  .promo-controls { left:50%; bottom:12px; transform:translateX(-50%); padding:0 4px; }
+  .promo-controls button { width:34px; height:38px; }
+  .promo-controls .promo-arrow { width:36px; }
+  .promo-controls .promo-dot { width:22px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .promo-panel,.voice-actions a,.voice-features li { transition:none; }
