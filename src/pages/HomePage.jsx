@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import HeroSection from '../components/HeroSection';
+import AiPricingPromotion from '../components/AiPricingPromotion';
 import PlanCards from '../components/PlanCards';
 import WhyAvyuktaSection from '../components/WhyAvyuktaSection';
 import DynamicPricingSection from '../components/DynamicPricingSection';
@@ -12,16 +11,11 @@ import FaqSection from '../components/FaqSection';
 import { BottomCta } from '../components/StudioParts';
 
 export default function HomePage({ navigateTo }) {
-  const nav = (event, path) => {
-    event.preventDefault();
-    if (navigateTo) navigateTo(path);
-  };
-
   return (
     <div className="studio-page studio-home conversion-home">
       
       {/* 1. HERO */}
-      <HeroSection navigateTo={navigateTo} />
+      <AiPricingPromotion navigateTo={navigateTo} />
 
       {/* 2. PRICING PLANS (Bronze, Silver, Gold & Platinum) */}
       <PlanCards navigateTo={navigateTo} />

@@ -1,9 +1,11 @@
+import { withBase } from './basePath';
+
 /** Resolve public assets for dev, Vite production and the included standalone build. */
 export function getAssetUrl(path) {
   if (!path) return '';
   if (/^(https?:|data:|blob:)/.test(path)) return path;
   const clean = String(path).replace(/^\/+/, '');
-  if (typeof document === 'undefined') return '/' + clean;
+  if (typeof document === 'undefined') return withBase('/' + clean);
   try {
     // The standalone build marks its local script. For Vite, the module script
     // also points into /assets/ and can establish the correct deployment root.
@@ -15,7 +17,7 @@ export function getAssetUrl(path) {
         return new URL('../' + clean, src.href).href;
       }
     }
-  } catch { /* use ordinary root-relative fallback */ }
-  return '/' + clean;
+  } catch { /* use the configured Vite base */ }
+  return withBase('/' + clean);
 }
 export default getAssetUrl;

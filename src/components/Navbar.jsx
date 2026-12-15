@@ -221,9 +221,8 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
           <img 
             src={getAssetUrl(theme === 'dark' ? '/avyukta-intellicall-logo-dark.png' : '/avyukta-intellicall-logo-light.png')} 
             alt="Avyukta IntelliCall" 
-            width={210}
-            height={44}
-            style={{ objectFit: 'contain' }}
+              width={488}
+              height={123}
           />
         </a>
 

@@ -5112,9 +5112,6 @@ button:active:not(:disabled),
 
 .landing-brand.studio-brand img,
 .studio-brand img {
-  height: 40px !important;
-  width: auto !important;
-  object-fit: contain !important;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
@@ -5893,6 +5890,7 @@ img, svg, video, canvas {
   align-items: center !important;
   justify-content: space-between !important;
   width: min(100% - clamp(20px, 3.5vw, 64px), 1400px) !important;
+  gap: 8px;
   max-width: 1400px !important;
   height: 74px !important;
   margin: 0 auto !important;
@@ -5909,7 +5907,7 @@ img, svg, video, canvas {
 }
 
 .studio-brand img {
-  width: clamp(150px, 18vw, 210px) !important;
+  width: clamp(208px, 19vw, 254px) !important;
   max-width: 100% !important;
   height: auto !important;
   object-fit: contain !important;
@@ -6026,7 +6024,7 @@ img, svg, video, canvas {
     display: none !important;
   }
   .studio-brand img {
-    width: clamp(140px, 42vw, 175px) !important;
+    width: clamp(174px, 52vw, 216px) !important;
   }
 }
 
@@ -6034,9 +6032,6 @@ img, svg, video, canvas {
   .landing-wrap.landing-nav.studio-nav-shell,
   .studio-nav-shell {
     width: calc(100% - 16px) !important;
-  }
-  .studio-brand img {
-    width: 135px !important;
   }
   .studio-theme-btn,
   .studio-menu-btn {
@@ -6218,7 +6213,7 @@ img, svg, video, canvas {
 /* 2-Column Desktop Layout (46% Left / 54% Right) */
 .hero-two-col-layout {
   display: grid !important;
-  grid-template-columns: 46% 54% !important;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr) !important;
   gap: clamp(24px, 3.2vw, 44px) !important;
   align-items: center !important;
   width: 100% !important;

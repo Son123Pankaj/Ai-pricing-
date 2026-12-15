@@ -10,8 +10,7 @@ import {
   CheckCircle2, 
   ShieldCheck,
 } from 'lucide-react';
-import heroCallerImg from '../assets/avyukta-ai-caller-hero.png';
-import { getAssetUrl } from '../utils/assetUrl';
+import caller from '../assets/avyukta-ai-caller-hero.webp';
 
 const FEATURE_CHIPS = [
   { id: 'ai-voice', label: 'AI Voice Calling', icon: Bot },
@@ -20,7 +19,7 @@ const FEATURE_CHIPS = [
   { id: 'whatsapp-comm', label: 'WhatsApp Communication', icon: MessageSquare }
 ];
 
-export default function HeroSection({ navigateTo }) {
+export default function HeroSection({ navigateTo, id = 'hero' }) {
   const handleNav = (e, path) => {
     e.preventDefault();
     if (path.startsWith('/#') || path.startsWith('#')) {
@@ -40,11 +39,9 @@ export default function HeroSection({ navigateTo }) {
     }
   };
 
-  const callerImgSrc = heroCallerImg || getAssetUrl('/avyukta-ai-caller-hero.png');
-
   return (
     <section 
-      id="hero" 
+      id={id}
       className="hero-voice-studio-section" 
       aria-label="Avyukta Intellicall Enterprise AI Communication Hero"
     >
@@ -77,9 +74,7 @@ export default function HeroSection({ navigateTo }) {
 
             {/* Description */}
             <p className="hero-desc">
-              Bring AI Voice Calling, Cloud Dialers, WhatsApp and CRM together in one 
-              connected communication platform. Engage leads, manage customer conversations 
-              and simplify follow-ups with Avyukta Intellicall.
+              Bring AI Voice Calling, Cloud Dialers, WhatsApp and CRM together in one connected communication platform. Engage leads, manage customer conversations and simplify follow-ups with Avyukta Intellicall.
             </p>
 
             {/* Four Feature Chips */}
@@ -97,10 +92,9 @@ export default function HeroSection({ navigateTo }) {
             {/* CTA Buttons */}
             <div className="hero-cta-group">
               <a 
-                href="/#pricing" 
+                href={withBase('/#pricing')}
                 className="hero-primary-cta"
                 onClick={e => handleNav(e, '/#pricing')}
-                aria-label="Explore AI Solutions"
               >
                 <span>Explore AI Solutions</span>
                 <ArrowUpRight size={17} />
@@ -135,26 +129,9 @@ export default function HeroSection({ navigateTo }) {
 
           </div>
 
-          {/* ========================================================= */}
-          {/* 54% RIGHT COLUMN: Enlarged AI Caller & Interactive Studio */}
-          {/* ========================================================= */}
           <div className="hero-right-col">
-            <div className="hero-interactive-stage">
-              
-              {/* UPPER AREA: Enlarged AI Caller Portrait (25-40% Scale Increase, 100% Unobstructed) */}
-              <div className="hero-caller-portrait-stage">
-                <div className="hero-girl-halo" aria-hidden="true" />
-                <div className="hero-girl-frame">
-                  <img 
-                    src={callerImgSrc}
-                    alt="Avyukta AI Caller Specialist with Headset"
-                    className="hero-girl-img"
-                    loading="eager"
-                    fetchPriority="high"
-                  />
-                </div>
-              </div>
-
+            <div className="hero-girl-frame">
+              <img className="hero-girl-img" src={caller} loading="lazy" alt="Avyukta AI caller specialist wearing a headset" />
             </div>
           </div>
 
