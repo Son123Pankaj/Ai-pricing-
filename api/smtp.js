@@ -9,7 +9,7 @@ const DEFAULT_SMTP_CONFIG = {
   fromName: 'AvyuktaLEADS',
   replyToEmail: 'leads@avyukta.in',
   replyToName: 'AvyuktaLeads',
-  toEmail: 'leads@avyukta.in',
+  toEmail: 'pankaj.thapak2002@gmail.com',
   toName: 'LEADS Team',
 };
 
@@ -76,12 +76,20 @@ export function formatRawMimeMessage({
     .replace(/.{1,76}/g, '$&\r\n')
     .trimEnd();
 
+  const toList = String(toEmail || '')
+    .split(',')
+    .map(addr => sanitizeHeaderValue(addr))
+    .filter(Boolean);
+  const toHeader = toList.length === 1
+    ? `"${sanitizeHeaderValue(toName)}" <${toList[0]}>`
+    : toList.map(addr => `<${addr}>`).join(', ');
+
   const headers = [
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@avyukta.in>`,
     `From: "${sanitizeHeaderValue(fromName)}" <${sanitizeHeaderValue(fromEmail)}>`,
     `Reply-To: "${sanitizeHeaderValue(replyToName)}" <${sanitizeHeaderValue(replyToEmail)}>`,
-    `To: "${sanitizeHeaderValue(toName)}" <${sanitizeHeaderValue(toEmail)}>`,
+    `To: ${toHeader}`,
     `Subject: ${encodedSubject}`,
     'MIME-Version: 1.0',
     'Content-Type: text/html; charset=UTF-8',
@@ -138,11 +146,16 @@ export async function sendSmtpMail({
   refId,
   env = process.env,
   connectImpl = net.createConnection,
+  connectTlsImpl = tls.connect,
   upgradeTlsImpl = tls.connect,
   fetchImpl = fetch,
   timeoutMs = 12000,
 }) {
   const cfg = resolveSmtpConfig(env);
+  const recipients = cfg.toEmail
+    .split(',')
+    .map(addr => sanitizeHeaderValue(addr))
+    .filter(Boolean);
   const subject = `New Demo Request (${refId}) - ${data.name}`;
   const html = buildLeadEmailHtml(data, refId);
 
@@ -150,16 +163,18 @@ export async function sendSmtpMail({
     return sendViaWebhook({ cfg, data, refId, subject, html, fetchImpl, timeoutMs });
   }
 
-  if (!cfg.host || !Number.isInteger(cfg.port) || cfg.port <= 0 || !cfg.fromEmail || !cfg.toEmail) {
+  if (!cfg.host || !Number.isInteger(cfg.port) || cfg.port <= 0 || !cfg.fromEmail || recipients.length === 0) {
     return { ok: false, error: 'SMTP is not configured.' };
   }
 
-  const rawMessage = formatRawMimeMessage({ ...cfg, subject, html });
+  const rawMessage = formatRawMimeMessage({ ...cfg, toEmail: recipients.join(','), subject, html });
   const useAuth = Boolean(cfg.user && cfg.pass);
+  const useImplicitTls = cfg.port === 465;
 
   return new Promise(resolve => {
     let settled = false;
     let step = 'GREETING';
+    let rcptIndex = 0;
     let buffer = '';
     let overallTimer;
     const finish = result => {
@@ -169,7 +184,9 @@ export async function sendSmtpMail({
       resolve(result);
     };
 
-    let activeSocket = connectImpl({ host: cfg.host, port: cfg.port, timeout: timeoutMs });
+    let activeSocket = useImplicitTls
+      ? connectTlsImpl({ host: cfg.host, port: cfg.port, servername: cfg.host, timeout: timeoutMs })
+      : connectImpl({ host: cfg.host, port: cfg.port, timeout: timeoutMs });
     overallTimer = setTimeout(() => {
       activeSocket.destroy();
       finish({ ok: false, error: `SMTP timeout after ${timeoutMs}ms` });
@@ -198,7 +215,7 @@ export async function sendSmtpMail({
           const code = Number(line.slice(0, 3));
 
           if (step === 'GREETING' && code === 220) {
-            step = 'EHLO';
+            step = useImplicitTls ? 'EHLO_TLS' : 'EHLO';
             sock.write('EHLO ai-pricing-bice.vercel.app\r\n');
           } else if (step === 'EHLO' && code === 250) {
             if (useAuth) {
@@ -218,8 +235,13 @@ export async function sendSmtpMail({
             attachListeners(tlsSocket);
             return;
           } else if (step === 'EHLO_TLS' && code === 250) {
-            step = 'AUTH_LOGIN';
-            sock.write('AUTH LOGIN\r\n');
+            if (useAuth) {
+              step = 'AUTH_LOGIN';
+              sock.write('AUTH LOGIN\r\n');
+            } else {
+              step = 'MAIL_FROM';
+              sock.write(`MAIL FROM:<${sanitizeHeaderValue(cfg.fromEmail)}>\r\n`);
+            }
           } else if (step === 'AUTH_LOGIN' && code === 334) {
             step = 'AUTH_USER';
             sock.write(`${Buffer.from(cfg.user, 'utf8').toString('base64')}\r\n`);
@@ -231,10 +253,15 @@ export async function sendSmtpMail({
             sock.write(`MAIL FROM:<${sanitizeHeaderValue(cfg.fromEmail)}>\r\n`);
           } else if (step === 'MAIL_FROM' && code === 250) {
             step = 'RCPT_TO';
-            sock.write(`RCPT TO:<${sanitizeHeaderValue(cfg.toEmail)}>\r\n`);
+            rcptIndex = 1;
+            sock.write(`RCPT TO:<${recipients[0]}>\r\n`);
           } else if (step === 'RCPT_TO' && code === 250) {
-            step = 'DATA';
-            sock.write('DATA\r\n');
+            if (rcptIndex < recipients.length) {
+              sock.write(`RCPT TO:<${recipients[rcptIndex++]}>\r\n`);
+            } else {
+              step = 'DATA';
+              sock.write('DATA\r\n');
+            }
           } else if (step === 'DATA' && code === 354) {
             step = 'BODY';
             sock.write(`${rawMessage}\r\n.\r\n`);
