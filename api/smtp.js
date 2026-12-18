@@ -101,22 +101,33 @@ export function formatRawMimeMessage({
   return `${headers.join('\r\n')}\r\n\r\n${safeBody}`;
 }
 
+function cleanEnvValue(value) {
+  return String(value ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+}
+
 export function resolveSmtpConfig(env = process.env) {
-  const user = (env.SMTP_USER ?? '').trim();
+  const host = cleanEnvValue(env.SMTP_HOST ?? DEFAULT_SMTP_CONFIG.host);
+  const port = Number(cleanEnvValue(env.SMTP_PORT ?? DEFAULT_SMTP_CONFIG.port));
+  const user = cleanEnvValue(env.SMTP_USER);
+  const rawPass = String(env.SMTP_PASS ?? '').replace(/^(['"])(.*)\1$/, '$2');
+  // Google displays App Passwords in 4-character groups separated by spaces
+  const pass = host.toLowerCase().includes('gmail.com')
+    ? rawPass.replace(/\s+/g, '')
+    : rawPass;
   const defaultFrom = user.includes('@') ? user : DEFAULT_SMTP_CONFIG.fromEmail;
   return {
-    host: (env.SMTP_HOST ?? DEFAULT_SMTP_CONFIG.host).trim(),
-    port: Number(env.SMTP_PORT ?? DEFAULT_SMTP_CONFIG.port),
+    host,
+    port,
     user,
-    pass: env.SMTP_PASS ?? '',
-    fromEmail: (env.SMTP_FROM ?? defaultFrom).trim(),
-    fromName: (env.SMTP_FROM_NAME ?? DEFAULT_SMTP_CONFIG.fromName).trim(),
-    replyToEmail: (env.SMTP_REPLY_TO ?? defaultFrom).trim(),
-    replyToName: (env.SMTP_REPLY_TO_NAME ?? DEFAULT_SMTP_CONFIG.replyToName).trim(),
-    toEmail: (env.SMTP_TO ?? DEFAULT_SMTP_CONFIG.toEmail).trim(),
-    toName: (env.SMTP_TO_NAME ?? DEFAULT_SMTP_CONFIG.toName).trim(),
-    webhookUrl: (env.LEAD_MAIL_WEBHOOK_URL ?? '').trim(),
-    webhookSecret: (env.LEAD_MAIL_WEBHOOK_SECRET ?? '').trim(),
+    pass,
+    fromEmail: cleanEnvValue(env.SMTP_FROM ?? defaultFrom),
+    fromName: cleanEnvValue(env.SMTP_FROM_NAME ?? DEFAULT_SMTP_CONFIG.fromName),
+    replyToEmail: cleanEnvValue(env.SMTP_REPLY_TO ?? defaultFrom),
+    replyToName: cleanEnvValue(env.SMTP_REPLY_TO_NAME ?? DEFAULT_SMTP_CONFIG.replyToName),
+    toEmail: cleanEnvValue(env.SMTP_TO ?? DEFAULT_SMTP_CONFIG.toEmail),
+    toName: cleanEnvValue(env.SMTP_TO_NAME ?? DEFAULT_SMTP_CONFIG.toName),
+    webhookUrl: cleanEnvValue(env.LEAD_MAIL_WEBHOOK_URL),
+    webhookSecret: cleanEnvValue(env.LEAD_MAIL_WEBHOOK_SECRET),
   };
 }
 
