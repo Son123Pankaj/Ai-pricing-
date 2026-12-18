@@ -13,12 +13,14 @@ import {
   Square
 } from 'lucide-react';
 import { Eyebrow } from './StudioParts';
+import { PLANS, rateLabel } from '../data/offer';
 
-const PLAN_DETAILS = [
-  { name: 'Silver', modular: '₹3.00', bundle: '₹5.00', features: 'A-grade conversational voice, inbound and outbound workflows, interruption handling, live transcripts and insights' },
-  { name: 'Gold', modular: '₹5.80', bundle: '₹7.00', features: 'Fast conversational AI, natural turn-taking, lead qualification and follow-ups, real-time call analytics' },
-  { name: 'Diamond', modular: '₹10.00', bundle: '₹11.00', features: 'Studio-grade voice experience, voice customization, knowledge base integration, priority enterprise assistance' },
-];
+const PLAN_DETAILS = PLANS.map(plan => ({
+  name: plan.name,
+  modular: `₹${rateLabel(plan.modular)}`,
+  bundle: `₹${rateLabel(plan.bundle)}`,
+  features: plan.features.join(', '),
+}));
 
 function getPricingAnswer(question) {
   const requestedPlans = PLAN_DETAILS.filter(plan => new RegExp(`\\b${plan.name.toLowerCase()}\\b`).test(question));
@@ -38,7 +40,7 @@ const TOPICS = [
 function getVoiceReply(question, name) {
   const normalized = question.toLowerCase();
   const topic = TOPICS.find(item => {
-    if (item.id === 'pricing') return /\b(price|pricing|rate|cost|plan|plans|silver|gold|diamond)\b/.test(normalized);
+    if (item.id === 'pricing') return /\b(price|pricing|rate|cost|plan|plans|bronze|silver|gold|platinum|diamond)\b/.test(normalized);
     if (item.id === 'demo') return /\b(demo|book|schedule|meeting)\b/.test(normalized);
     return /\b(voice|agent|call|automation)\b/.test(normalized);
   });

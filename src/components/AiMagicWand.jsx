@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Wand2, Check, X, Loader2, Sparkles, ArrowRight, RotateCcw } from 'lucide-react';
+import { Wand2, Check, X, Loader2, Sparkles, ArrowRight } from 'lucide-react';
 
 const ACTIONS = [
   { id: 'improve', label: 'Improve text', desc: 'Enhance clarity, elegance and flow', icon: Sparkles },
@@ -15,7 +15,6 @@ export default function AiMagicWand({ currentText = '', onApply, inputName = 'me
   const [selectedAction, setSelectedAction] = useState('improve');
   const [previewText, setPreviewText] = useState('');
   const [error, setError] = useState('');
-  const [lastOriginal, setLastOriginal] = useState('');
 
   const handleOpen = (e) => {
     e.preventDefault();
@@ -32,58 +31,38 @@ export default function AiMagicWand({ currentText = '', onApply, inputName = 'me
     setError('');
   };
 
-  const handleGenerate = async (actionId) => {
+  const handleGenerate = actionId => {
     setSelectedAction(actionId);
     setLoading(true);
     setError('');
-    setLastOriginal(currentText);
 
     const textToProcess = currentText.trim() || 'We need an AI voice caller for our customer service and lead bookings.';
 
-    try {
-      const response = await fetch('/api/ai/magic-wand', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: textToProcess, action: actionId })
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        if (data?.result) {
-          setPreviewText(data.result);
-          setLoading(false);
-          return;
-        }
+    setTimeout(() => {
+      let result = textToProcess;
+      if (actionId === 'professional') {
+        result = `Dear Avyukta IntelliCall Team,\n\nWe would like to request comprehensive details and a tailored quote regarding:\n${textToProcess}\n\nWe look forward to arranging an indicative demonstration at your earliest convenience.\n\nBest regards.`;
+      } else if (actionId === 'grammar') {
+        result = textToProcess
+          .replace(/\bi\b/g, 'I')
+          .replace(/\s+([.,!?;:])/g, '$1')
+          .replace(/([.!?])\s*([a-z])/g, (_, p1, p2) => `${p1} ${p2.toUpperCase()}`)
+          .replace(/^[a-z]/, m => m.toUpperCase());
+        if (!/[.!?]$/.test(result)) result += '.';
+      } else if (actionId === 'shorten') {
+        result = textToProcess
+          .replace(/\b(actually|basically|essentially|kind of|sort of|just wanted to say that)\b/gi, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      } else if (actionId === 'expand') {
+        result = `${textToProcess}\n\nKey Requirements:\n• 24/7 Inbound and automated outbound calling\n• Bilingual Hindi & English voice cadence with live interruption\n• Instant CRM integration with live supervisor transfer`;
+      } else {
+        result = textToProcess.replace(/^[a-z]/, m => m.toUpperCase());
+        if (!/[.!?]$/.test(result)) result += '.';
       }
-      throw new Error('Fallback to local NLP');
-    } catch {
-      // Offline/Local deterministic fallback
-      setTimeout(() => {
-        let result = textToProcess;
-        if (actionId === 'professional') {
-          result = `Dear Avyukta IntelliCall Team,\n\nWe would like to request comprehensive details and a tailored quote regarding:\n${textToProcess}\n\nWe look forward to arranging an indicative demonstration at your earliest convenience.\n\nBest regards.`;
-        } else if (actionId === 'grammar') {
-          result = textToProcess
-            .replace(/\bi\b/g, 'I')
-            .replace(/\s+([.,!?;:])/g, '$1')
-            .replace(/([.!?])\s*([a-z])/g, (_, p1, p2) => `${p1} ${p2.toUpperCase()}`)
-            .replace(/^[a-z]/, m => m.toUpperCase());
-          if (!/[.!?]$/.test(result)) result += '.';
-        } else if (actionId === 'shorten') {
-          result = textToProcess
-            .replace(/\b(actually|basically|essentially|kind of|sort of|just wanted to say that)\b/gi, '')
-            .replace(/\s{2,}/g, ' ')
-            .trim();
-        } else if (actionId === 'expand') {
-          result = `${textToProcess}\n\nKey Requirements:\n• 24/7 Inbound and automated outbound calling\n• Bilingual Hindi & English voice cadence with live interruption\n• Instant CRM integration with live supervisor transfer`;
-        } else {
-          result = textToProcess.replace(/^[a-z]/, m => m.toUpperCase());
-          if (!/[.!?]$/.test(result)) result += '.';
-        }
-        setPreviewText(result);
-        setLoading(false);
-      }, 350);
-    }
+      setPreviewText(result);
+      setLoading(false);
+    }, 200);
   };
 
   const handleAccept = () => {
