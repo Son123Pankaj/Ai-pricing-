@@ -102,14 +102,16 @@ export function formatRawMimeMessage({
 }
 
 export function resolveSmtpConfig(env = process.env) {
+  const user = (env.SMTP_USER ?? '').trim();
+  const defaultFrom = user.includes('@') ? user : DEFAULT_SMTP_CONFIG.fromEmail;
   return {
     host: (env.SMTP_HOST ?? DEFAULT_SMTP_CONFIG.host).trim(),
     port: Number(env.SMTP_PORT ?? DEFAULT_SMTP_CONFIG.port),
-    user: (env.SMTP_USER ?? '').trim(),
+    user,
     pass: env.SMTP_PASS ?? '',
-    fromEmail: (env.SMTP_FROM ?? DEFAULT_SMTP_CONFIG.fromEmail).trim(),
+    fromEmail: (env.SMTP_FROM ?? defaultFrom).trim(),
     fromName: (env.SMTP_FROM_NAME ?? DEFAULT_SMTP_CONFIG.fromName).trim(),
-    replyToEmail: (env.SMTP_REPLY_TO ?? DEFAULT_SMTP_CONFIG.replyToEmail).trim(),
+    replyToEmail: (env.SMTP_REPLY_TO ?? defaultFrom).trim(),
     replyToName: (env.SMTP_REPLY_TO_NAME ?? DEFAULT_SMTP_CONFIG.replyToName).trim(),
     toEmail: (env.SMTP_TO ?? DEFAULT_SMTP_CONFIG.toEmail).trim(),
     toName: (env.SMTP_TO_NAME ?? DEFAULT_SMTP_CONFIG.toName).trim(),
