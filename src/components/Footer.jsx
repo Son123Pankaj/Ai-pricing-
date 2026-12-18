@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, ChevronRight, Mail, MapPin, PhoneCall } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, MapPin, PhoneCall } from 'lucide-react';
 
 const YEAR = new Date().getFullYear();
 const PRODUCTS = [
@@ -93,7 +93,6 @@ export default function Footer({ navigateTo }) {
               <a href="/contact" className="studio-footer-cta" onClick={event => local(event, '/contact')}>
                 Request a demo <ArrowUpRight size={17} aria-hidden="true" />
               </a>
-              <a href="mailto:sales@avyukta.in" aria-label="Email sales@avyukta.in"><Mail size={16} aria-hidden="true" /> sales[At]avyukta.in</a>
               <div className="studio-socials">
                 <a
                   href="https://www.facebook.com/dialerindia"
