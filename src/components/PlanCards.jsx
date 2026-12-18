@@ -291,13 +291,13 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
         {/* QoS Value Guidance Banner (Sir Review Point 3 & 4) */}
         <div className="qos-retention-banner">
           <div className="qos-banner-body">
-            <div className="qos-banner-icon-box">
-              <Headphones size={22} />
+            <div className="qos-banner-icon-box" aria-hidden="true">
+              <Headphones size={22} aria-hidden="true" />
             </div>
             <div className="qos-banner-text">
-              <h4 className="qos-banner-title">
+              <h3 className="qos-banner-title">
                 Why Upgrade to Gold &amp; Platinum? Real Acoustic &amp; Conversion QoS.
-              </h4>
+              </h3>
               <p className="qos-banner-desc">
                 Lower tiers use standard telephony TTS ideal for automated OTPs and reminders. For high-conversion outbound cold calling and human-grade customer care, Gold &amp; Platinum deliver 24kHz HD neural audio, natural breath cadence, and live customer interruption that callers can&apos;t distinguish from human agents — delivering 3.4x higher sales booking rates.
               </p>
@@ -450,7 +450,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                 <ul className="plan-feature-list">
                   {(PLAN_FEATURES[plan.id] || plan.features).map(feature => (
                     <li key={feature}>
-                      <Check size={15} className="plan-check-icon" />
+                      <Check size={15} className="plan-check-icon" aria-hidden="true" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -473,7 +473,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                     aria-controls={isDropdownOpen ? `voice-menu-${plan.id}` : undefined}
                   >
                     <div className="dropdown-btn-main">
-                      <Volume2 size={16} className={`voice-icon ${isCardPlaying ? 'voice-icon-pulsing' : ''}`} />
+                      <Volume2 size={16} className={`voice-icon ${isCardPlaying ? 'voice-icon-pulsing' : ''}`} aria-hidden="true" />
                       <span className="dropdown-btn-label">
                         {isCardPlaying 
                           ? `Playing: ${currentSample?.name} (${formatTime(playbackState.currentTime)} / ${formatTime(playbackState.duration)})`
@@ -490,7 +490,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                           <span /><span /><span />
                         </span>
                       )}
-                      <ChevronDown size={15} className={`dropdown-chevron ${isDropdownOpen ? 'rotated' : ''}`} />
+                      <ChevronDown size={15} className={`dropdown-chevron ${isDropdownOpen ? 'rotated' : ''}`} aria-hidden="true" />
                     </div>
                   </button>
 
@@ -573,7 +573,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                               aria-label={`Play ${currentSample?.name} voice`}
                               title="Play"
                             >
-                              <Play size={14} /> <span>Play</span>
+                              <Play size={14} aria-hidden="true" /> <span>Play</span>
                             </button>
                           )}
 
@@ -585,7 +585,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                               aria-label={`Pause ${currentSample?.name} voice`}
                               title="Pause"
                             >
-                              <Pause size={14} /> <span>Pause</span>
+                              <Pause size={14} aria-hidden="true" /> <span>Pause</span>
                             </button>
                           )}
 
@@ -597,7 +597,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                               aria-label={`Resume ${currentSample?.name} voice`}
                               title="Resume"
                             >
-                              <Play size={14} /> <span>Resume</span>
+                              <Play size={14} aria-hidden="true" /> <span>Resume</span>
                             </button>
                           )}
 
@@ -609,7 +609,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                             aria-label={`Stop ${currentSample?.name} voice`}
                             title="Stop"
                           >
-                            <Square size={12} /> <span>Stop</span>
+                            <Square size={12} aria-hidden="true" /> <span>Stop</span>
                           </button>
                         </div>
                       </div>
@@ -640,7 +640,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
                     onClick={event => local(event, demoUrl(plan.id, useSampleLinks ? undefined : currentSample?.name))}
                   >
                     <span>Request {DISPLAY_NAMES[plan.id] || plan.name} demo</span>
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -651,7 +651,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
         {/* Call Telephony & Voice Infrastructure Trust Banner */}
         <div className="call-telephony-highlights" aria-label="Core call infrastructure features">
           <div className="call-highlight-item">
-            <div className="call-highlight-icon"><PhoneCall size={20} /></div>
+            <div className="call-highlight-icon" aria-hidden="true"><PhoneCall size={20} aria-hidden="true" /></div>
             <div>
               <strong>Pan-India Local STD CLI</strong>
               <p>Display trusted 011, 022, 080 caller ID across Indian telecom circles so callers pick up.</p>
@@ -659,7 +659,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
           </div>
 
           <div className="call-highlight-item">
-            <div className="call-highlight-icon"><Zap size={20} /></div>
+            <div className="call-highlight-icon" aria-hidden="true"><Zap size={20} aria-hidden="true" /></div>
             <div>
               <strong>Sub-500ms Voice Cadence</strong>
               <p>Conversational AI engine with natural pacing that accommodates mid-sentence interruptions.</p>
@@ -667,7 +667,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
           </div>
 
           <div className="call-highlight-item">
-            <div className="call-highlight-icon"><ShieldCheck size={20} /></div>
+            <div className="call-highlight-icon" aria-hidden="true"><ShieldCheck size={20} aria-hidden="true" /></div>
             <div>
               <strong>Connected-Only Billing</strong>
               <p>Only answered calls are billed. Unanswered, busy, and failed calls cost ₹0.</p>
@@ -675,7 +675,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
           </div>
 
           <div className="call-highlight-item">
-            <div className="call-highlight-icon"><Users size={20} /></div>
+            <div className="call-highlight-icon" aria-hidden="true"><Users size={20} aria-hidden="true" /></div>
             <div>
               <strong>1-Click Human Handoff</strong>
               <p>Seamlessly route high-intent callers to available live supervisors without disconnection.</p>
@@ -689,7 +689,7 @@ export default function PlanCards({ navigateTo, useSampleLinks = false }) {
             <p>Discuss dedicated SIP trunks, carrier DIDs, custom CRM connectors, and SLA commitments with our engineers.</p>
           </div>
           <a href="/contact" onClick={event => local(event, '/contact')}>
-            Talk to our team <ArrowUpRight size={17} />
+            Talk to our team <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
 

@@ -60,7 +60,7 @@ export default function Footer({ navigateTo }) {
               <div className="studio-footer-link-grid">
                 {PRODUCTS.map(([name, href]) => (
                   <a key={name} href={href} onClick={event => local(event, href)} target={href.startsWith('https://') ? '_blank' : undefined} rel={href.startsWith('https://') ? 'noopener noreferrer' : undefined}>
-                    <span className="studio-footer-link-icon"><ChevronRight size={14} /></span>
+                    <span className="studio-footer-link-icon" aria-hidden="true"><ChevronRight size={14} aria-hidden="true" /></span>
                     <span>{name}</span>
                   </a>
                 ))}
@@ -74,7 +74,7 @@ export default function Footer({ navigateTo }) {
               <div className="studio-footer-link-grid">
                 {REFERENCES.map(([name, href]) => (
                   <a key={name} href={href} onClick={event => local(event, href)} target={href.startsWith('https://') ? '_blank' : undefined} rel={href.startsWith('https://') ? 'noopener noreferrer' : undefined}>
-                    <span className="studio-footer-link-icon"><ChevronRight size={14} /></span>
+                    <span className="studio-footer-link-icon" aria-hidden="true"><ChevronRight size={14} aria-hidden="true" /></span>
                     <span>{name}</span>
                   </a>
                 ))}
@@ -84,16 +84,16 @@ export default function Footer({ navigateTo }) {
             <section className="studio-footer-col studio-footer-panel-col studio-footer-contact">
               <h3>Contact Us</h3>
               <span className="studio-footer-contact-label">PHONE</span>
-              <a href="tel:+918560000600"><PhoneCall size={16} /> +91 85600 00600</a>
+              <a href="tel:+918560000600"><PhoneCall size={16} aria-hidden="true" /> +91 85600 00600</a>
               <span className="studio-footer-contact-label">LOCATION</span>
               <a className="footer-address" href="https://g.page/avyukta-intellicall?share" target="_blank" rel="noopener noreferrer">
-                <MapPin size={17} />
+                <MapPin size={17} aria-hidden="true" />
                 <span>A-26, Laxminarayan Vihar, Between Mahadev Mandir and Kirana, Near Kotecha Building, Vande Mataram Road, Bharat Mata Circle, Jaipur, 302020</span>
               </a>
               <a href="/contact" className="studio-footer-cta" onClick={event => local(event, '/contact')}>
-                Request a demo <ArrowUpRight size={17} />
+                Request a demo <ArrowUpRight size={17} aria-hidden="true" />
               </a>
-              <a href="mailto:sales@avyukta.in"><Mail size={16} /> sales[At]avyukta.in</a>
+              <a href="mailto:sales@avyukta.in" aria-label="Email sales@avyukta.in"><Mail size={16} aria-hidden="true" /> sales[At]avyukta.in</a>
               <div className="studio-socials">
                 <a
                   href="https://www.facebook.com/dialerindia"

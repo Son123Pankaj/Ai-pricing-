@@ -107,26 +107,26 @@ export default function AiMagicWand({ currentText = '', onApply, inputName = 'me
         title="AI Magic Wand: Improve, rewrite, or correct this text"
         aria-label="AI Magic Wand assistant"
       >
-        <Wand2 size={13} className="wand-icon" />
+        <Wand2 size={13} className="wand-icon" aria-hidden="true" />
         <span>AI Assist</span>
       </button>
 
       {isOpen && (
-        <div className="ai-magic-modal-backdrop" onClick={handleClose}>
+        <div className="ai-magic-modal-backdrop" onClick={handleClose} onKeyDown={e => { if (e.key === 'Escape') handleClose(); }}>
           <div 
             className="ai-magic-modal-card" 
             onClick={e => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label="Avyukta AI Writing Assistant"
+            aria-labelledby="ai-wand-title"
           >
             <div className="ai-magic-modal-header">
               <div className="ai-magic-title-wrap">
-                <div className="ai-magic-badge-icon">
-                  <Wand2 size={16} />
+                <div className="ai-magic-badge-icon" aria-hidden="true">
+                  <Wand2 size={16} aria-hidden="true" />
                 </div>
                 <div>
-                  <h4>AI Writing Assistant</h4>
+                  <h2 id="ai-wand-title">AI Writing Assistant</h2>
                   <p>Refine your {inputName} with intelligent business writing</p>
                 </div>
               </div>

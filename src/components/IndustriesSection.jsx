@@ -18,7 +18,7 @@ const INDUSTRIES = [
     id: 'banking',
     title: 'Banking & Financial Services',
     icon: Landmark,
-    accent: '#0284c7', // Sky Blue
+    accent: '#0369a1', // Sky Blue (WCAG AA)
     badge: 'BFSI & Fintech',
     description: 'Automate loan eligibility checks, payment reminder calls, EMI updates, and secure transaction confirmations.',
     highlight: 'Instant Payment Follow-ups',
@@ -36,7 +36,7 @@ const INDUSTRIES = [
     id: 'bpo',
     title: 'BPO & Call Centers',
     icon: Headphones,
-    accent: '#8b5cf6', // Violet
+    accent: '#6d28d9', // Violet (WCAG AA)
     badge: 'High Concurrency',
     description: 'High-volume outbound predictive dialing, live agent handoff, sub-500ms voice cadence, and real-time call disposition.',
     highlight: '100+ Concurrent Channels',
@@ -54,7 +54,7 @@ const INDUSTRIES = [
     id: 'healthcare',
     title: 'Healthcare & Clinics',
     icon: HeartPulse,
-    accent: '#e11d48', // Rose
+    accent: '#be123c', // Rose (WCAG AA)
     badge: 'Clinical Telephony',
     description: 'Patient appointment reminders, doctor OPD schedule management, diagnostic test alerts, and post-consultation care calls.',
     highlight: 'Reduce Patient No-Shows',
@@ -90,7 +90,7 @@ const INDUSTRIES = [
     id: 'ecommerce',
     title: 'E-commerce & Retail',
     icon: ShoppingCart,
-    accent: '#d97706', // Amber
+    accent: '#b45309', // Amber (WCAG AA)
     badge: 'Order Operations',
     description: 'Automated cash-on-delivery (COD) order verification calls, shipment tracking notifications, and abandoned cart recovery.',
     highlight: 'Lower Return-to-Origin (RTO)',
@@ -108,7 +108,7 @@ const INDUSTRIES = [
     id: 'real-estate',
     title: 'Real Estate & Builders',
     icon: Building2,
-    accent: '#ea580c', // Coral Brand
+    accent: '#c2410c', // Coral Brand (WCAG AA)
     badge: 'Property Enquiries',
     description: 'Pre-qualify buyer budgets, schedule on-site flat visits, automate builder CRM updates, and manage NRI investor calls.',
     highlight: 'Schedule Site Visits Faster',
@@ -126,7 +126,7 @@ const INDUSTRIES = [
     id: 'support',
     title: 'Customer Support',
     icon: LifeBuoy,
-    accent: '#10b981', // Emerald
+    accent: '#047857', // Emerald (WCAG AA)
     badge: '24/7 Operations',
     description: '24/7 routine inquiry handling, ticket status lookups, multi-channel customer triage, and seamless human agent escalation.',
     highlight: '24/7 Voice & WhatsApp Support',

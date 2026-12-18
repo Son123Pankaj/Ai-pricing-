@@ -47,28 +47,28 @@ export const AUTOMATION_CATEGORIES = [
         title: 'Lead Enquiry Received',
         desc: 'A customer submits an enquiry via your website, Google ad, or lead form.',
         badge: 'Trigger',
-        accent: '#f59e0b'
+        accent: '#b45309'
       },
       aiAction: {
         step: '02',
         title: 'Autonomous AI Call',
         desc: 'AI Sales Caller dials prospect in under 60 seconds, speaks natural Indian dialects, and qualifies budget and timeline.',
         badge: 'AI Action',
-        accent: '#0b99a7'
+        accent: '#0e7490'
       },
       crmUpdate: {
         step: '03',
         title: 'Automatic CRM Sync',
         desc: 'Call recording, transcript, sentiment analysis, lead score, and meeting time are logged to Avyukta CRM.',
         badge: 'CRM Update',
-        accent: '#3b82f6'
+        accent: '#1d4ed8'
       },
       finalResult: {
         step: '04',
         title: 'Qualified Meeting Booked',
         desc: 'Verified sales meeting confirmed on executive calendar with instant WhatsApp & email confirmation.',
         badge: 'Final Result',
-        accent: '#10b981'
+        accent: '#047857'
       }
     },
     metrics: [
@@ -94,28 +94,28 @@ export const AUTOMATION_CATEGORIES = [
         title: 'Inbound Call or Ticket',
         desc: 'Customer dials your customer care number or opens a support query.',
         badge: 'Trigger',
-        accent: '#f59e0b'
+        accent: '#b45309'
       },
       aiAction: {
         step: '02',
         title: 'Sub-500ms Voice Resolution',
         desc: 'AI Support Agent answers immediately with 0-sec queue wait, diagnoses the issue, and provides instant resolution.',
         badge: 'AI Action',
-        accent: '#0b99a7'
+        accent: '#0e7490'
       },
       crmUpdate: {
         step: '03',
         title: 'Ticket Logged & Categorized',
         desc: 'Support ticket auto-tagged with root cause, resolution notes, and customer CSAT sentiment in CRM.',
         badge: 'CRM Update',
-        accent: '#3b82f6'
+        accent: '#1d4ed8'
       },
       finalResult: {
         step: '04',
         title: '70%+ First Call Resolution',
         desc: 'Customer inquiry resolved instantly without human delay; edge cases routed with complete conversational context.',
         badge: 'Final Result',
-        accent: '#10b981'
+        accent: '#047857'
       }
     },
     metrics: [
@@ -140,27 +140,27 @@ export const AUTOMATION_CATEGORIES = [
         title: 'Inbound Message or Call Wrap',
         desc: 'Customer messages on WhatsApp or a voice call ends with "send brochure" intent.',
         badge: 'Trigger',
-        accent: '#f59e0b'
+        accent: '#b45309'
       },
       aiAction: {
         step: '02',
         title: 'Official Meta API Dispatch',
         desc: 'AI Bot instantly sends personalized PDF brochure, pricing quotation, or product video via verified WhatsApp badge.',
         badge: 'AI Action',
-        accent: '#0b99a7'
+        accent: '#0e7490'
       },
       crmUpdate: {
         step: '03',
         title: 'Chat Synchronized to Lead',
         desc: 'Full WhatsApp conversation history and message delivery/read timestamps attached to CRM contact.',
         badge: 'CRM Update',
-        accent: '#3b82f6'
+        accent: '#1d4ed8'
       },
       finalResult: {
         title: '90%+ Read Rates & Conversions',
         desc: 'Customers engage and confirm orders on their favorite messaging app with 3x higher conversion rate.',
         badge: 'Final Result',
-        accent: '#10b981'
+        accent: '#047857'
       }
     },
     metrics: [
@@ -186,27 +186,27 @@ export const AUTOMATION_CATEGORIES = [
         title: 'Invoice Due or Overdue',
         desc: 'Accounting ERP or billing software identifies invoice due in 2 days or overdue by 7 days.',
         badge: 'Trigger',
-        accent: '#f59e0b'
+        accent: '#b45309'
       },
       aiAction: {
         step: '02',
         title: 'Courteous AI Payment Call',
         desc: 'AI Assistant calls accounting contact, confirms invoice receipt, offers online payment, and sends WhatsApp link.',
         badge: 'AI Action',
-        accent: '#0b99a7'
+        accent: '#0e7490'
       },
       crmUpdate: {
         step: '03',
         title: 'Promise-to-Pay Date Logged',
         desc: 'Customer confirmation ("Paying tomorrow via UPI") logged to billing ledger with audio proof.',
         badge: 'CRM Update',
-        accent: '#3b82f6'
+        accent: '#1d4ed8'
       },
       finalResult: {
         title: '40% Faster Collections',
         desc: 'Recover revenue faster, eliminate awkward collection calls for staff, and preserve customer goodwill.',
         badge: 'Final Result',
-        accent: '#10b981'
+        accent: '#047857'
       }
     },
     metrics: [
@@ -232,27 +232,27 @@ export const AUTOMATION_CATEGORIES = [
         title: 'Agent Login / Campaign Start',
         desc: 'Telecalling agents log in to web phone; campaign dialing parameters initiate.',
         badge: 'Trigger',
-        accent: '#f59e0b'
+        accent: '#b45309'
       },
       aiAction: {
         step: '02',
         title: 'Sub-Second Predictive Dialing',
         desc: 'Dialer algorithm places concurrent calls, filters out busy/disconnected numbers, and connects answered calls to free agents.',
         badge: 'AI Action',
-        accent: '#0b99a7'
+        accent: '#0e7490'
       },
       crmUpdate: {
         step: '03',
         title: 'Call Telemetry & Recording',
         desc: 'Agent talk time, wait time, call disposition, and audio recording saved with sub-second accuracy.',
         badge: 'CRM Update',
-        accent: '#3b82f6'
+        accent: '#1d4ed8'
       },
       finalResult: {
         title: '300% Higher Agent Talk Time',
         desc: 'Agents spend 45+ minutes per hour talking to real prospects instead of hearing ringtones and busy signals.',
         badge: 'Final Result',
-        accent: '#10b981'
+        accent: '#047857'
       }
     },
     metrics: [
@@ -277,27 +277,27 @@ export const AUTOMATION_CATEGORIES = [
         title: 'Cross-System Event Trigger',
         desc: 'New deal won in CRM, purchase order generated, or customer onboarding started.',
         badge: 'Trigger',
-        accent: '#f59e0b'
+        accent: '#b45309'
       },
       aiAction: {
         step: '02',
         title: 'Multi-Department Orchestration',
         desc: 'Avyukta BPA engine triggers automated actions across billing, inventory, WhatsApp welcome drips, and account manager tasks.',
         badge: 'AI Action',
-        accent: '#0b99a7'
+        accent: '#0e7490'
       },
       crmUpdate: {
         step: '03',
         title: 'Unified Journey Milestone',
         desc: 'Milestones logged across departments with supervisor notifications and automated audit trails.',
         badge: 'CRM Update',
-        accent: '#3b82f6'
+        accent: '#1d4ed8'
       },
       finalResult: {
         title: '100% Error-Free Operations',
         desc: 'Eliminate human bottlenecks, miscommunications, and delays across departments with autonomous execution.',
         badge: 'Final Result',
-        accent: '#10b981'
+        accent: '#047857'
       }
     },
     metrics: [

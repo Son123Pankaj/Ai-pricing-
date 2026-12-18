@@ -171,14 +171,40 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
     if (target) {
       isClickScrolling.current = true;
       setActiveId(item.id);
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
       window.history.replaceState(null, '', `#${item.id}`);
+
+      const getHeaderHeight = () =>
+        document.querySelector('.studio-nav-shell')?.getBoundingClientRect().height ||
+        document.querySelector('header')?.getBoundingClientRect().height ||
+        72;
+
+      const performScroll = (behavior = 'smooth') => {
+        const el = resolveElement(item.id);
+        if (!el) return;
+        const headerHeight = getHeaderHeight();
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 8);
+        window.scrollTo({ top, behavior });
+      };
+
+      // Defer one frame on mobile so menu collapse finishes before calculating scroll offset
+      window.requestAnimationFrame(() => {
+        performScroll('smooth');
+        // Re-check after smooth scroll & any late image/font layout settles
+        window.setTimeout(() => {
+          const el = resolveElement(item.id);
+          if (!el) return;
+          const headerHeight = getHeaderHeight();
+          const delta = Math.abs(el.getBoundingClientRect().top - (headerHeight + 8));
+          if (delta > 24) {
+            performScroll('auto');
+          }
+        }, 700);
+      });
 
       clearTimeout(scrollTimeoutRef.current);
       scrollTimeoutRef.current = setTimeout(() => {
         isClickScrolling.current = false;
-      }, 700);
+      }, 950);
     } else if (navigateTo) {
       navigateTo(item.href);
     } else {
@@ -265,7 +291,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
             aria-label="Open Sandbox (opens in new tab)"
           >
             <span>Sandbox</span>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -277,7 +303,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
             aria-controls="studio-mobile-menu" 
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
+            {menuOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -300,7 +326,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
                 onClick={e => handleNavClick(e, item)}
               >
                 <span>{item.label}</span>
-                <ArrowUpRight size={17} />
+                <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             );
           })}
@@ -311,9 +337,10 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
             href={SANDBOX_URL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Open Sandbox (opens in new tab)"
           >
             <span>Sandbox</span>
-            <ArrowUpRight size={17} />
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
       </div>

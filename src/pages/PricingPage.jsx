@@ -30,7 +30,7 @@ export default function PricingPage({ navigateTo }) {
     </section>
     <section id="voice-samples" className="studio-section sample-section">
       <div id="campaign-samples" className="studio-container pricing-voice-studio">
-        <VoiceLibrary key={plan} initialPlan={plan} navigateTo={navigateTo}/>
+        <VoiceLibrary key={plan} initialPlan={plan} navigateTo={navigateTo} headingTag="h2"/>
         <a className="studio-text-link" href="/#industries"
           onClick={event => { event.preventDefault(); navigateTo('/#industries'); }}>Hear full conversations in Industries</a>
       </div>

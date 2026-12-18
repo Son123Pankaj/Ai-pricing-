@@ -25,7 +25,7 @@ const ROUTES = {
   '/features': ['features', 'How AI Calling Can Help'],
   '/ai-caller': ['features', 'AI Calling Assistants', 'ai-caller'],
   '/whatsapp-crm': ['features', 'Customer Tools and WhatsApp', 'meta-crm'],
-  '/business-automation': ['home', 'Customer Follow-up Workflows', 'business-ecosystem'],
+  '/business-automation': ['home', 'Customer Follow-up Workflows', 'automation-showcase'],
   '/pricing': ['pricing', 'Silver, Gold and Platinum Voice Plans'],
   '/rate-calculator': ['pricing', 'Illustrative Volume Estimate', 'volume'],
   '/about': ['about', 'About Our Team'],
@@ -106,23 +106,37 @@ export default function App() {
       let meta = document.head.querySelector(`meta[${attribute}="${name}"]`); if (!meta) {meta = document.createElement('meta'); meta.setAttribute(attribute,name); document.head.appendChild(meta);} meta.content = content;
     }
     let canonical = document.head.querySelector('link[rel="canonical"]'); if (!canonical) {canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical);} canonical.href = window.location.origin + path;
+    const targetId = hash.slice(1) || aliasHash;
+    if (!targetId) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      const mainEl = document.getElementById('main-content');
+      if (mainEl) {
+        mainEl.setAttribute('tabindex', '-1');
+        mainEl.focus({ preventScroll: true });
+      }
+      return undefined;
+    }
+
     const scrollToTarget = () => {
-      const targetId = hash.slice(1) || aliasHash;
-      const target = targetId ? document.getElementById(targetId === 'plan-diamond' ? 'plan-platinum' : targetId) : document.getElementById('main-content');
+      // Stop if the user manually navigated to another hash via Navbar
+      const liveHash = window.location.hash.replace(/^#/, '');
+      if (liveHash && liveHash !== targetId && !(targetId === 'plan-platinum' && liveHash === 'plan-diamond')) {
+        return;
+      }
+      const target = document.getElementById(targetId === 'plan-diamond' ? 'plan-platinum' : targetId);
       if (!target) return;
       let ancestor = target.parentElement;
       while (ancestor) { if (ancestor.tagName === 'DETAILS') ancestor.open = true; ancestor = ancestor.parentElement; }
-      if (targetId) {
-        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
-        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
-        window.scrollTo({ top, behavior: 'auto' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
+      const headerHeight =
+        document.querySelector('.studio-nav-shell')?.getBoundingClientRect().height ||
+        document.querySelector('header')?.getBoundingClientRect().height ||
+        0;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
+      window.scrollTo({ top, behavior: 'auto' });
       target.setAttribute('tabindex', '-1');
-      target.focus({preventScroll:true});
+      target.focus({ preventScroll: true });
     };
-    const timers = [30, 150, 400].map(delay => window.setTimeout(scrollToTarget, delay));
+    const timers = [30, 150, 400, 750].map(delay => window.setTimeout(scrollToTarget, delay));
     return () => timers.forEach(timer => window.clearTimeout(timer));
   }, [location, page, title, path, aliasHash, hash]);
   const props = {navigateTo, locationKey: location};

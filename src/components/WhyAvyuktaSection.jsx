@@ -202,11 +202,11 @@ export default function WhyAvyuktaSection({ navigateTo }) {
         {/* Bottom Commercial Confidence Banner (72-Hour Refund Guarantee) */}
         <div className="why-refund-assurance-banner">
           <div className="refund-assurance-content">
-            <div className="refund-icon-circle">
-              <ShieldCheck size={32} />
+            <div className="refund-icon-circle" aria-hidden="true">
+              <ShieldCheck size={32} aria-hidden="true" />
             </div>
             <div className="refund-text-group">
-              <h4 className="refund-title">72-Hour Refund Policy (Paid PoC Phase)</h4>
+              <h3 className="refund-title">72-Hour Refund Policy (Paid PoC Phase)</h3>
               <p className="refund-desc">
                 Evaluate Avyukta AI Voice Agents, dialers, and SIP routing in your live business environment with zero financial risk. Complete commercial confidence before full-scale deployment.
               </p>
@@ -220,14 +220,14 @@ export default function WhyAvyuktaSection({ navigateTo }) {
               onClick={e => handleNav(e, '/#pricing')}
             >
               <span>Explore Voice Pricing</span>
-              <ArrowRight size={16} />
+              <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a 
               href="tel:+918560000600" 
               className="studio-btn studio-btn-secondary"
               title="Speak with an enterprise specialist"
             >
-              <PhoneCall size={16} />
+              <PhoneCall size={16} aria-hidden="true" />
               <span>+91 85600 00600</span>
             </a>
           </div>

@@ -137,7 +137,7 @@ export default function FloatingActions() {
             title="Call +91 85600 00600"
             onClick={() => setIsMenuOpen(false)}
           >
-            <PhoneCall size={19} />
+            <PhoneCall size={19} aria-hidden="true" />
           </a>
           <a
             href={whatsappUrl}
@@ -148,7 +148,7 @@ export default function FloatingActions() {
             title="WhatsApp +91 85600 00600"
             onClick={() => setIsMenuOpen(false)}
           >
-            <MessageCircle size={19} />
+            <MessageCircle size={19} aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -157,7 +157,7 @@ export default function FloatingActions() {
             aria-label="Open AI assistant"
             title="Chat with AI assistant"
           >
-            <Bot size={19} />
+            <Bot size={19} aria-hidden="true" />
           </button>
           <a
             href={dubaiWhatsappUrl}
@@ -168,7 +168,7 @@ export default function FloatingActions() {
             title="Dubai enquiry on WhatsApp"
             onClick={() => setIsMenuOpen(false)}
           >
-            <MessageCircle size={19} />
+            <MessageCircle size={19} aria-hidden="true" />
           </a>
           <a
             href="tel:+14084262726"
@@ -177,7 +177,7 @@ export default function FloatingActions() {
             title="US enquiry +1 408 426 2726"
             onClick={() => setIsMenuOpen(false)}
           >
-            <Globe size={19} />
+            <Globe size={19} aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -188,7 +188,7 @@ export default function FloatingActions() {
             aria-label={isMenuOpen ? 'Close contact desk' : 'Open global contact desk'}
             title={isMenuOpen ? 'Close contact desk' : 'Open global contact desk'}
           >
-            <MoreHorizontal size={23} />
+            <MoreHorizontal size={23} aria-hidden="true" />
           </button>
         </div>
 
@@ -200,7 +200,7 @@ export default function FloatingActions() {
           aria-controls="floating-actions-list"
           aria-label={isMenuOpen ? 'Close connect menu' : 'Open connect menu'}
         >
-          <PhoneCall size={17} />
+          <PhoneCall size={17} aria-hidden="true" />
           <span>Connect</span>
         </button>
       </div>
@@ -214,15 +214,15 @@ export default function FloatingActions() {
             onClick={e => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label="Avyukta AI Assistant"
+            aria-labelledby="floating-ai-title"
           >
             <div className="floating-ai-modal-header">
               <div className="floating-ai-title-wrap">
-                <div className="floating-ai-header-icon">
-                  <Sparkles size={18} />
+                <div className="floating-ai-header-icon" aria-hidden="true">
+                  <Sparkles size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3>Avyukta AI Voice Assistant</h3>
+                  <h2 id="floating-ai-title">Avyukta AI Voice Assistant</h2>
                   <p>Interactive pricing, voice plans, and demo assistant</p>
                 </div>
               </div>
@@ -232,7 +232,7 @@ export default function FloatingActions() {
                 onClick={() => setIsAssistantOpen(false)}
                 aria-label="Close assistant"
               >
-                <X size={20} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 

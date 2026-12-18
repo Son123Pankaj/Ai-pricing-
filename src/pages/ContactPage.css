@@ -341,8 +341,8 @@
 
 .contact-field input::placeholder,
 .contact-message-wrap textarea::placeholder {
-  color: var(--rd-muted, #5a6a86);
-  opacity: 0.72;
+  color: var(--rd-muted, #475773);
+  opacity: 1;
 }
 
 .contact-field input:focus,
@@ -390,12 +390,12 @@
 .contact-error-text {
   font-size: 12.5px;
   font-weight: 500;
-  color: #dc3545;
+  color: #b91c1c;
   margin-top: 2px;
 }
 
 :root[data-theme="dark"] .contact-error-text {
-  color: #ff8b94;
+  color: #fda4af;
 }
 
 .contact-consent {

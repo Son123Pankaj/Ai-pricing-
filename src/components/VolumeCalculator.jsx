@@ -38,11 +38,15 @@ export default function VolumeCalculator() {
         <div aria-live="polite">
           {valid && <>
             <div className="volume-results">
-              {PLANS.map(plan => <article key={plan.id}>
-                <h3>{plan.name}</h3>
-                <strong>₹{rateLabel(band[plan.id])}<small>/min</small></strong>
-                <span>₹{(minutes * band[plan.id]).toLocaleString('en-IN', { maximumFractionDigits: 2 })} estimated AI usage</span>
-              </article>)}
+              {PLANS.map(plan => {
+                const rate = Number(band?.[plan.id]);
+                const hasRate = Number.isFinite(rate) && rate > 0;
+                return <article key={plan.id}>
+                  <h3>{plan.name}</h3>
+                  <strong>{hasRate ? <>₹{rateLabel(rate)}<small>/min</small></> : 'On request'}</strong>
+                  <span>{hasRate ? `₹${(minutes * rate).toLocaleString('en-IN', { maximumFractionDigits: 2 })} estimated AI usage` : 'Contact sales for estimate'}</span>
+                </article>;
+              })}
             </div>
             <p><strong>Band:</strong> {band.label} minutes/month. Estimates exclude GST, phone charges, fixed fees and deposits. Call rounding can affect actual usage.</p>
           </>}

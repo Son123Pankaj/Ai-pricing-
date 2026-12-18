@@ -1,16 +1,16 @@
 import React, { useRef, useState } from 'react';
 import {
-  Mail,
   Phone,
+  Mail,
   ArrowUpRight,
   CheckCircle2,
   Send,
   Clock,
   ShieldCheck,
-  MessageCircle,
   Sparkles,
 } from 'lucide-react';
 import { PLANS, SAMPLES, normalizePlan } from '../data/offer';
+import { validateEmailAddress } from '../utils/validation';
 import AiMagicWand from '../components/AiMagicWand';
 import './ContactPage.css';
 
@@ -37,13 +37,18 @@ const NEXT_STEPS = [
   },
 ];
 
+const createRequestKey = () =>
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
 export default function ContactPage() {
   const params = new URLSearchParams(window.location.search);
   const selectedPlan = normalizePlan(params.get('plan'));
   const selectedVoice =
     SAMPLES.find(sample => sample.plan === selectedPlan && sample.name === params.get('voice'))?.name || '';
 
-  const [form, setForm] = useState({
+  const createEmptyForm = (plan = '', voice = '') => ({
     name: '',
     email: '',
     phone: '',
@@ -51,16 +56,18 @@ export default function ContactPage() {
     useCase: '',
     language: '',
     message: '',
-    plan: selectedPlan,
-    voice: selectedVoice,
+    plan,
+    voice,
     consent: false,
     website: '',
   });
+
+  const [form, setForm] = useState(() => createEmptyForm(selectedPlan, selectedVoice));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [receipt, setReceipt] = useState('');
   const [failure, setFailure] = useState('');
-  const key = useRef(crypto.randomUUID());
+  const key = useRef(createRequestKey());
 
   const validateField = (name, value, currentForm = form) => {
     const trimmed = typeof value === 'string' ? value.trim() : value;
@@ -82,10 +89,7 @@ export default function ContactPage() {
         if (!trimmed && !currentForm.phone.trim()) {
           return 'Add a phone number or email so we can contact you.';
         }
-        if (trimmed && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
-          return 'Enter a valid email address (e.g. you@company.com).';
-        }
-        return '';
+        return validateEmailAddress(trimmed);
       }
       case 'phone': {
         if (!trimmed && !currentForm.email.trim()) {
@@ -133,7 +137,7 @@ export default function ContactPage() {
       }
       return updated;
     });
-    key.current = crypto.randomUUID();
+    key.current = createRequestKey();
   };
 
   const handleBlur = event => {
@@ -161,45 +165,54 @@ export default function ContactPage() {
     return true;
   };
 
-  const whatsappText = [
-    'Hello Avyukta team, I would like a demo.',
-    `Name: ${form.name.trim()}`,
-    form.phone.trim() ? `Phone: ${form.phone.trim()}` : '',
-    form.email.trim() ? `Email: ${form.email.trim()}` : '',
-    form.company.trim() ? `Company: ${form.company.trim()}` : '',
-    `Use case: ${form.useCase}`,
-    form.language.trim() ? `Language: ${form.language.trim()}` : '',
-    form.plan ? `Plan: ${form.plan}` : '',
-    form.voice ? `Voice: ${form.voice}` : '',
-    form.message.trim() ? `Details: ${form.message.trim()}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-
-  const whatsapp = `https://wa.me/918560000600?text=${encodeURIComponent(whatsappText)}`;
-
   const submit = async event => {
     event.preventDefault();
     if (!validate() || status === 'submitting') return;
     setStatus('submitting');
     setFailure('');
-    window.open(whatsapp, '_blank', 'noopener,noreferrer');
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 30000);
     try {
-      const response = await fetch(import.meta.env.VITE_LEAD_ENDPOINT || '/api/leads', {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        throw new Error('You appear to be offline. Check your internet connection and retry.');
+      }
+      const endpoint = import.meta.env.VITE_LEAD_ENDPOINT || '/api/leads';
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key.current },
-        body: JSON.stringify({ ...form, source: 'website-demo', page: window.location.pathname }),
+        body: JSON.stringify({
+          ...form,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          company: form.company.trim(),
+          language: form.language.trim(),
+          message: form.message.trim(),
+          source: 'website-demo',
+          page: window.location.pathname,
+        }),
         signal: controller.signal,
       });
-      const result = await response.json().catch(() => ({}));
-      setReceipt(response.ok && result.id ? result.id : 'WhatsApp +91 85600 00600');
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json')
+        ? await response.json().catch(() => ({}))
+        : {};
+      if (!response.ok || !result.id || result.emailSent !== true) {
+        throw new Error(
+          result.error ||
+            'We could not send your enquiry email right now. Please retry, or email leads@avyukta.in directly.'
+        );
+      }
+      setReceipt(result.id);
       setStatus('success');
-    } catch {
-      setReceipt('WhatsApp +91 85600 00600');
-      setStatus('success');
+    } catch (error) {
+      setStatus('error');
+      setFailure(
+        error.name === 'AbortError'
+          ? 'The request took too long. Please retry; the same request will not be saved twice.'
+          : error.message || 'Unable to submit your request. Please check your connection and retry.'
+      );
     } finally {
       clearTimeout(timeout);
     }
@@ -323,28 +336,30 @@ export default function ContactPage() {
                 <div className="contact-success-icon" aria-hidden="true">
                   <CheckCircle2 size={34} />
                 </div>
-                <h2>Your request is saved.</h2>
+                <h2>Your enquiry has been submitted.</h2>
                 <span className="contact-success-ref">Reference: {receipt}</span>
                 <p>
-                  Your details have been prepared for WhatsApp on <strong>+91 85600 00600</strong>. If
-                  WhatsApp did not open automatically, click below to send your details now.
+                  Thank you. Your details have been sent to our team at{' '}
+                  <strong>leads@avyukta.in</strong>, and a specialist will follow up shortly.
                 </p>
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
                   <a
                     className="studio-btn studio-btn-primary"
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="mailto:leads@avyukta.in"
                   >
-                    <MessageCircle size={17} />
-                    Send on WhatsApp (+91 85600 00600)
+                    <Mail size={17} aria-hidden="true" />
+                    Email leads@avyukta.in
                   </a>
                   <button
                     className="studio-btn studio-btn-secondary"
                     type="button"
                     onClick={() => {
+                      setForm(createEmptyForm());
+                      setErrors({});
+                      setReceipt('');
+                      setFailure('');
                       setStatus('idle');
-                      key.current = crypto.randomUUID();
+                      key.current = createRequestKey();
                     }}
                   >
                     Make another request
@@ -464,6 +479,7 @@ export default function ContactPage() {
                         checked={form.consent}
                         onChange={change}
                         aria-required="true"
+                        aria-invalid={Boolean(errors.consent)}
                         aria-describedby={errors.consent ? 'consent-error' : undefined}
                       />
                       <span>
@@ -490,13 +506,13 @@ export default function ContactPage() {
                       type="submit"
                       className="studio-btn studio-btn-primary contact-submit-btn"
                     >
-                      {status === 'submitting' ? 'Saving your request…' : 'Request my demo'}
-                      <Send size={17} />
+                      {status === 'submitting' ? 'Sending enquiry…' : status === 'error' ? 'Retry request' : 'Request my demo'}
+                      <Send size={17} aria-hidden="true" />
                     </button>
                   </fieldset>
 
                   <p className="contact-form-footnote">
-                    Your request is confirmed only when a saved reference appears.
+                    Confirmation appears only after our server delivers your enquiry to leads@avyukta.in.
                   </p>
 
                   <div className="contact-divider">
@@ -505,16 +521,14 @@ export default function ContactPage() {
 
                   <a
                     className="contact-whatsapp-btn"
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="mailto:leads@avyukta.in"
                   >
-                    <MessageCircle size={17} aria-hidden="true" />
-                    <span>Prefer WhatsApp? Prepare a message</span>
+                    <Mail size={17} aria-hidden="true" />
+                    <span>Email leads@avyukta.in directly</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                   <p className="contact-form-footnote">
-                    WhatsApp opens a draft. Review it and press Send to contact our team.
+                    Or call our specialists directly on +91 85600 00600.
                   </p>
                 </form>
               </>

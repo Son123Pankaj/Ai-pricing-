@@ -749,3 +749,12 @@
 
 @keyframes auto-media-shimmer { to { background-position-x: -200%; } }
 @media (prefers-reduced-motion: reduce) { .auto-media-frame { animation: none; } }
+
+:root[data-theme="dark"] .trigger-step .step-num,
+:root[data-theme="dark"] .trigger-step .step-tag { color: #fbbf24 !important; }
+:root[data-theme="dark"] .ai-step .step-num,
+:root[data-theme="dark"] .ai-step .step-tag { color: #22d3ee !important; }
+:root[data-theme="dark"] .crm-step .step-num,
+:root[data-theme="dark"] .crm-step .step-tag { color: #60a5fa !important; }
+:root[data-theme="dark"] .result-step .step-num,
+:root[data-theme="dark"] .result-step .step-tag { color: #34d399 !important; }

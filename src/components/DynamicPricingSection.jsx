@@ -252,7 +252,7 @@ export default function DynamicPricingSection({ navigateTo }) {
           <div className="dynamic-eyebrow-row">
             <Eyebrow>DYNAMIC PLATFORM &amp; PRICING WORKSPACE</Eyebrow>
             <span className="snapshot-total-pill">
-              <Camera size={13} />
+              <Camera size={13} aria-hidden="true" />
               <span>13 Live Product Snapshots · Click to Preview</span>
             </span>
           </div>
@@ -290,7 +290,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                 <span className="dynamic-select-clean-text">
                   {CATEGORY_DROPDOWN_LABELS[currentCategory.id] || currentCategory.label}
                 </span>
-                <ChevronDown size={18} className={`dynamic-select-chevron ${isDropdownOpen ? 'rotated' : ''}`} />
+                <ChevronDown size={18} className={`dynamic-select-chevron ${isDropdownOpen ? 'rotated' : ''}`} aria-hidden="true" />
               </button>
 
               {isDropdownOpen && (
@@ -318,7 +318,7 @@ export default function DynamicPricingSection({ navigateTo }) {
             </div>
 
             {/* Vertical Desktop/Tablet Navigation */}
-            <nav 
+            <div 
               className="dynamic-category-nav-list" 
               role="tablist" 
               aria-label="Platform category tabs" 
@@ -342,8 +342,8 @@ export default function DynamicPricingSection({ navigateTo }) {
                     onClick={() => handleCategoryChange(cat.id)}
                     onKeyDown={e => handleKeyDown(e, idx)}
                   >
-                    <div className="cat-tab-icon-wrap">
-                      <Icon size={19} className="cat-icon" />
+                    <div className="cat-tab-icon-wrap" aria-hidden="true">
+                      <Icon size={19} className="cat-icon" aria-hidden="true" />
                     </div>
                     <div className="cat-tab-text">
                       <div className="cat-tab-label-row">
@@ -356,7 +356,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                   </button>
                 );
               })}
-            </nav>
+            </div>
 
             {/* Sidebar Commercial Note */}
             <div className="dynamic-sidebar-badge">
@@ -368,7 +368,7 @@ export default function DynamicPricingSection({ navigateTo }) {
           {/* ========================================================= */}
           {/* 2. DYNAMIC CONTENT & PRODUCT SNAPSHOTS */}
           {/* ========================================================= */}
-          <main 
+          <div 
             id={`cat-panel-${activeCategory}`}
             className="dynamic-content-panel"
             role="tabpanel"
@@ -379,7 +379,7 @@ export default function DynamicPricingSection({ navigateTo }) {
               key={`${activeCategory}-${snapshotIdx}`}
             >
               <div className="dynamic-view-title-row">
-                <h1 className="dynamic-view-title">{currentCategory.fullForm}</h1>
+                <h3 className="dynamic-view-title">{currentCategory.fullForm}</h3>
 
                 {/* In-Page Snapshot Tabs */}
                 <div className="product-snapshot-bar" role="tablist" aria-label={`${currentCategory.label} views`}>
@@ -409,7 +409,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                   title="Click to inspect in fullscreen lightbox (no tab navigation)"
                   aria-label="Inspect snapshot in fullscreen lightbox"
                 >
-                  <Maximize2 size={15} />
+                  <Maximize2 size={15} aria-hidden="true" />
                   <span>Inspect Fullscreen</span>
                 </button>
 
@@ -418,7 +418,16 @@ export default function DynamicPricingSection({ navigateTo }) {
                     src={getAssetUrl(currentSnapshot.src)} 
                     alt={currentSnapshot.alt || currentCategory.fullForm}
                     className="dynamic-full-image"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open fullscreen preview: ${currentSnapshot.label}`}
                     onClick={() => setIsLightboxOpen(true)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setIsLightboxOpen(true);
+                      }
+                    }}
                     style={{ cursor: 'zoom-in' }}
                     title="Click to open fullscreen modal preview"
                     loading="eager"
@@ -434,7 +443,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                 )}
               </div>
             </div>
-          </main>
+          </div>
         </div>
 
       </div>
@@ -466,7 +475,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                 onClick={() => setIsLightboxOpen(false)}
                 aria-label="Close fullscreen snapshot view"
               >
-                <X size={20} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 
@@ -477,7 +486,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                 onClick={() => setSnapshotIdx(prev => (prev - 1 + currentSnapshots.length) % currentSnapshots.length)}
                 aria-label="Previous snapshot"
               >
-                <ChevronLeft size={24} />
+                <ChevronLeft size={24} aria-hidden="true" />
               </button>
 
               <div className="snapshot-lightbox-img-wrap">
@@ -494,7 +503,7 @@ export default function DynamicPricingSection({ navigateTo }) {
                 onClick={() => setSnapshotIdx(prev => (prev + 1) % currentSnapshots.length)}
                 aria-label="Next snapshot"
               >
-                <ChevronRight size={24} />
+                <ChevronRight size={24} aria-hidden="true" />
               </button>
             </div>
 
