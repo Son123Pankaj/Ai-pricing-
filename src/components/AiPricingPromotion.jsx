@@ -49,10 +49,10 @@ function VoiceOffer({ priority }) {
           })}
         </ul>
         <div className="voice-actions">
-          <a className="voice-price" href={withBase('/#pricing')} aria-label="View AI voice plans starting at ₹5,000 per month" onClick={() => trackPromotion('select_promotion', offerId, 'pricing')}>
+          <a className="voice-price" href={withBase('/#pricing')} onClick={() => trackPromotion('select_promotion', offerId, 'pricing')}>
             <span><small>Start @</small><b>₹5,000</b><em>/Month</em></span>
           </a>
-          <a className="voice-demo" href={withBase('/contact#demo-request')} aria-label="Book a free live AI calling demo" onClick={() => trackPromotion('select_promotion', offerId, 'demo')}>
+          <a className="voice-demo" href={withBase('/contact#demo-request')} onClick={() => trackPromotion('select_promotion', offerId, 'demo')}>
             <i aria-hidden="true"><Play fill="currentColor" aria-hidden="true" /></i><span>FREE <b>Live Demo!</b></span>
           </a>
         </div>

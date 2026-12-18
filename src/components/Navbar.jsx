@@ -288,7 +288,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
             href={SANDBOX_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open Sandbox (opens in new tab)"
+            aria-label="Sandbox (opens in new tab)"
           >
             <span>Sandbox</span>
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -337,7 +337,7 @@ export default function Navbar({ currentPath, navigateTo, theme, onToggleTheme }
             href={SANDBOX_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open Sandbox (opens in new tab)"
+            aria-label="Sandbox (opens in new tab)"
           >
             <span>Sandbox</span>
             <ArrowUpRight size={17} aria-hidden="true" />

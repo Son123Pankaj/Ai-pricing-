@@ -742,9 +742,19 @@
   .studio-footer-link-grid { gap: 12px 10px; }
   :root[data-theme] .studio-reference-footer .studio-footer-panel h3 { font-size: 20px; }
 }
-:root[data-theme] .studio-socials a:hover { background: var(--rd-accent) !important; color: #fff !important; }
+:root[data-theme] .studio-socials a:hover { background: #1565c0 !important; color: #fff !important; }
 
-/* ---------- LIGHT THEME CONTRAST FIXES --------------------------------- */
+/* ---------- LIGHT & DARK THEME CONTRAST FIXES --------------------------- */
+:root[data-theme="light"] .volume-presets button {
+  background: #f1f6fd !important;
+  color: #0a1b3d !important;
+  border-color: #cbd5e1 !important;
+}
+:root[data-theme="light"] .volume-presets button[aria-pressed="true"] {
+  background: #0f5fbf !important;
+  color: #ffffff !important;
+  border-color: #0f5fbf !important;
+}
 :root[data-theme="light"] .qos-banner-title { color: var(--rd-ink) !important; }
 :root[data-theme="light"] .qos-banner-desc { color: #42536d !important; }
 :root[data-theme="light"] .qos-banner-icon-box {
@@ -785,8 +795,60 @@
   border-color: #0f5fbf !important;
 }
 
+:root[data-theme="dark"] .volume-presets button {
+  background: #122451 !important;
+  color: #f1f6ff !important;
+  border-color: rgba(150, 182, 255, 0.28) !important;
+}
+:root[data-theme="dark"] .volume-presets button[aria-pressed="true"] {
+  background: #1565c0 !important;
+  color: #ffffff !important;
+  border-color: #60a5fa !important;
+}
+:root[data-theme="dark"] .ai-magic-wand-trigger {
+  color: #8cc8ff !important;
+  background: rgba(77, 168, 255, 0.14) !important;
+  border-color: rgba(140, 200, 255, 0.34) !important;
+}
+:root[data-theme="dark"] .ai-magic-wand-trigger:hover {
+  color: #ffffff !important;
+  background: #1565c0 !important;
+  border-color: #60a5fa !important;
+}
+:root[data-theme="dark"] .ai-summarize-btn {
+  color: #ffb87a !important;
+  background: rgba(255, 165, 97, 0.14) !important;
+  border-color: rgba(255, 184, 122, 0.34) !important;
+}
+:root[data-theme="dark"] .ai-summarize-btn:hover {
+  color: #ffffff !important;
+  background: #b45309 !important;
+  border-color: #f59e0b !important;
+}
+:root[data-theme="dark"] .crm-toggle-btn.active,
+:root[data-theme="dark"] .auto-category-card.active .auto-card-icon-wrap,
+:root[data-theme="dark"] .dynamic-category-tab.active .cat-tab-icon-wrap,
+:root[data-theme="dark"] .voice-play-round-btn,
+:root[data-theme="dark"] .voice-play-round-btn:hover,
+:root[data-theme="dark"] .marquee-pause-toggle-btn:hover,
+:root[data-theme="dark"] .card-audio-action-btn.pause,
+:root[data-theme="dark"] .ai-action-chip.active,
+:root[data-theme="dark"] .ai-preview-btn.accept,
+:root[data-theme="dark"] .ai-preview-btn.accept:hover,
+:root[data-theme="dark"] .ai-magic-start-btn,
+:root[data-theme="dark"] .ai-summary-action-btn.copy-btn:hover,
+:root[data-theme="dark"] .ind-sample.is-selected {
+  color: #ffffff !important;
+  background: #1565c0 !important;
+  border-color: #60a5fa !important;
+}
+:root[data-theme] .assistant-ctrl-btn.start-btn {
+  background: linear-gradient(135deg, #0b6b7a, #085461) !important;
+  color: #ffffff !important;
+}
+
 /* ---------- 12. MISC POLISH --------------------------------------------- */
-:root[data-theme] ::selection { background: var(--rd-accent); color: #fff; }
+:root[data-theme] ::selection { background: #1565c0; color: #fff; }
 :root[data-theme] a:focus-visible,
 :root[data-theme] button:focus-visible,
 :root[data-theme] summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--rd-accent) 70%, transparent); outline-offset: 3px; }

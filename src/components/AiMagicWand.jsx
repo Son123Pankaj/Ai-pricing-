@@ -84,7 +84,6 @@ export default function AiMagicWand({ currentText = '', onApply, inputName = 'me
         className="ai-magic-wand-trigger"
         onClick={handleOpen}
         title="AI Magic Wand: Improve, rewrite, or correct this text"
-        aria-label="AI Magic Wand assistant"
       >
         <Wand2 size={13} className="wand-icon" aria-hidden="true" />
         <span>AI Assist</span>
