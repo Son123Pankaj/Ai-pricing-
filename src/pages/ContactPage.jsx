@@ -201,7 +201,7 @@ export default function ContactPage() {
       if (!response.ok || !result.id || result.emailSent !== true) {
         throw new Error(
           result.error ||
-            'We could not send your enquiry email right now. Please retry, or email leads@avyukta.in directly.'
+            'We could not send your enquiry email right now. Please retry, or email pankaj.thapak2002@gmail.com directly.'
         );
       }
       setReceipt(result.id);
@@ -340,15 +340,15 @@ export default function ContactPage() {
                 <span className="contact-success-ref">Reference: {receipt}</span>
                 <p>
                   Thank you. Your details have been sent to our team at{' '}
-                  <strong>leads@avyukta.in</strong>, and a specialist will follow up shortly.
+                  <strong>pankaj.thapak2002@gmail.com</strong>, and a specialist will follow up shortly.
                 </p>
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
                   <a
                     className="studio-btn studio-btn-primary"
-                    href="mailto:leads@avyukta.in"
+                    href="mailto:pankaj.thapak2002@gmail.com"
                   >
                     <Mail size={17} aria-hidden="true" />
-                    Email leads@avyukta.in
+                    Email pankaj.thapak2002@gmail.com
                   </a>
                   <button
                     className="studio-btn studio-btn-secondary"
@@ -512,7 +512,7 @@ export default function ContactPage() {
                   </fieldset>
 
                   <p className="contact-form-footnote">
-                    Confirmation appears only after our server delivers your enquiry to leads@avyukta.in.
+                    Confirmation appears only after our server delivers your enquiry to pankaj.thapak2002@gmail.com.
                   </p>
 
                   <div className="contact-divider">
@@ -521,10 +521,10 @@ export default function ContactPage() {
 
                   <a
                     className="contact-whatsapp-btn"
-                    href="mailto:leads@avyukta.in"
+                    href="mailto:pankaj.thapak2002@gmail.com"
                   >
                     <Mail size={17} aria-hidden="true" />
-                    <span>Email leads@avyukta.in directly</span>
+                    <span>Email pankaj.thapak2002@gmail.com directly</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                   <p className="contact-form-footnote">

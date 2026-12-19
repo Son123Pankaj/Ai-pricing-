@@ -108,7 +108,7 @@ export function createLeadHandler({
       res.end(
         JSON.stringify({
           error:
-            'We could not send your enquiry email right now. Please retry, or email leads@avyukta.in directly.',
+            'We could not send your enquiry email right now. Please retry, or email pankaj.thapak2002@gmail.com directly.',
         })
       );
       return;
