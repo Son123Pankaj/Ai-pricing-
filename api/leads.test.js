@@ -80,7 +80,7 @@ test('returns 502 when email delivery fails so frontend displays retry error', a
   await handler({ method: 'POST', body: VALID_BODY }, res);
   assert.equal(res.statusCode, 502);
   const parsed = JSON.parse(res.body);
-  assert.match(parsed.error, /retry|pankaj\.thapak2002@gmail\.com/i);
+  assert.match(parsed.error, /retry|\+91 85600 00600/i);
 });
 
 test('rejects non-POST methods with 405 and short-circuits honeypot submissions', async () => {

@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
   Phone,
-  Mail,
   ArrowUpRight,
   CheckCircle2,
   Send,
@@ -201,7 +200,7 @@ export default function ContactPage() {
       if (!response.ok || !result.id || result.emailSent !== true) {
         throw new Error(
           result.error ||
-            'We could not send your enquiry email right now. Please retry, or email pankaj.thapak2002@gmail.com directly.'
+            'We could not send your enquiry right now. Please retry, or call +91 85600 00600 directly.'
         );
       }
       setReceipt(result.id);
@@ -339,17 +338,9 @@ export default function ContactPage() {
                 <h2>Your enquiry has been submitted.</h2>
                 <span className="contact-success-ref">Reference: {receipt}</span>
                 <p>
-                  Thank you. Your details have been sent to our team at{' '}
-                  <strong>pankaj.thapak2002@gmail.com</strong>, and a specialist will follow up shortly.
+                  Thank you. Your details have been sent to our team, and a specialist will follow up shortly.
                 </p>
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <a
-                    className="studio-btn studio-btn-primary"
-                    href="mailto:pankaj.thapak2002@gmail.com"
-                  >
-                    <Mail size={17} aria-hidden="true" />
-                    Email pankaj.thapak2002@gmail.com
-                  </a>
                   <button
                     className="studio-btn studio-btn-secondary"
                     type="button"
@@ -512,21 +503,8 @@ export default function ContactPage() {
                   </fieldset>
 
                   <p className="contact-form-footnote">
-                    Confirmation appears only after our server delivers your enquiry to pankaj.thapak2002@gmail.com.
+                    Confirmation appears only after our server receives your enquiry.
                   </p>
-
-                  <div className="contact-divider">
-                    <span>or</span>
-                  </div>
-
-                  <a
-                    className="contact-whatsapp-btn"
-                    href="mailto:pankaj.thapak2002@gmail.com"
-                  >
-                    <Mail size={17} aria-hidden="true" />
-                    <span>Email pankaj.thapak2002@gmail.com directly</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
                   <p className="contact-form-footnote">
                     Or call our specialists directly on +91 85600 00600.
                   </p>
